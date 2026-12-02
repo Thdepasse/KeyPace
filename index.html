@@ -4602,9 +4602,8 @@ function updateNavUser(){
   // indépendant n'a jamais aucun moyen d'en rejoindre une : lui montrer cet
   // onglet ne serait que du bruit.
   const joinBtn=document.getElementById('nav-join');if(joinBtn)joinBtn.style.display=(!teacher&&(currentInstitutionName||currentHasClass))?'inline-flex':'none';
-  // "Établissements" fait la promotion des licences pour écoles : sans objet
-  // pour un compte déjà rattaché à un établissement (élève ou enseignant).
-  const ecolesWrap=document.getElementById('nav-ecoles-wrap');if(ecolesWrap)ecolesWrap.style.display=(currentInstitutionName||(currentHasClass&&!teacher)||isAdmin()||KPI18n.lang()!=='fr')?'none':''; // élève d'une classe : pas besoin de la présentation aux écoles (et l'en-tête tient à 1280 px avec la pastille de niveau)
+  // "Établissements" présente l'offre aux écoles : réservé aux visiteurs, masqué pour tout compte connecté.
+  const ecolesWrap=document.getElementById('nav-ecoles-wrap');if(ecolesWrap)ecolesWrap.style.display='none';
   // Compte établissement : plus aucun lien de menu, la page de gestion est la seule destination.
   if(isAdmin()){const bgA=document.getElementById('nav-burger');if(bgA)bgA.style.display='none';}
   applyMobileNav();
@@ -5300,6 +5299,7 @@ function kpApplyStatic(){
     document.querySelectorAll('[data-i18n-html]').forEach(el=>{const v=kpT(el.getAttribute('data-i18n-html'));if(el.innerHTML!==v)el.innerHTML=v;});
     document.querySelectorAll('[data-href-en]').forEach(el=>{if(!el.hasAttribute('data-href-fr'))el.setAttribute('data-href-fr',el.getAttribute('href')||'');{const pl=kpPathLang(),e=el.getAttribute('data-href-en');el.setAttribute('href',pl==='en'?e:pl==='nl'?(NL_VIEW_PATHS[VIEW_OF_EN_PATH[e]]||e):el.getAttribute('data-href-fr'));}});
     document.querySelectorAll('[data-lang-hide]').forEach(el=>{el.style.display=(el.getAttribute('data-lang-hide')||'').split(/\s+/).includes(lang)?'none':'';});
+    if(currentUser){const eb=document.getElementById('nav-ecoles-wrap');if(eb)eb.style.display='none';} // visiteurs seulement (updateNavUser)
   }catch{}
 }
 function kpSyncUiLang(){try{document.documentElement.lang=KPI18n.lang();}catch{}kpApplyStatic();try{if(typeof kpRegionRender==='function')kpRegionRender();}catch{}}

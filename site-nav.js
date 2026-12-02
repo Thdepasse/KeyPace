@@ -32,7 +32,8 @@
 
   var links = '';
   if (!admin) links += link('home', S.home, 'Accueil', 'nav-home');
-  links += '<div class="nav-dropdown">' + link('ecoles', S.ecoles, 'Établissements')
+  // « Établissements » présente l'offre aux écoles : visiteurs seulement, comme dans l'appli.
+  if (!user) links += '<div class="nav-dropdown">' + link('ecoles', S.ecoles, 'Établissements')
     + '<div class="nav-dropdown-menu">' + S.menu.map(function (m) { return '<a href="' + m[0] + '">' + m[1] + '</a>'; }).join('') + '</div></div>';
   if (!teacher) {
     links += '<div class="nav-dropdown">' + link('test', '/test', 'Test')
