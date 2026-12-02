@@ -10115,7 +10115,7 @@ const app={
     if(this._lpFail)return false;
     if(!this._lpLoading){
       this._lpLoading=true;
-      const s=document.createElement('script');s.src='/accueil-visiteur.js?v=2';
+      const s=document.createElement('script');s.src='/accueil-visiteur.js?v=3';
       const again=()=>{if(this.view==='home'&&!currentUser)this.renderHome();};
       s.onload=again;s.onerror=()=>{this._lpFail=true;again();};
       document.head.appendChild(s);
@@ -10418,7 +10418,7 @@ const app={
   // Espace prof (espace-prof.js : accueil, liste et page d'une classe), chargé à la demande.
   _kpProfLoad(){
     if(window.KPProf)return Promise.resolve();
-    return this._kppP||(this._kppP=new Promise((ok,ko)=>{const s=document.createElement('script');s.src='/espace-prof.js?v=1';s.onload=ok;s.onerror=()=>{this._kppP=null;s.remove();ko();};document.head.appendChild(s);}));
+    return this._kppP||(this._kppP=new Promise((ok,ko)=>{const s=document.createElement('script');s.src='/espace-prof.js?v=3';s.onload=ok;s.onerror=()=>{this._kppP=null;s.remove();ko();};document.head.appendChild(s);}));
   },
   _kpProfWait(id,again){
     const el=document.getElementById(id);if(!el)return;

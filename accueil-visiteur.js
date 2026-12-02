@@ -20,6 +20,8 @@ function mount(host,lang){
   lang=L[lang]?lang:'fr';var LG=L[lang];
   var root=host.attachShadow({mode:'open'});
   root.innerHTML='<style>'+CSS+'</style><div class="lp">'+tr(HTML,lang)+'</div>';
+  /* La subvention MANOLO (FWB) est une offre belge : elle n'apparaît qu'en français (comme les autres blocs belges du site). */
+  if(lang!=='fr'){root.querySelectorAll('li').forEach(function(li){if(/MANOLO/.test(li.textContent))li.remove()});root.querySelectorAll('.float').forEach(function(f){if(/MANOLO/.test(f.textContent))f.remove()})}
   /* Hauteur de l'en-tête collant de l'appli, pour la section qui reste épinglée au défilement. */
   var setNav=function(){var n=document.getElementById('main-nav');var p=n?getComputedStyle(n).position:'';host.style.setProperty('--nav-h',(n&&(p==='sticky'||p==='fixed')?n.offsetHeight:0)+'px')};
   setNav();window.addEventListener('resize',setNav);
