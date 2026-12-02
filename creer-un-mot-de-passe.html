@@ -76,23 +76,8 @@ em{font-style:normal;color:var(--mod)}
 @keyframes pop{0%{transform:scale(.9);opacity:0}100%{transform:scale(1);opacity:1}}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 
-
-/* En-tête et pied de page communs au site */
-.site-header{border-bottom:1px solid var(--border);background:rgba(250,249,245,.92);backdrop-filter:blur(8px)}
-.site-nav{max-width:1120px;margin:0 auto;padding:13px 24px;display:flex;align-items:center;gap:12px}
-.site-nav .logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:19px;color:var(--txt);text-decoration:none}
-.site-nav .logo .k{width:29px;height:29px;border-radius:8px;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:800;box-shadow:0 4px 10px rgba(255,77,46,.4)}
-.site-nav .sp{flex:1}
-.site-nav a.cta{background:var(--accent);color:#fff;font-weight:700;font-size:15px;padding:9px 16px;border-radius:12px;text-decoration:none;box-shadow:0 8px 20px -8px var(--accent)}
-.site-footer{border-top:1px solid var(--border);padding:22px 0;font-size:13.5px;color:var(--muted)}
-.site-footer .wrap{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
-.site-footer a{color:var(--muted);text-decoration:none}.site-footer a:hover{color:var(--accent)}
-.site-footer .logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:16px;color:var(--txt)}
-.site-footer .logo .k{width:24px;height:24px;border-radius:7px;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:13px}
-.site-footer .sp{flex:1}
-
 /* ---------- Barre du module ---------- */
-.topbar{position:sticky;top:0;z-index:100;background:rgba(250,249,245,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);box-shadow:inset 0 3px 0 var(--mod)}
+.topbar{position:sticky;top:61px;z-index:90;background:rgba(250,249,245,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);box-shadow:inset 0 3px 0 var(--mod)}
 .topbar .wrap{display:flex;align-items:center;gap:14px;padding-top:14px;padding-bottom:12px;flex-wrap:wrap}
 .crumb{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--muted);min-width:0}
 .crumb button{font-weight:600;color:var(--muted)}.crumb button:hover{color:var(--mod-d)}
@@ -562,15 +547,11 @@ a.src:hover{filter:brightness(.95)}
 @media (max-width:640px){.tri-top{grid-template-columns:1fr}.pwcard{padding:18px}.pwfield{font-size:14px}}
 .m-prog{max-width:760px;margin:0 auto;padding:0 24px 80px}.m-prog h2{font-size:24px;font-weight:800;margin-bottom:10px}.m-prog>p{color:var(--body);line-height:1.6;margin-bottom:18px}.m-prog ol{list-style:none;counter-reset:p;display:grid;gap:12px;margin:0;padding:0}.m-prog li{counter-increment:p;background:#fff;border:1px solid var(--border);border-radius:16px;padding:16px 18px 16px 58px;position:relative;color:var(--body);line-height:1.5;font-size:15px}.m-prog li::before{content:counter(p);position:absolute;left:16px;top:16px;width:28px;height:28px;border-radius:50%;background:var(--mod-soft);color:var(--mod-d);font-weight:800;display:grid;place-items:center;font-size:14px}.m-prog li strong{display:block;color:var(--txt);font-family:'Bricolage Grotesque',sans-serif;font-size:17px;margin-bottom:2px}.m-prog .note{margin-top:16px;font-size:14px;color:var(--muted)}
 </style>
+<link rel="stylesheet" href="/site-nav.css">
 </head>
 <body>
-<header class="site-header">
-  <div class="site-nav">
-    <a class="logo" href="/"><span class="k">K</span> KeyPace</a>
-    <span class="sp"></span>
-    <a class="cta" href="/cours-dactylo-en-ligne">Tous les cours</a>
-  </div>
-</header>
+<nav id="main-nav" data-site="be" data-active="lessons"></nav>
+<script src="/site-nav.js"></script>
 
 <div class="view" id="v-hub">
   <div class="topbar"><div class="wrap">
@@ -626,16 +607,6 @@ a.src:hover{filter:brightness(.95)}
     .catch(function(){ block('Chargement impossible', 'Vérifie ta connexion puis réessaie.', 'Réessayer', location.pathname); });
 })();
 </script>
-<footer class="site-footer">
-  <div class="wrap">
-    <a class="logo" href="/"><span class="k">K</span> KeyPace</a>
-    <span class="sp"></span>
-    <a href="/guide">Guides</a>
-    <a href="/conditions">Conditions</a>
-    <a href="/confidentialite">Confidentialité</a>
-    <a href="/cookies">Cookies</a>
-    <a href="/mentions-legales">Mentions légales</a>
-  </div>
-</footer>
+<footer id="site-footer"></footer>
 </body>
 </html>
