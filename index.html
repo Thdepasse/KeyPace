@@ -3062,7 +3062,7 @@ footer{border-top:1px solid var(--border);margin-top:10px}
 }
 
 /* ── Choix du test ── */
-.tc-page{--violet:#6D5DF5;--green:#1FA971;min-height:60vh;background:var(--bg,#FAF9F5);padding:0 clamp(16px,3vw,28px) 64px;font-family:'Bricolage Grotesque',system-ui,sans-serif;color:var(--txt,#16140F);-webkit-font-smoothing:antialiased}
+.tc-page{--violet:#6D5DF5;--green:#1FA971;min-height:60vh;background:var(--bg,#FAF9F5);padding:0 clamp(16px,3vw,28px) 0;font-family:'Bricolage Grotesque',system-ui,sans-serif;color:var(--txt,#16140F);-webkit-font-smoothing:antialiased}
 .tc-col{width:100%;max-width:1100px;margin:0 auto}
 .tc-head{position:relative;text-align:center;padding:64px 0 34px}
 .tc-head::before{content:'';position:absolute;left:50%;top:-200px;width:1000px;max-width:100vw;height:560px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(255,138,61,.22),rgba(255,77,46,.05) 60%,transparent);pointer-events:none;z-index:-1}
@@ -3095,13 +3095,16 @@ footer{border-top:1px solid var(--border);margin-top:10px}
 .tc-cta{margin-top:8px;display:flex;align-items:center;gap:8px;align-self:flex-start;background:none;border:none;padding:0;font:700 14.5px 'Bricolage Grotesque',system-ui,sans-serif;color:var(--c);cursor:pointer}
 .tc-cta .tc-ar{font-family:'JetBrains Mono',monospace;transition:transform .2s}
 .tc-card:hover .tc-ar{transform:translateX(4px)}
-.tc-foot{margin:28px 0 0;text-align:center;font-size:16px;font-weight:500;color:var(--muted,#716A5E)}
+.tc-foot{margin:18px 0 0;text-align:center;font-size:16px;font-weight:500;color:var(--muted,#716A5E)}
 .tc-foot a{color:#E8401F;font-weight:700;cursor:pointer}
 /* La frappe de la phrase sous les cartes de /test : le grand titre du test devient inutile */
-#page-test.tc-embed{max-width:1100px;margin:44px auto 0;padding:0 clamp(16px,3vw,28px)}
-#page-test.tc-embed .t4a-hero-copy{display:none}
-#page-test.tc-embed .t4a-head{justify-content:flex-end;padding-top:6px}
-#page-test.tc-embed .t4a-hero-img{height:clamp(90px,10vw,120px)}
+#page-test.tc-embed{max-width:1100px;margin:0 auto;padding:0 clamp(16px,3vw,28px)}
+#page-test.tc-embed .t4a-wrap{padding:0 0 32px}
+#page-test.tc-embed .t4a-frame{min-height:0}
+#page-test.tc-embed .t4a-head{display:none}
+#page-test.tc-embed .t4a-actionsrow,#page-test.tc-embed .t4a-stats,#page-test.tc-embed .t4a-textwrap,#page-test.tc-embed .t4a-eyebanner{padding-left:0;padding-right:0}
+#page-test.tc-embed .t4a-eyebanner{margin-left:0;margin-right:0}
+#page-test.tc-embed .t4a-actionsrow{padding-top:14px}
 @media(max-width:820px){.tc-cards{grid-template-columns:1fr}.tc-head{padding:40px 0 26px}}
 @media(max-width:480px){.tc-typing{font-size:13.5px;padding:10px 12px}.tc-vis{height:auto;padding:18px;flex-wrap:wrap}.tc-ring{width:76px;height:76px}.tc-ring>div{width:58px;height:58px}}
 </style>
@@ -10504,7 +10507,7 @@ const app={
     this._tcStop();
     const phrase=kpT('tc.demo');
     const durs=this._tcDurs=[{sec:30,l:'30 s',b:'30',u:'sec'},{sec:60,l:'1 min',b:'1',u:'min'},{sec:180,l:'3 min',b:'3',u:'min'},{sec:300,l:'5 min',b:'5',u:'min'},{sec:600,l:'10 min',b:'10',u:'min'}];
-    let sel=this._tcSel=1,i=0,p=0;
+    let sel=this._tcSel=currentUser?1:0,i=0,p=0; // visiteur : seul le test de 30 s est ouvert sans compte, c'est lui qui est choisi d'avance
     el.innerHTML=`<div class="tc-page"><div class="tc-col">
       <header class="tc-head">
         <div class="tc-eyebrow">${kpT('tc.eyebrow')}</div>
@@ -10522,7 +10525,7 @@ const app={
         </article>
         <article class="tc-card" data-n="2" style="--c:var(--violet);--t:#F0EEFF">
           <div class="tc-vis">
-            <div class="tc-ring" id="tc-ring" aria-hidden="true"><div><b id="tc-rbig">1</b><small id="tc-runit">min</small></div></div>
+            <div class="tc-ring" id="tc-ring" aria-hidden="true"><div><b id="tc-rbig">${durs[sel].b}</b><small id="tc-runit">${durs[sel].u}</small></div></div>
             <div class="tc-durs">
               <span>${kpT('tc.duration')}</span>
               <div class="tc-row">${durs.map((d,k)=>`<button type="button" class="tc-dur" data-k="${k}" aria-pressed="${k===sel}">${d.l}</button>`).join('')}</div>
@@ -10531,7 +10534,7 @@ const app={
           <div class="tc-body">
             <div class="tc-titlerow"><span class="tc-key">2</span><h2>${kpT('tc.c2_h')}</h2></div>
             <p class="tc-desc">${kpT('tc.c2_p')}</p>
-            <button type="button" class="tc-cta" id="tc-cta2"><span id="tc-cta2l">${kpT('tc.launch',{d:'1 min'})}</span><span class="tc-ar">→</span></button>
+            <button type="button" class="tc-cta" id="tc-cta2"><span id="tc-cta2l">${kpT('tc.launch',{d:durs[sel].l})}</span><span class="tc-ar">→</span></button>
           </div>
         </article>
       </div>
