@@ -1479,34 +1479,6 @@ a.nav-link{text-decoration:none;display:inline-block}
 .stats-header{margin-bottom:24px}
 .stats-header h1{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:38px;letter-spacing:-0.03em;margin-bottom:6px}
 .stats-header p{font-size:17px;color:#7A7365}
-.cls-path{scrollbar-width:thin;-webkit-mask-image:linear-gradient(90deg,#000 94%,transparent);mask-image:linear-gradient(90deg,#000 94%,transparent)}
-.cls-kpi{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px 18px;transition:transform .2s,box-shadow .2s}
-.cls-kpi:hover{transform:translateY(-2px);box-shadow:0 10px 24px -12px rgba(22,20,15,.18)}
-.cls-chip{display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--border);border-radius:13px;padding:8px 13px;font:inherit;font-size:13.5px;font-weight:600;color:var(--txt);cursor:pointer;transition:border-color .15s,transform .15s}
-.cls-chip:hover{border-color:var(--accent);transform:translateY(-1px)}
-.cls-chip b{font-size:17px;font-weight:800}
-/* Page Classe : Historique de la classe (fil d'activité, api/_class-feed.js) */
-.kfeed{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px 20px 8px;margin-bottom:24px}
-.kfeed-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-.kfeed-h small{font:700 11px 'JetBrains Mono',monospace;color:var(--muted);display:inline-flex;align-items:center;gap:6px}
-.kfeed-live{width:7px;height:7px;border-radius:50%;background:var(--success);display:inline-block;animation:kfeedPulse 2s ease-in-out infinite}
-@keyframes kfeedPulse{50%{opacity:.35}}
-.kfeed-scroll{max-height:440px;overflow-y:auto;overscroll-behavior:contain;padding:2px 4px 12px 0;scrollbar-width:thin}
-.kfeed-list{position:relative;display:flex;flex-direction:column;gap:10px;padding-left:18px}
-.kfeed-list::before{content:'';position:absolute;left:5px;top:8px;bottom:8px;width:2px;border-radius:2px;background:var(--border)}
-.kfeed-ev{position:relative;display:flex;gap:10px;align-items:flex-start;background:var(--light);border:1.5px solid transparent;border-radius:14px;padding:11px 12px}
-.kfeed-ev::before{content:'';position:absolute;left:-17px;top:17px;width:10px;height:10px;border-radius:50%;background:var(--card);border:2.5px solid var(--dot,var(--border))}
-.kfeed-ev.act{border-color:var(--danger)}
-.kfeed-ev.new{animation:kfeedIn .5s cubic-bezier(.3,1.4,.5,1)}
-@keyframes kfeedIn{from{opacity:0;transform:translateY(-12px) scale(.97)}}
-.kfeed-ic{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-size:15px}
-.kfeed-ev p{margin:0;font-size:14px;line-height:1.38;min-width:0;overflow-wrap:anywhere}
-.kfeed-ev time{display:block;font:700 11px 'JetBrains Mono',monospace;color:var(--muted);margin-bottom:2px}
-.kfeed-ev p small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
-.kfeed-do{margin-top:7px;display:block;width:fit-content;font:inherit;font-size:12.5px;font-weight:700;color:#fff;background:var(--accent);border:none;border-radius:8px;padding:5px 10px;cursor:pointer}
-.kfeed-do:disabled{cursor:default;opacity:.85}
-.kfeed-empty{padding:18px 4px 22px;color:var(--muted);font-size:13px;line-height:1.55}
-@media(prefers-reduced-motion:reduce){.kfeed-ev.new,.kfeed-live{animation:none}}
 /* Page Classe : onglets Suivi / Devoirs / Réglages */
 .cls-tabs{display:flex;gap:4px;border-bottom:1px solid var(--border);margin:0 0 24px;overflow-x:auto;scrollbar-width:none}
 .cls-tabs::-webkit-scrollbar{display:none}
@@ -1565,18 +1537,6 @@ a.nav-link{text-decoration:none;display:inline-block}
 @media(max-width:760px){.cset{padding:0 16px}.cset-sec{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.cls-tab{padding:10px 9px;font-size:14px;gap:6px}.cls-tab-n{padding:1px 6px}}
 @media(max-width:520px){.cset-opts{grid-template-columns:minmax(0,1fr)}}
-.hm-t{border-collapse:separate;border-spacing:4px;min-width:820px;width:100%}
-.hm-t th{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:600;color:var(--muted);text-align:center;padding:0 0 6px;vertical-align:bottom;white-space:nowrap}
-.hm-t td.hc{height:28px;min-width:34px;border-radius:7px;transition:transform .12s}
-.hm-t tr.hr{cursor:pointer}
-.hm-t tr.hr:hover td.hc{filter:brightness(.93)}
-.hm-t tr.hr:hover td.hn{color:var(--accent)}
-.hm-t td.hn{font-weight:700;font-size:14px;white-space:nowrap;padding-right:12px;max-width:220px;overflow:hidden;text-overflow:ellipsis}
-.hm-t td.hd{padding:0 8px 0 0;white-space:nowrap}
-.hm-t .hm-btn{background:var(--light);border:1px solid var(--border);border-radius:9px;padding:5px 11px;font:inherit;font-size:12px;font-weight:700;color:var(--txt);cursor:pointer;white-space:nowrap;transition:border-color .15s,color .15s}
-.hm-t .hm-btn:hover{border-color:var(--accent);color:var(--accent)}
-.hm-t th.hl-h{text-align:right;padding-left:10px}
-.hm-t td.hs{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;color:var(--muted);text-align:right;padding-left:10px;white-space:nowrap}
 /* Popup d'assignation de devoir (assistant en 3 étapes) */
 .a2-scrim{position:fixed;inset:0;background:rgba(26,24,20,.38);backdrop-filter:blur(5px);z-index:3000;display:flex;align-items:center;justify-content:center;padding:16px;animation:settings-fade .18s ease}
 .a2-modal{width:520px;max-width:100%;max-height:calc(100vh - 32px);background:var(--card);border-radius:28px;box-shadow:0 40px 100px rgba(26,24,20,.28);display:flex;flex-direction:column;overflow:hidden;animation:settings-pop .28s cubic-bezier(.16,1,.3,1);color:var(--txt)}
@@ -10449,116 +10409,19 @@ const app={
         </div>`;
       return;
     }
-    const classes=etab.classes||[];
-    const g=etab.global||{total:0,activeThisWeek:0,totalSessions:0,avgWpm:null,avgAcc:null};
-    const series=etab.series||[];
-
-    if(classes.length===0){
-      document.getElementById('page-home').innerHTML=`
-        <div style="max-width:760px;margin:0 auto;padding:56px 24px 80px">
-          <div style="font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.07em;text-transform:uppercase;margin-bottom:6px">Espace enseignant</div>
-          <h1 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:34px;letter-spacing:-0.03em;margin:0 0 10px">Bienvenue !</h1>
-          <p style="font-size:15px;color:var(--muted);margin:0 0 32px;line-height:1.6">Ton établissement crée les classes et te les attribue. Partage ensuite le code à tes élèves et suis leur progression ici. Tu peux à tout moment tester l'app comme un élève via le menu Aperçu.</p>
-          <div style="background:var(--card);border:1px solid var(--border);border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:18px">
-            <div style="display:flex;gap:16px;align-items:flex-start">
-              <div style="width:34px;height:34px;border-radius:10px;background:rgba(255,77,46,0.1);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0">1</div>
-              <div><div style="font-weight:700;font-size:15px;margin-bottom:2px">Reçois ta classe</div><div style="font-size:13px;color:var(--muted);line-height:1.5">Ton établissement la crée et te l'attribue. Elle arrive ici avec un code d'invitation unique.</div></div>
-            </div>
-            <div style="display:flex;gap:16px;align-items:flex-start">
-              <div style="width:34px;height:34px;border-radius:10px;background:rgba(255,77,46,0.1);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0">2</div>
-              <div><div style="font-weight:700;font-size:15px;margin-bottom:2px">Partage le code</div><div style="font-size:13px;color:var(--muted);line-height:1.5">Tes élèves se connectent avec leur adresse email scolaire et rejoignent la classe avec le code.</div></div>
-            </div>
-            <div style="display:flex;gap:16px;align-items:flex-start">
-              <div style="width:34px;height:34px;border-radius:10px;background:rgba(255,77,46,0.1);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0">3</div>
-              <div><div style="font-weight:700;font-size:15px;margin-bottom:2px">Suis la progression</div><div style="font-size:13px;color:var(--muted);line-height:1.5">Vitesse, précision, élèves actifs et alertes : tout est ici, classe par classe.</div></div>
-            </div>
-          </div>
-        </div>`;
-      return;
-    }
-
-    const accColor=g.avgAcc!=null&&g.avgAcc>=90?'var(--success)':(g.avgAcc!=null&&g.avgAcc<75?'var(--danger)':'var(--txt)');
-    const statCard=(label,val,unit,sub,valColor)=>`
-      <div style="background:var(--card);border:1px solid var(--border);border-radius:18px;padding:22px 24px">
-        <div style="font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.06em;margin-bottom:10px">${label}</div>
-        <div style="font-size:34px;font-weight:800;line-height:1;color:${valColor||'var(--txt)'}">${val}<span style="font-size:15px;font-weight:500;color:var(--muted)">${unit}</span></div>
-        <div style="font-size:12px;color:var(--muted);margin-top:6px">${sub}</div>
-      </div>`;
-
-    const dayNames=['D','L','M','M','J','V','S'];
-    const today=new Date();
-    const labels=Array.from({length:series.length},(_,i)=>{const d=new Date(today);d.setDate(today.getDate()-(series.length-1-i));return dayNames[d.getDay()];});
-    const maxS=Math.max(1,...series.map(p=>p.sessions));
-    const bars=series.map((p,i)=>`<div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px" title="${p.sessions} session${p.sessions!==1?'s':''}${p.avgWpm!=null?' · '+p.avgWpm+' mpm':''}">
-        <div style="width:62%;background:var(--accent);border-radius:5px 5px 0 0;height:${Math.max(3,Math.round(p.sessions/maxS*70))}px;opacity:${p.sessions?1:.2}"></div>
-        <div style="font-size:10px;color:var(--muted)">${labels[i]}</div>
-      </div>`).join('');
-
-    const inactive=[];const stuck=[];
-    classes.forEach(c=>{((c.alerts&&c.alerts.inactive)||[]).forEach(a=>inactive.push({username:a.username,days:a.days,cls:c.name}));((c.alerts&&c.alerts.stuck)||[]).forEach(a=>stuck.push({username:a.username,sessions:a.sessions,cls:c.name}));});
-    const alertRow=(txt,sub)=>`<div style="display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)"><div style="color:#E5722B;font-size:14px;line-height:1.3">●</div><div><div style="font-size:13px;font-weight:600;color:var(--txt)">${txt}</div><div style="font-size:12px;color:var(--muted)">${sub}</div></div></div>`;
-    const alertsHtml=(inactive.length||stuck.length)
-      ? inactive.slice(0,6).map(a=>alertRow(a.username+' inactif depuis '+a.days+' j',a.cls)).join('')+stuck.slice(0,6).map(a=>alertRow(a.username+' semble bloqué',a.cls+' · '+a.sessions+' sessions, aucune leçon validée')).join('')
-      : `<div style="padding:18px 0;color:var(--muted);font-size:13px">Aucune alerte. Tes élèves sont sur les rails.</div>`;
-
-    const classRows=classes.map(c=>`<div onclick="app.viewClass('${c.id}')" style="display:flex;align-items:center;gap:14px;padding:13px 16px;border-radius:12px;cursor:pointer" onmouseenter="this.style.background='var(--light)'" onmouseleave="this.style.background='transparent'">
-        <div style="width:38px;height:38px;border-radius:10px;background:rgba(255,77,46,0.1);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:var(--accent);font-family:'JetBrains Mono',monospace;flex-shrink:0">${c.name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase()}</div>
-        <div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:700;color:var(--txt)">${c.name}</div><div style="font-size:12px;color:var(--muted);margin-top:1px">${c.memberCount} élève${c.memberCount!==1?'s':''} · ${c.agg.activeThisWeek} actif${c.agg.activeThisWeek!==1?'s':''} cette semaine</div></div>
-        <div style="text-align:right;flex-shrink:0"><div style="font-size:15px;font-weight:800;color:var(--txt)">${c.agg.avgWpm!=null?c.agg.avgWpm:'-'}<span style="font-size:11px;font-weight:500;color:var(--muted)"> mpm</span></div></div>
-        <div style="color:var(--muted);font-size:14px">›</div>
-      </div>`).join('');
-
-    document.getElementById('page-home').innerHTML=`
-      <div style="max-width:1100px;margin:0 auto;padding:44px 24px 80px">
-        <div style="margin-bottom:32px">
-          <div style="font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.07em;text-transform:uppercase;margin-bottom:6px">Tableau de bord</div>
-          <h1 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:36px;letter-spacing:-0.03em;margin:0 0 6px">Bonjour ${currentUser} !</h1>
-          <p style="font-size:15px;color:var(--muted);margin:0">L'activité de tes classes en un coup d'oeil.</p>
-        </div>
-
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:20px">
-          ${statCard('ÉLÈVES ACTIFS',g.activeThisWeek,'','cette semaine sur '+g.total)}
-          ${statCard('SESSIONS',g.totalSessions,'','cumulées')}
-          ${statCard('VITESSE MOY.',g.avgWpm!=null?g.avgWpm:'-',g.avgWpm!=null?' mpm':'',g.avgWpm!=null?'tous élèves confondus':'Pas encore de données')}
-          ${statCard('PRÉCISION MOY.',g.avgAcc!=null?g.avgAcc:'-',g.avgAcc!=null?' %':'',g.avgAcc!=null?'tous élèves confondus':'Pas encore de données',accColor)}
-        </div>
-
-        <div style="background:var(--card);border:1px solid var(--border);border-radius:18px;padding:20px 22px;margin-bottom:20px">
-          <div style="font-size:13px;font-weight:700;margin-bottom:16px">Activité des 7 derniers jours</div>
-          <div style="display:flex;align-items:flex-end;gap:6px;height:90px">${bars}</div>
-        </div>
-
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start">
-          <div style="background:var(--card);border:1px solid var(--border);border-radius:18px;overflow:hidden">
-            <div style="display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--border)"><div style="font-size:15px;font-weight:700">Mes classes</div><button onclick="go('classes')" style="background:none;border:none;cursor:pointer;font-family:inherit;font-size:12px;font-weight:700;color:var(--accent);padding:0">Gérer →</button></div>
-            <div style="padding:6px 4px">${classRows}</div>
-          </div>
-          <div style="background:var(--card);border:1px solid var(--border);border-radius:18px;padding:18px 20px">
-            <div style="font-size:15px;font-weight:700;margin-bottom:6px">Aujourd'hui</div>
-            <div id="today-devoirs"><div style="padding:10px 0;color:var(--muted);font-size:13px">Vérification des devoirs…</div></div>
-            ${alertsHtml}
-          </div>
-        </div>
-      </div>`;
-    this._loadTeacherToday();
+    if(!window.KPProf){this._kpProfWait('page-home',()=>{if(this.view==='home')this.renderHome();});return;}
+    KPProf.home(this);
   },
-
-  async _loadTeacherToday(){
-    let d;
-    try{
-      const r=await fetch('/api/classes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'teacher-today',token:currentToken})});
-      if(!r.ok)return;
-      d=await r.json();
-    }catch{return;}
-    const el=document.getElementById('today-devoirs');
-    if(!el||this.view!=='home')return; // la page a changé entre-temps
-    const rows=[
-      ...d.ungradedItems.map(x=>`<div onclick="app.viewEssays('${x.assignmentId}')" style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);cursor:pointer"><div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:600;color:var(--txt)">${this._esc(x.title)}</div><div style="font-size:12px;color:var(--muted)">${this._esc(x.className)}</div></div><span style="font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:6px;background:rgba(255,77,46,0.1);color:var(--accent);white-space:nowrap">${x.count} à noter</span></div>`),
-      ...d.notSubmitted.map(x=>`<div onclick="app.viewClass('${this._classIdOf(x.className)||''}')" style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);cursor:pointer"><div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:600;color:var(--txt)">${this._esc(x.title)}</div><div style="font-size:12px;color:var(--muted)">${this._esc(x.className)}</div></div><span style="font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:6px;background:var(--light);color:var(--muted);white-space:nowrap">${x.missing} pas rendu${x.missing!==1?'s':''}</span></div>`),
-    ];
-    el.innerHTML=rows.length?rows.join(''):`<div style="padding:10px 0 16px;color:var(--muted);font-size:13px">Rien à corriger, tous les devoirs sont à jour.</div>`;
+  // Espace prof (espace-prof.js : accueil, liste et page d'une classe), chargé à la demande.
+  _kpProfLoad(){
+    if(window.KPProf)return Promise.resolve();
+    return this._kppP||(this._kppP=new Promise((ok,ko)=>{const s=document.createElement('script');s.src='/espace-prof.js?v=1';s.onload=ok;s.onerror=()=>{this._kppP=null;s.remove();ko();};document.head.appendChild(s);}));
   },
-  _classIdOf(name){return ((this.etab&&this.etab.classes)||[]).find(c=>c.name===name)?.id;},
+  _kpProfWait(id,again){
+    const el=document.getElementById(id);if(!el)return;
+    el.innerHTML='<div style="min-height:70vh" aria-busy="true" aria-label="Chargement"></div>';
+    this._kpProfLoad().then(again,()=>{el.innerHTML=`<div style="padding:80px 20px;text-align:center;color:var(--muted)">Impossible de charger l'espace enseignant.<br><button class="btn-primary" style="margin-top:14px;padding:9px 18px" onclick="app.renderCurrent()">Réessayer</button></div>`;});
+  },
 
   /* ── TEST SUR BASE DE TEMPS ──
      Même principe que le test de vitesse, mais c'est le chrono qui décide de la
@@ -18279,53 +18142,8 @@ const app={
       document.getElementById('page-classes').innerHTML=`<div class="stats-section"><div style="padding:80px 20px;text-align:center;color:var(--muted)">Chargement…</div></div>`;
       return;
     }
-    const classes=etab.classes||[];
-    document.getElementById('page-classes').innerHTML=`<div class="stats-section">
-      <div class="stats-header" style="padding-bottom:32px">
-        <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px">
-          <div><h1 style="margin-bottom:4px">Gestion de classes</h1><p style="margin:0">Suis les performances de tes élèves par classe. <a href="#" onclick="event.preventDefault();app.viewArchivedClasses()" style="color:var(--muted);text-decoration:underline">Classes archivées</a></p></div>
-        </div>
-      </div>
-      <div style="max-width:900px;padding-bottom:60px">
-        ${(!isAdmin()&&etab.institution)?(()=>{
-          const inst=etab.institution;
-          const left=inst.seatCount!=null?inst.seatCount-inst.seatsUsed:null;
-          const soon=inst.licenseExpiresAt&&(new Date(inst.licenseExpiresAt)-Date.now())<30*86400000;
-          return `<div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px 18px;margin-bottom:20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted)">
-            <span>${ICONS.school} <b style="color:var(--txt)">${this._esc(inst.name)}</b></span>
-            ${inst.seatCount!=null?`<span>${inst.seatsUsed}/${inst.seatCount} places utilisées${left!=null&&left<=3?` <b style="color:var(--warning)">(${left} restante${left!==1?'s':''})</b>`:''}</span>`:''}
-            ${inst.licenseExpiresAt?`<span${soon?` style="color:var(--warning);font-weight:700"`:''}>Licence jusqu'au ${new Date(inst.licenseExpiresAt).toLocaleDateString('fr-FR')}</span>`:''}
-          </div>`;
-        })():''}
-        ${this._royaleHistoryPanelHTML()}
-        ${classes.length===0?`
-          <div style="text-align:center;padding:80px 20px;color:var(--muted)">
-            <div style="font-size:52px;margin-bottom:16px;color:var(--accent)">${ICONS.school}</div>
-            <div style="font-size:18px;font-weight:700;color:var(--txt);margin-bottom:8px">Aucune classe encore</div>
-            <div style="font-size:14px;max-width:360px;margin:0 auto;line-height:1.6">Les classes sont créées par ton établissement. Dès qu'une classe t'est attribuée, elle apparaît ici avec son code d'invitation.</div>
-          </div>
-        `:`<div style="display:flex;flex-direction:column;gap:10px">
-          ${classes.map(c=>{
-            const init=c.name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
-            return`<div style="background:var(--card);border:1px solid var(--border);border-radius:18px;overflow:hidden;cursor:pointer;transition:box-shadow .15s" onclick="app.viewClass('${c.id}')" onmouseenter="this.style.boxShadow='0 4px 18px rgba(0,0,0,0.07)'" onmouseleave="this.style.boxShadow='none'">
-              <div style="display:flex;align-items:center;gap:16px;padding:18px 20px">
-                <div style="width:44px;height:44px;border-radius:12px;background:rgba(255,77,46,0.1);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:var(--accent);flex-shrink:0;font-family:'JetBrains Mono',monospace">${init}</div>
-                <div style="flex:1;min-width:0">
-                  <div style="font-size:16px;font-weight:700;color:var(--txt)">${c.name}</div>
-                  <div style="font-size:13px;color:var(--muted);margin-top:2px">${c.memberCount} élève${c.memberCount!==1?'s':''} · ${c.agg.activeThisWeek} actif${c.agg.activeThisWeek!==1?'s':''} cette semaine</div>
-                </div>
-                <div style="display:flex;align-items:center;gap:20px">
-                  <div style="text-align:center">
-                    <div style="font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.05em">VITESSE MOY.</div>
-                    <div style="font-size:20px;font-weight:800;color:var(--txt);margin-top:2px">${c.agg.avgWpm!=null?c.agg.avgWpm:'-'}<span style="font-size:12px;color:var(--muted);font-weight:500"> mpm</span></div>
-                  </div>
-                  <button onclick="event.stopPropagation();app.deleteClass('${c.id}')" style="background:none;border:none;cursor:pointer;color:var(--muted);font-size:16px;padding:6px;border-radius:8px;line-height:1;opacity:.6" title="Archiver" onmouseenter="this.style.opacity='1';this.style.color='#E5484D'" onmouseleave="this.style.opacity='.6';this.style.color='var(--muted)'">✕</button>
-                </div>
-              </div>
-            </div>`;
-          }).join('')}
-        </div>`}
-      </div></div>`;
+    if(!window.KPProf){this._kpProfWait('page-classes',()=>{if(this.view==='classes'&&!this._classesSub)this.renderClasses();});return;}
+    KPProf.list(this);
   },
 
   // Historique des parties Battle Royale lancées par ce prof (host_is_teacher
@@ -18435,7 +18253,6 @@ const app={
     this._classesSub='class';
     this._classViewingId=id;
     if(this._cgTimer){clearTimeout(this._cgTimer);this._saveClassGoals();} // vitesse / erreurs modifiées juste avant : on enregistre tout de suite
-    if(!opts.silent)this._classFilter='all';
     if(!opts.silent)document.getElementById(pageId).innerHTML=`<div class="stats-section"><div style="padding:80px 20px;text-align:center;color:var(--muted)">Chargement…</div></div>`;
     let d;
     try{
@@ -18446,197 +18263,19 @@ const app={
     // Re-vérifie qu'on regarde toujours cette classe : un rafraîchissement
     // silencieux en fond ne doit jamais écraser une navigation entre-temps.
     if(this._classesSub!=='class'||this._classViewingId!==id)return;
-    const students=d.students||[];
-    const agg=d.agg||{};
     this._classDetail=d;
     let asg=[];
     try{const ar=await fetch('/api/classes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'assignment-list',token:currentToken,classId:id})});if(ar.ok)asg=(await ar.json()).assignments||[];}catch{}
     if(this._classesSub!=='class'||this._classViewingId!==id)return;
     this._classAsg=asg;
-    const modules=d.modules||[];
-    const nStu=students.length||1;
-    const focusIdx=(()=>{let best=-1,bp=0;modules.forEach((m,i)=>{if(m.avgPct>0&&m.avgPct<100&&m.avgPct>bp){bp=m.avgPct;best=i;}});return best;})();
-    const pathHtml=modules.length?`<div class="cls-path" style="display:flex;gap:0;overflow-x:auto;padding:14px 44px 10px 4px">
-      ${modules.map((m,i)=>{
-        const pct=m.avgPct;
-        const isFocus=i===focusIdx;
-        const ringColor=isFocus?'var(--accent)':pct>=100?'var(--success)':pct>0?'var(--warning)':'var(--border)';
-        const size=isFocus?58:48,inner=isFocus?48:39;
-        const label=pct>=100?'Maîtrisé':isFocus?'Le plus travaillé':pct>0?'En cours':'Pas commencé';
-        return `<div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0;width:92px;position:relative;opacity:${pct>0?1:.6}">
-          ${i>0?`<div style="position:absolute;top:29px;left:-46px;width:92px;height:3px;border-radius:3px;background:${modules[i-1].avgPct>=100?'var(--success)':'var(--border)'};z-index:0"></div>`:''}
-          <div style="width:${size}px;height:${size}px;border-radius:50%;position:relative;z-index:1;display:flex;align-items:center;justify-content:center;margin-top:${isFocus?0:5}px;background:conic-gradient(${ringColor} ${Math.max(pct,pct>0?6:0)}%, var(--border) 0);flex-shrink:0;${isFocus?'box-shadow:0 0 0 5px rgba(255,77,46,.13),0 8px 18px -8px rgba(255,77,46,.5)':''}">
-            <div style="width:${inner}px;height:${inner}px;border-radius:50%;background:var(--card);display:flex;align-items:center;justify-content:center">
-              ${pct>=100?`<span style="color:var(--success);font-size:17px;font-weight:800">✓</span>`:`<span style="font-size:${isFocus?13:11}px;font-weight:700;color:${pct>0?(isFocus?'var(--accent)':'var(--warning)'):'var(--muted)'};font-family:'JetBrains Mono',monospace">${pct}%</span>`}
-            </div>
-          </div>
-          <div style="font-size:11.5px;text-align:center;margin-top:8px;font-weight:700;line-height:1.3;color:var(--txt);padding:0 4px">${this._esc(m.name.replace(/^\d+\.\s*/,''))}</div>
-          <div style="font-size:10px;color:var(--muted);text-align:center;margin-top:1px">${label}</div>
-        </div>`;
-      }).join('')}
-    </div>`:'';
-    const skillBarsHtml=modules.filter(m=>m.avgPct>0).map(m=>{
-      const mPct=m.mastered/nStu*100,pPct=m.inProgress/nStu*100,bPct=m.behind/nStu*100;
-      return `<div style="margin-bottom:16px">
-        <div style="display:flex;justify-content:space-between;margin-bottom:6px">
-          <span style="font-size:13.5px;font-weight:600">${this._esc(m.name.replace(/^\d+\.\s*/,''))}</span>
-          <span style="font-size:11.5px;color:var(--muted);font-family:'JetBrains Mono',monospace">${m.mastered} · ${m.inProgress} · ${m.behind}</span>
-        </div>
-        <div style="height:8px;border-radius:5px;background:var(--light);overflow:hidden;display:flex">
-          <span style="display:block;width:${mPct}%;background:var(--success)"></span>
-          <span style="display:block;width:${pPct}%;background:var(--warning)"></span>
-          <span style="display:block;width:${bPct}%;background:var(--border)"></span>
-        </div>
-      </div>`;
-    }).join('');
-    const weak=d.weakestModule;
-    const skillsCard=modules.length?`<div style="background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px 22px;margin-bottom:24px">
-      <div style="font-size:15px;font-weight:700;margin-bottom:2px">Parcours de compétences</div>
-      <div style="font-size:12.5px;color:var(--muted);margin-bottom:6px">Maîtrise moyenne de la classe, module par module. Chaque module peut être abordé dans n'importe quel ordre.</div>
-      ${pathHtml}
-      ${skillBarsHtml?`<div style="margin-top:18px;padding-top:18px;border-top:1px solid var(--border)">
-        <div style="font-size:12.5px;color:var(--muted);margin-bottom:14px;display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap">Répartition par module
-          <span style="display:inline-flex;align-items:center;gap:5px;font-weight:600"><i style="width:10px;height:10px;border-radius:3px;background:var(--success);display:inline-block"></i>maîtrisé</span>
-          <span style="display:inline-flex;align-items:center;gap:5px;font-weight:600"><i style="width:10px;height:10px;border-radius:3px;background:var(--warning);display:inline-block"></i>en cours</span>
-          <span style="display:inline-flex;align-items:center;gap:5px;font-weight:600"><i style="width:10px;height:10px;border-radius:3px;background:var(--border);display:inline-block"></i>pas commencé</span></div>
-        ${skillBarsHtml}
-      </div>`:''}
-      ${weak?`<div style="margin-top:18px;background:var(--light);border:1px solid var(--border);border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
-        <div style="flex:1;min-width:200px">
-          <div style="font-size:11px;font-weight:700;color:var(--warning);letter-spacing:.05em;margin-bottom:3px">POINT FAIBLE COLLECTIF</div>
-          <div style="font-size:13.5px">« ${this._esc(weak.name.replace(/^\d+\.\s*/,''))} » est en retard sur le reste de la classe <span style="color:var(--muted)">(${weak.avgPct}% de maîtrise en moyenne)</span>.</div>
-        </div>
-        <button onclick="app.openAssignModal('${d.id}')" style="background:var(--accent);color:#fff;border:none;border-radius:9px;padding:8px 14px;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap">Assigner un exercice ciblé</button>
-      </div>`:''}
-    </div>`:'';
-    const nowMs=Date.now();
-    const stuFlags=st=>{const f=[];if(st.daysSinceActive==null)f.push('never');if(st.alertStuck)f.push('stuck');if(st.alertInactive)f.push('inactive');if(st.avgAcc!=null&&st.avgAcc<80)f.push('lowacc');return f;};
-    const flagCount={never:0,stuck:0,inactive:0,lowacc:0};
-    students.forEach(st=>stuFlags(st).forEach(k=>flagCount[k]++));
-    const lateAsg=asg.filter(a=>a.dueDate&&a.total&&a.doneCount<a.total&&new Date(a.dueDate).getTime()+864e5<nowMs);
-    const plural=(n,one,many)=>n>1?many:one;
-    const chipDefs=[
-      ['never',flagCount.never,plural(flagCount.never,"n'a jamais commencé","n'ont jamais commencé"),'var(--border)'],
-      ['stuck',flagCount.stuck,plural(flagCount.stuck,'élève bloqué','élèves bloqués'),'var(--danger)'],
-      ['inactive',flagCount.inactive,plural(flagCount.inactive,'élève inactif','élèves inactifs'),'var(--warning)'],
-      ['lowacc',flagCount.lowacc,'sous 80 % de précision','var(--danger)']
-    ].filter(c=>c[1]>0);
-    const todoChips=chipDefs.map(c=>`<button class="cls-chip" data-fchip="${c[0]}" onclick="app.filterClassStudents('${c[0]}')"><span style="width:9px;height:9px;border-radius:50%;background:${c[3]};display:inline-block"></span><b>${c[1]}</b>${c[2]}</button>`).join('')
-      +(lateAsg.length?`<button class="cls-chip" onclick="app.setClassTab('devoirs')"><span style="width:9px;height:9px;border-radius:50%;background:var(--danger);display:inline-block"></span><b>${lateAsg.length}</b>${plural(lateAsg.length,'devoir en retard','devoirs en retard')}</button>`:'');
-    const todoHtml=students.length&&todoChips?`<div style="background:linear-gradient(120deg,rgba(255,77,46,.07),var(--card) 60%);border:1px solid var(--border);border-radius:16px;padding:18px 22px;margin-bottom:24px;display:flex;align-items:center;gap:20px;flex-wrap:wrap">
-      <img src="/images/keypace-mascot-idea.webp" alt="" loading="lazy" decoding="async" style="height:84px;width:auto;flex-shrink:0">
-      <div style="flex:1;min-width:240px">
-        <div style="font-size:15px;font-weight:700;margin-bottom:10px">À suivre</div>
-        <div style="display:flex;flex-wrap:wrap;gap:10px">${todoChips}</div>
-      </div>
-    </div>`:'';
-    const HM_SHORT=['Base','Haut','Bas','Phrases','Maj.','Ponct.','Acc. dir.','Circ.','Tréma','Chiffres','Symb. 1','Symb. 2','Vitesse'];
-    const HM_COLORS=['#FF4D2E','#2a78d6','#1FA971','#8b5cf6','#F08A24','#0ea5a4'];
-    const hmCell=p=>!p||!p.t||!p.c?'var(--border)':p.c>=p.t?'var(--success)':p.c/p.t>=.5?'var(--warning)':'#f2c9a0';
-    const hmHtml=students.length&&students[0].modulesProgress?`<div id="class-hm-card" style="background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px 22px;margin-bottom:24px">
-      <div style="font-size:15px;font-weight:700;margin-bottom:2px">Qui en est où ?</div>
-      <div style="font-size:12.5px;color:var(--muted);margin-bottom:14px">Une ligne par élève, une case par module. Clique sur une ligne pour ouvrir la fiche de l'élève.</div>
-      <div style="display:flex;gap:6px 16px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);font-weight:600;margin-bottom:14px">
-        <span style="display:inline-flex;align-items:center;gap:6px"><i style="width:12px;height:12px;border-radius:4px;background:var(--success);display:inline-block"></i>Maîtrisé</span>
-        <span style="display:inline-flex;align-items:center;gap:6px"><i style="width:12px;height:12px;border-radius:4px;background:var(--warning);display:inline-block"></i>En cours (au moins la moitié)</span>
-        <span style="display:inline-flex;align-items:center;gap:6px"><i style="width:12px;height:12px;border-radius:4px;background:#f2c9a0;display:inline-block"></i>Débuté</span>
-        <span style="display:inline-flex;align-items:center;gap:6px"><i style="width:12px;height:12px;border-radius:4px;background:var(--border);display:inline-block"></i>Pas commencé</span>
-      </div>
-      <div id="class-stu-note" style="display:none;align-items:center;gap:10px;margin:0 0 10px;font-size:13px;color:var(--muted)"></div>
-      <div style="overflow-x:auto"><table class="hm-t"><thead><tr><th></th><th></th>${modules.map((m,i)=>`<th title="${this._esc(m.name)}">${this._esc(HM_SHORT[i]||m.name.replace(/^\d+\.\s*/,''))}</th>`).join('')}<th></th><th class="hl-h">Dernière activité</th><th></th></tr></thead>
-      <tbody id="class-hm-body">${students.map((st,si)=>{
-        const nm=(st.fullName||st.username||'?');
-        const ini=this._esc(nm.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'?');
-        const stats=st.avgWpm!=null?`${st.avgWpm} mpm · <span style="${st.avgAcc!=null&&st.avgAcc<80?'color:var(--danger)':''}">${st.avgAcc!=null?st.avgAcc+'%':'-'}</span>`:'<span style="color:var(--danger)">jamais connecté</span>';
-        const badge=st.alertStuck?'<span style="font-size:10.5px;font-weight:700;color:var(--danger);background:rgba(229,72,77,0.1);padding:1px 7px;border-radius:99px;margin-left:6px">⚠ bloqué</span>':st.alertInactive?'<span style="font-size:10.5px;font-weight:700;color:var(--warning);background:rgba(229,114,43,0.1);padding:1px 7px;border-radius:99px;margin-left:6px">⚠ inactif</span>':'';
-        const last=st.daysSinceActive==null?'jamais':st.daysSinceActive===0?"aujourd'hui":st.daysSinceActive===1?'hier':'il y a '+st.daysSinceActive+' j';
-        const lastColor=st.daysSinceActive!=null&&st.daysSinceActive>=7?'var(--warning)':'var(--muted)';
-        return `<tr class="hr" data-f="${stuFlags(st).join(' ')}" onclick="app.viewStudent('${d.id}','${st.studentId}')" title="Ouvrir la fiche de ${this._esc(nm)}">
-          <td class="hn"><span style="display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;font:700 10.5px 'JetBrains Mono',monospace;color:#fff;margin-right:9px;vertical-align:middle;background:${HM_COLORS[si%HM_COLORS.length]}">${ini}</span>${this._studentPrimary(st)}${badge}</td>
-          <td class="hd"><button class="hm-btn" onclick="event.stopPropagation();app.viewStudent('${d.id}','${st.studentId}')">Voir le détail ›</button></td>
-          ${modules.map((m,mi)=>{const p=(st.modulesProgress||[])[mi];return `<td class="hc" style="background:${hmCell(p)}" title="${this._esc(m.name.replace(/^\d+\.\s*/,''))} : ${p?p.c+'/'+p.t+' leçons':'-'}"></td>`;}).join('')}
-          <td class="hs">${stats}</td><td class="hs" style="color:${lastColor}">${last}</td><td style="color:var(--muted);font-size:14px">›</td>
-        </tr>`;
-      }).join('')}</tbody></table></div>
-    </div>`:'';
-    const asgHtml=`<div id="class-asg-card" style="background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:24px">
-      <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--border)">
-        <div style="font-size:15px;font-weight:700">Devoirs ${asg.length?`<span style="font-size:13px;font-weight:600;color:var(--muted)">· ${asg.length}</span>`:''}</div>
-        <button onclick="app.openAssignModal('${d.id}')" style="background:var(--accent);color:#fff;border:none;border-radius:10px;padding:8px 16px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;box-shadow:0 5px 14px rgba(255,77,46,.3)">+ Assigner un devoir</button>
-      </div>
-      ${asg.length===0?`<div style="padding:26px 20px;text-align:center;color:var(--muted);font-size:13px">Aucun devoir. Assigne un exercice à réaliser pour la classe.</div>`:asg.map(a=>{
-        const pct=a.total?Math.round(a.doneCount/a.total*100):0;
-        const due=a.dueDate?new Date(a.dueDate).toLocaleDateString('fr-FR'):null;
-        const late=lateAsg.indexOf(a)>=0;
-        const ty=a.mode==='module'?['📘','rgba(14,155,196,.14)','Module']:a.mode==='essay'?['✍️','rgba(139,92,246,.13)','Rédaction']:a.mode==='vocal'?['🎧','rgba(240,138,36,.15)','Dictée']:['⌨️','rgba(31,169,113,.13)','Exercice'];
-        const barColor=pct>=100?'var(--success)':late?'var(--danger)':'var(--warning)';
-        return`<div class="asg-row">
-          <div style="width:44px;height:44px;border-radius:13px;background:${ty[1]};display:flex;align-items:center;justify-content:center;font-size:20px">${ty[0]}</div>
-          <div style="min-width:0"><div style="font-weight:700;font-size:14.5px;overflow-wrap:anywhere">${this._esc(a.title)}</div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:5px"><span class="asg-tag">${ty[2]}</span>${a.studentId?`<span class="asg-tag">${kpT('asg.for_student',{name:this._esc(a.studentName||'')})}</span>`:''}${a.targetWpm?`<span class="asg-tag">Objectif ${a.targetWpm} mpm</span>`:''}${pct>=100?'<span class="asg-tag done">Terminé ✓</span>':''}${late?`<span class="asg-tag late">${a.total-a.doneCount} en retard</span>`:''}</div></div>
-          <div class="asg-due" style="font-size:12.5px;font-weight:600;color:${late?'var(--danger)':'var(--muted)'}">${due?('Échéance '+due):'Sans échéance'}</div>
-          <div class="asg-prog">
-            <div style="font-size:13px;font-weight:700;color:${pct>=100?'var(--success)':'var(--txt)'}">${a.doneCount}/${a.total} terminé${a.doneCount!==1?'s':''}</div>
-            <div style="height:7px;background:var(--light);border-radius:4px;margin-top:6px;overflow:hidden"><div style="height:100%;width:${pct}%;background:${barColor};border-radius:4px"></div></div>
-          </div>
-          <div style="display:flex;align-items:center;gap:2px">
-          ${a.mode==='essay'?`<button onclick="app.viewEssays('${a.id}')" style="background:var(--light);border:1px solid var(--border);border-radius:9px;padding:7px 12px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;color:var(--txt);white-space:nowrap;margin-right:4px"><span style="color:var(--accent)">${ICONS.fileText}</span> Voir les copies</button>`:`<button onclick="app.viewAssignmentDetail('${a.id}')" style="background:var(--light);border:1px solid var(--border);border-radius:9px;padding:7px 12px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;color:var(--txt);white-space:nowrap;margin-right:4px"><span style="color:var(--accent)">${ICONS.fileText}</span> Voir le détail</button>`}
-          <button onclick="app.editAssignment('${a.id}','${d.id}')" title="Modifier" style="background:none;border:none;cursor:pointer;color:var(--muted);font-size:14px;padding:4px;opacity:.6;margin-right:2px" onmouseenter="this.style.opacity='1';this.style.color='var(--accent)'" onmouseleave="this.style.opacity='.6';this.style.color='var(--muted)'">${ICONS.pencil}</button>
-          <button onclick="app.deleteAssignment('${a.id}','${d.id}')" title="Supprimer" style="background:none;border:none;cursor:pointer;color:var(--muted);font-size:14px;padding:4px;opacity:.6" onmouseenter="this.style.opacity='1';this.style.color='var(--danger)'" onmouseleave="this.style.opacity='.6';this.style.color='var(--muted)'">✕</button>
-          </div>
-        </div>`;
-      }).join('')}
-    </div>`;
     // Onglets : l'onglet ouvert est gardé pour la même classe (Actualiser, retour d'une fiche élève), Suivi pour une autre classe.
     if(this._classTabFor!==d.id){this._classTabFor=d.id;this._classTab='suivi';}
     if(!opts.silent||!this._cgDraft||this._cgDraft.id!==d.id)this._cgDraft={id:d.id,wpm:(d.goals||{}).minWpm||20,err:(d.goals||{}).maxErrors!=null?d.goals.maxErrors:8};
-    const tab=['suivi','devoirs','reglages'].includes(this._classTab)?this._classTab:'suivi';
-    const clsTab=(k,label,extra)=>`<button class="cls-tab" id="cls-tab-${k}" role="tab" data-ctab="${k}" aria-controls="cls-panel-${k}" aria-selected="${tab===k}" tabindex="${tab===k?0:-1}" onclick="app.setClassTab('${k}')">${label}${extra||''}</button>`;
-    const clsTabs=clsTab('suivi',kpT('cls.tab_follow'))
-      +clsTab('devoirs',kpT('cls.tab_asg'),lateAsg.length?`<span class="cls-tab-n late">${kpT('cls.tab_late',{n:lateAsg.length})}</span>`:asg.length?`<span class="cls-tab-n">${asg.length}</span>`:'')
-      +clsTab('reglages',kpT('cls.tab_settings'));
-    document.getElementById(pageId).innerHTML=`<div class="stats-section">
-      <div class="stats-header" style="padding-bottom:24px">
-        <button onclick="app.backFromClass()" style="background:none;border:none;cursor:pointer;font-family:inherit;font-size:13px;font-weight:600;color:var(--muted);padding:0 0 10px;display:flex;align-items:center;gap:5px">${isAdmin()?'‹ Retour':'← Toutes les classes'}</button>
-        <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px">
-          <div><h1 style="margin-bottom:4px;display:flex;align-items:center;gap:10px">${d.name}<button onclick="app.renameClass('${d.id}','${this._esc(d.name).replace(/'/g,"\\'")}')" title="Renommer la classe" style="background:none;border:none;cursor:pointer;color:var(--muted);font-size:15px;padding:2px" onmouseenter="this.style.color='var(--accent)'" onmouseleave="this.style.color='var(--muted)'">${ICONS.pencil}</button></h1><p style="margin:0">${students.length} élève${students.length!==1?'s':''}</p></div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <button onclick="app.exportClassCSV()" ${students.length?'':'disabled'} style="background:none;border:1px solid var(--border);border-radius:10px;padding:8px 14px;font-size:13px;font-weight:600;cursor:${students.length?'pointer':'not-allowed'};color:var(--txt);opacity:${students.length?'1':'.5'}">⬇ CSV</button>
-            <button onclick="app.exportClassPDF()" ${students.length?'':'disabled'} style="background:none;border:1px solid var(--border);border-radius:10px;padding:8px 14px;font-size:13px;font-weight:600;cursor:${students.length?'pointer':'not-allowed'};color:var(--txt);opacity:${students.length?'1':'.5'}">⬇ PDF</button>
-            <button id="class-refresh-btn" onclick="app.viewClass('${d.id}',{silent:true})" style="background:none;border:1px solid var(--border);border-radius:10px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer;color:var(--txt)">↻ Actualiser</button>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0 0 60px">
-        <div class="cls-tabs" id="cls-tabs" role="tablist" aria-label="${this._esc(d.name)}" onkeydown="app._classTabKey(event)">${clsTabs}</div>
-        <div class="cls-panel" id="cls-panel-suivi" role="tabpanel" aria-labelledby="cls-tab-suivi"${tab==='suivi'?'':' hidden'}>
-        ${students.length>0?`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:24px">
-          ${(()=>{
-            const tot=agg.total!=null?agg.total:students.length,act=agg.activeThisWeek||0;
-            const lab=(ic,t)=>`<div style="display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.05em;margin-bottom:8px"><span style="width:26px;height:26px;border-radius:8px;background:var(--light);display:inline-flex;align-items:center;justify-content:center;font-size:14px;letter-spacing:0">${ic}</span>${t}</div>`;
-            return `<div class="cls-kpi">${lab('👥','ÉLÈVES')}<div style="font-size:30px;font-weight:800">${tot}</div></div>
-          <div class="cls-kpi">${lab('⚡','ACTIFS / SEM.')}<div style="font-size:30px;font-weight:800">${act}<span style="font-size:14px;color:var(--muted);font-weight:500"> / ${tot}</span></div><div style="height:6px;border-radius:4px;background:var(--light);margin-top:10px;overflow:hidden"><div style="height:100%;width:${tot?Math.min(100,Math.round(act/tot*100)):0}%;background:var(--accent);border-radius:4px"></div></div></div>
-          <div class="cls-kpi">${lab('🚀','VITESSE MOY.')}<div style="font-size:30px;font-weight:800">${agg.avgWpm!=null?agg.avgWpm:'-'}<span style="font-size:14px;color:var(--muted);font-weight:500"> mpm</span></div></div>
-          <div class="cls-kpi">${lab('🎯','PRÉCISION MOY.')}<div style="font-size:30px;font-weight:800">${agg.avgAcc!=null?agg.avgAcc:'-'}<span style="font-size:14px;color:var(--muted);font-weight:500">${agg.avgAcc!=null?' %':''}</span></div></div>`;
-          })()}
-        </div>`:''}
-
-        ${todoHtml}
-        ${students.length?this._feedCard(d.id,d.feed||[]):''}
-        ${skillsCard}
-        ${hmHtml}
-
-        ${students.length===0?`
-          <div style="text-align:center;padding:64px 20px;color:var(--muted)">
-            <div style="width:60px;height:60px;border-radius:16px;background:var(--light);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 16px">${ICONS.user}</div>
-            <div style="font-size:16px;font-weight:700;color:var(--txt);margin-bottom:6px">Aucun élève encore</div>
-            <div style="font-size:13px;max-width:320px;margin:0 auto;line-height:1.6">Contacte ton établissement KeyPace pour ajouter tes élèves à cette classe.</div>
-          </div>
-        `:''}
-        </div>
-        <div class="cls-panel" id="cls-panel-devoirs" role="tabpanel" aria-labelledby="cls-tab-devoirs"${tab==='devoirs'?'':' hidden'}>${asgHtml}</div>
-        <div class="cls-panel" id="cls-panel-reglages" role="tabpanel" aria-labelledby="cls-tab-reglages"${tab==='reglages'?'':' hidden'}>${this._classSettingsPanel()}</div>
-      </div></div>`;
-    this._applyClassFilter();
+    if(!window.KPProf){
+      try{await this._kpProfLoad();}catch{document.getElementById(pageId).innerHTML=`<div class="stats-section"><div style="padding:60px 20px;text-align:center;color:var(--muted)">Impossible de charger la classe.<br><button onclick="app.viewClass('${id}')" style="margin-top:14px;background:none;border:1px solid var(--border);border-radius:10px;padding:8px 16px;cursor:pointer">Réessayer</button></div></div>`;return;}
+      if(this._classesSub!=='class'||this._classViewingId!==id)return;
+    }
+    KPProf.cls(this,d,asg);
     if(this._csFlash){const f=this._csFlash;this._csFlash=null;this._csSay(f,kpT('cls.saved_short'),true);}
     // Pas de rafraîchissement automatique : la page ne doit jamais bouger toute
     // seule pendant que le prof la lit. Il actualise lui-même via "↻ Actualiser".
@@ -18661,34 +18300,6 @@ const app={
     if(diff===1)return 'hier · '+hm;
     return d.toLocaleDateString('fr-BE',{weekday:'short',day:'numeric',month:'numeric'})+' · '+hm;
   },
-  _feedRow(e,classId,isNew){
-    const esc=s=>this._esc(String(s==null?'':s)),who=`<b>${esc(e.name)}</b>`,q=s=>'« '+esc(s)+' »';
-    const ASG={essay:'Rédaction',module:'Module',vocal:'Dictée',written:'Exercice',lesson:'Leçon',test:'Test de vitesse'};
-    let ic,bg,dot,txt,sub='';
-    switch(e.type){
-      case 'lesson':ic='✓';bg='rgba(31,169,113,.14)';dot='var(--success)';txt=`${who} a validé la leçon ${q(this._feedLessonTitle(e.lessonId))}`;sub=e.wpm!=null?`à ${e.wpm} mots/min`:'';break;
-      case 'record':ic='🏁';bg='rgba(255,77,46,.12)';dot='var(--accent)';txt=`${who} bat son record : ${e.wpm} mots/min`;sub=`Test de vitesse · ancien record ${e.prev}`;break;
-      case 'assignment':ic='✉';bg='rgba(139,92,246,.13)';dot='#8b5cf6';txt=`${who} a rendu le devoir ${q(e.title)}`;sub=(ASG[e.mode]||'Devoir')+(e.words?` · ${e.words} mots`:'');break;
-      case 'stuck_lesson':ic='⚠';bg='rgba(229,72,77,.12)';dot='var(--danger)';txt=`${who} bloque sur ${q(this._feedLessonTitle(e.lessonId))}`;sub=`${e.attempts} essais · précision récente ${e.acc} %`;break;
-      case 'stuck':ic='⚠';bg='rgba(229,72,77,.12)';dot='var(--danger)';txt=`${who} n'a encore validé aucune leçon`;sub=`après ${e.sessions} séances`;break;
-      case 'inactive':ic='💤';bg='var(--card)';dot='var(--danger)';txt=`${who} n'a plus travaillé depuis ${e.days} jours`;break;
-      case 'never':ic='💤';bg='var(--card)';dot='var(--danger)';txt=`${who} n'a pas encore commencé`;sub=`dans la classe depuis ${e.days} jours`;break;
-      case 'member_add':ic='＋';bg='rgba(31,169,113,.14)';dot='var(--success)';txt=e.source==='restore'?`${who} a été remis dans la classe`:`${who} a rejoint la classe`;sub=e.source==='join-code'?'avec le code de classe':e.by?`par ${esc(e.by)}`:'';break;
-      case 'member_remove':ic='−';bg='rgba(229,72,77,.12)';dot='var(--danger)';txt=`${who} a été retiré de la classe`;sub=e.by?`par ${esc(e.by)}`:'';break;
-      default:return '';
-    }
-    let act='';
-    if(e.act){
-      if(e.type==='member_remove'&&e.restorable){
-        act=`<button class="kfeed-do" onclick="app._restoreStudent('${esc(classId)}','${esc(e.studentId)}',this)">Remettre dans la classe</button>`;
-      }else if(e.assignmentId){
-        act=`<button class="kfeed-do" title="Envoie un rappel pour le devoir ${q(e.assignmentTitle)}" onclick="app._feedRemind(this,'${esc(e.assignmentId)}','${esc(e.studentId)}')">Relancer</button>`;
-        sub=(sub?sub+' · ':'')+`devoir ${q(e.assignmentTitle)} pas encore fait`;
-      }else if(e.type==='stuck_lesson'||e.type==='stuck')act=`<button class="kfeed-do" onclick="app.openAssignModal('${esc(classId)}',{studentId:'${esc(e.studentId)}'})">Assigner un exercice</button>`;
-      else act=`<button class="kfeed-do" onclick="app.viewStudent('${esc(classId)}','${esc(e.studentId)}')">Voir la fiche</button>`;
-    }
-    return `<div class="kfeed-ev${e.act?' act':''}${isNew?' new':''}" style="--dot:${dot}"><span class="kfeed-ic" style="background:${bg}">${ic}</span><p><time datetime="${new Date(e.t).toISOString()}">${this._feedTime(e.t)}</time>${txt}${sub?`<small>${sub}</small>`:''}${act}</p></div>`;
-  },
   async _feedRemind(btn,assignmentId,studentId){
     btn.disabled=true;btn.textContent='…';
     try{
@@ -18698,23 +18309,12 @@ const app={
       btn.textContent=d.alreadyPending?'✓ Rappel déjà envoyé':'✓ Rappel envoyé';btn.style.background='var(--success)';
     }catch(e){btn.disabled=false;btn.textContent='Relancer';alert(e.message||'Erreur réseau.');}
   },
-  _feedListHtml(classId,feed,newIds){
-    if(!feed.length)return `<div class="kfeed-empty">Rien de neuf ces 14 derniers jours. Les leçons validées, les records et les devoirs rendus s'afficheront ici au fur et à mesure.</div>`;
-    return `<div class="kfeed-list">${feed.map(e=>this._feedRow(e,classId,newIds&&newIds.has(e.id))).join('')}</div>`;
-  },
-  _feedCard(classId,feed){
-    this._feedKey=feed.map(e=>e.id).join('|');
-    return `<div class="kfeed" id="kfeed-card">
-      <div class="kfeed-h"><div style="font-size:15px;font-weight:700">Historique de la classe</div><small><span class="kfeed-live"></span><span id="kfeed-upd">mis à jour en direct</span></small></div>
-      <div class="kfeed-scroll" id="kfeed-scroll" aria-live="polite">${this._feedListHtml(classId,feed)}</div>
-    </div>`;
-  },
-  // Sondage léger toutes les 30 s, seulement quand le fil est à l'écran et l'onglet visible. Seul le
-  // contenu du cadre change, et seulement si la liste des événements a changé (boutons « envoyé » gardés sinon).
+  // Sondage léger toutes les 30 s, seulement quand le bandeau « en direct » est à l'écran et l'onglet visible.
+  // Seuls le bandeau et l'historique changent (espace-prof.js, KPProf.feed) : la page ne bouge jamais toute seule.
   _startFeedPoll(classId){
     clearInterval(this._feedTimer);
     const tick=async()=>{
-      const box=document.getElementById('kfeed-scroll');
+      const box=document.getElementById('kpp-tick');
       if(!box||this.view!=='classes'||this._classesSub!=='class'||this._classViewingId!==classId){clearInterval(this._feedTimer);this._feedTimer=null;return;}
       if(document.hidden||!box.offsetParent||this._feedBusy)return;
       this._feedBusy=true;
@@ -18722,41 +18322,10 @@ const app={
         const r=await fetch('/api/classes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'class-feed',token:currentToken,classId})});
         if(!r.ok)return;
         const {feed=[]}=await r.json();
-        if(this._classViewingId!==classId)return;
-        const upd=document.getElementById('kfeed-upd');
-        if(upd)upd.textContent='en direct · '+new Date().toLocaleTimeString('fr-BE',{hour:'2-digit',minute:'2-digit'});
-        const key=feed.map(e=>e.id).join('|');
-        if(key===this._feedKey)return;
-        const old=new Set((this._feedKey||'').split('|'));
-        this._feedKey=key;
-        const b=document.getElementById('kfeed-scroll');
-        if(b)b.innerHTML=this._feedListHtml(classId,feed,new Set(feed.filter(e=>!old.has(e.id)).map(e=>e.id)));
-        // Le tableau des élèves et les compteurs de devoirs ne bougent pas tout seuls (choix voulu) :
-        // on signale qu'ils sont en retard sur l'historique, le prof actualise quand il veut.
-        const rb=document.getElementById('class-refresh-btn');
-        if(rb&&!rb.dataset.fresh){rb.dataset.fresh='1';rb.textContent='↻ Nouveaux résultats : actualiser';rb.style.borderColor='var(--accent)';rb.style.color='var(--accent)';rb.style.background='rgba(255,77,46,.08)';}
+        if(this._classViewingId===classId&&window.KPProf)KPProf.feed(this,classId,feed);
       }catch{}finally{this._feedBusy=false;}
     };
     this._feedTimer=setInterval(tick,30000);
-  },
-
-  filterClassStudents(key){
-    this._classFilter=this._classFilter===key?'all':key;
-    if(this._classTab!=='suivi')this.setClassTab('suivi');
-    this._applyClassFilter();
-    if(this._classFilter!=='all'){const el=document.getElementById('class-hm-card')||document.getElementById('class-stu-card');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});}
-  },
-
-  _applyClassFilter(){
-    const f=this._classFilter||'all';
-    document.querySelectorAll('#class-stu-list [data-f],#class-hm-body [data-f]').forEach(r=>{r.style.display=(f==='all'||r.dataset.f.split(' ').indexOf(f)>=0)?(r.tagName==='TR'?'':'grid'):'none';});
-    document.querySelectorAll('[data-fchip]').forEach(c=>{const on=c.dataset.fchip===f;c.style.borderColor=on?'var(--accent)':'var(--border)';c.style.background=on?'rgba(255,77,46,.08)':'var(--card)';});
-    const note=document.getElementById('class-stu-note');
-    if(note){
-      const labels={never:"Élèves qui n'ont jamais commencé",stuck:'Élèves bloqués',inactive:'Élèves inactifs',lowacc:'Élèves sous 80 % de précision'};
-      if(f==='all'){note.style.display='none';note.innerHTML='';}
-      else{note.style.display='flex';note.innerHTML='<span style="font-weight:700;color:var(--txt)">'+labels[f]+'</span><button onclick="app.filterClassStudents(\''+f+'\')" style="background:none;border:none;color:var(--accent);font:inherit;font-weight:700;cursor:pointer;padding:0">Tout afficher</button>';}
-    }
   },
 
   copyClassLink(link){
@@ -19406,33 +18975,12 @@ const app={
     w.document.write(html);w.document.close();
   },
 
-  async viewStudent(classId,studentId){
-    const pageId='page-classes';
-    // Le rafraîchissement silencieux périodique de viewClass() (voir plus
-    // bas) ne se base que sur _classesSub==='class' : sans ce changement, il
-    // continuait de tourner pendant qu'on regardait le détail d'un élève et
-    // écrasait cette page toutes les 25s, ramenant sans prévenir à la classe.
-    clearInterval(this._classRefreshTimer);
-    this._classesSub='student';
-    // Numérote l'appel (même principe que bossLoad()) : si on clique vite sur
-    // un autre élève (ou qu'on repart ailleurs) avant la fin de ce fetch, un
-    // appel plus ancien ne doit jamais écraser l'affichage d'un appel plus
-    // récent avec une réponse arrivée en désordre.
-    const seq=(this._sdLoadSeq=(this._sdLoadSeq||0)+1);
-    document.getElementById(pageId).innerHTML=`<div class="stats-section"><div style="padding:80px 20px;text-align:center;color:var(--muted)">Chargement…</div></div>`;
-    let d;
-    try{
-      const r=await fetch('/api/classes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'student-detail',token:currentToken,classId,studentId})});
-      d=await r.json();
-      if(!r.ok){if(this._sdLoadSeq!==seq)return;document.getElementById(pageId).innerHTML=`<div class="stats-section"><div style="padding:60px 20px;text-align:center;color:var(--muted)">${d.error||kpT('net.generic')}<br><button onclick="app.viewClass('${classId}')" style="margin-top:14px;background:none;border:1px solid var(--border);border-radius:10px;padding:8px 16px;cursor:pointer">← Retour</button></div></div>`;return;}
-    }catch{if(this._sdLoadSeq!==seq)return;document.getElementById(pageId).innerHTML=`<div class="stats-section"><div style="padding:60px 20px;text-align:center;color:var(--muted)">Erreur réseau.</div></div>`;return;}
-    if(this._sdLoadSeq!==seq)return;
-    this._sd={classId,studentId,...d};
-    this._sdFilter='all';
-    this._renderSD();
+  // Fiche d'un élève : à droite de la liste des élèves, dans la page de la classe (espace-prof.js).
+  viewStudent(classId,studentId){
+    if(window.KPProf&&this._classesSub==='class'&&this._classViewingId===classId&&document.getElementById('kpp-detail'))return KPProf.pick(this,studentId,true);
+    if(this._classTabFor===classId)this._classTab='suivi';
+    this._kppPick=studentId;return this.viewClass(classId);
   },
-
-  _sdSetFilter(f){this._sdFilter=f;this._renderSD();},
 
   async removeStudentFromClass(classId,studentId,name){
     // Nom lu sur la fiche ouverte (pas dans l'attribut onclick : une apostrophe, « O'Neil », cassait le bouton).
@@ -19469,69 +19017,6 @@ const app={
     b.onclick=async()=>{b.disabled=true;if(await onUndo())el.remove();else b.disabled=false;};
     el.append(span,b);document.body.appendChild(el);
     setTimeout(()=>{if(el.isConnected)el.remove();},12000);
-  },
-
-  _renderSD(){
-    const pageId='page-classes';
-    const d=this._sd;if(!d)return;
-    const s=d.summary||{};
-    const f=this._sdFilter||'all';
-    const allHist=d.history||[];
-    const hist=(f==='all'?allHist:allHist.filter(t=>f==='lesson'?t.mode==='lesson':(t.mode==='test'||!t.mode))).slice(-30);
-    const accColor=s.avgAcc!=null&&s.avgAcc>=90?'var(--success)':(s.avgAcc!=null&&s.avgAcc<75?'var(--danger)':'var(--txt)');
-    const last=s.daysSinceActive==null?'jamais':s.daysSinceActive===0?"aujourd'hui":s.daysSinceActive===1?'hier':'il y a '+s.daysSinceActive+' j';
-    const card=(label,val,unit,valColor)=>`<div style="background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px 20px"><div style="font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.05em;margin-bottom:6px">${label}</div><div style="font-size:26px;font-weight:800;color:${valColor||'var(--txt)'}">${val}<span style="font-size:13px;color:var(--muted);font-weight:500">${unit||''}</span></div></div>`;
-    const maxW=Math.max(20,...hist.map(t=>t.wpm||0));
-    const bars=hist.length?hist.map(t=>{
-      const h=Math.max(6,Math.round((t.wpm||0)/maxW*120));
-      const dt=new Date(t.t);
-      const isLesson=t.mode==='lesson';
-      return`<div style="flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px" title="${dt.toLocaleDateString('fr-FR')} · ${t.wpm} mpm · ${t.acc}% · ${isLesson?'Cours':'Test'}">
-        <div style="font-size:11px;font-weight:700;color:var(--txt)">${t.wpm}</div>
-        <div style="width:74%;background:${isLesson?'#6E8BE8':'var(--accent)'};border-radius:4px 4px 0 0;height:${h}px"></div>
-        ${hist.length<=14?`<div style="font-size:9px;color:var(--muted)">${dt.getDate()}/${dt.getMonth()+1}</div>`:''}
-      </div>`;
-    }).join(''):'<div style="color:var(--muted);font-size:13px;padding:30px 0;text-align:center;width:100%">Aucun test pour ce filtre.</div>';
-    const fbtn=(key,label)=>`<button onclick="app._sdSetFilter('${key}')" style="background:${f===key?'var(--accent)':'transparent'};color:${f===key?'#fff':'var(--muted)'};border:1px solid ${f===key?'var(--accent)':'var(--border)'};border-radius:8px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit">${label}</button>`;
-    document.getElementById(pageId).innerHTML=`<div class="stats-section">
-      <div class="stats-header" style="padding-bottom:24px">
-        <button onclick="app.viewClass('${d.classId}')" style="background:none;border:none;cursor:pointer;font-family:inherit;font-size:13px;font-weight:600;color:var(--muted);padding:0 0 10px;display:flex;align-items:center;gap:5px">← Retour à la classe</button>
-        <h1 style="margin-bottom:4px">${this._studentPrimary(d)}</h1>
-        <p style="margin:0">${this._studentSub(d)?this._studentSub(d)+' · ':''}Inscrit le ${d.joinedAt?new Date(d.joinedAt).toLocaleDateString('fr-FR'):'-'} · dernière activité : ${last}</p>
-        <button onclick="app.openAssignModal('${d.classId}',{studentId:'${d.studentId}'})" style="margin-top:12px;margin-right:8px;background:var(--accent);border:none;color:#fff;border-radius:9px;padding:7px 14px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer">${kpT('asg.remediation_btn')}</button>
-      </div>
-      <div style="max-width:900px;margin:0 auto;padding:0 20px 60px">
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:24px">
-          ${card('SESSIONS',s.sessions||0,'')}
-          ${card('VITESSE MOY.',s.avgWpm!=null?s.avgWpm:'-',s.avgWpm!=null?' mpm':'')}
-          ${card('PRÉCISION MOY.',s.avgAcc!=null?s.avgAcc:'-',s.avgAcc!=null?' %':'',accColor)}
-          ${card('LEÇONS VALIDÉES',s.clearedLessons||0,'')}
-        </div>
-        <div style="background:var(--card);border:1px solid var(--border);border-radius:18px;padding:20px 22px;margin-bottom:20px">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px">
-            <div style="font-size:13px;font-weight:700">Évolution de la vitesse <span style="font-weight:500;color:var(--muted)">(30 derniers)</span></div>
-            ${fbtn('all','Tous')}${fbtn('test','Test de vitesse')}${fbtn('lesson','Cours')}
-          </div>
-          <div style="display:flex;align-items:flex-end;gap:5px;height:140px">${bars}</div>
-        </div>
-        <div style="background:var(--card);border:1px solid var(--border);border-radius:18px;padding:20px 22px;margin-bottom:${(d.essays&&d.essays.length)?'20px':'0'}">
-          <div style="font-size:13px;font-weight:700;margin-bottom:4px"><span style="color:var(--accent)">${ICONS.keyboard}</span> Touches à travailler</div>
-          <div style="font-size:12px;color:var(--muted);margin-bottom:16px">Taux de fautes par touche, sur l'ensemble de ses frappes.</div>
-          ${this._keyHeatmap(d.keyStats)}
-        </div>
-        ${(d.essays&&d.essays.length)?`<div style="background:var(--card);border:1px solid var(--border);border-radius:18px;overflow:hidden">
-          <div style="font-size:13px;font-weight:700;padding:16px 22px 10px"><span style="color:var(--accent)">${ICONS.fileText}</span> Essais rendus</div>
-          ${d.essays.map(e=>`<div onclick="app.viewEssays('${e.assignmentId}')" style="display:flex;align-items:center;gap:12px;padding:12px 22px;border-top:1px solid var(--border);cursor:pointer" onmouseenter="this.style.background='var(--light)'" onmouseleave="this.style.background=''">
-            <div style="flex:1;min-width:0"><div style="font-weight:600;font-size:13.5px">${this._esc(e.title)}</div><div style="font-size:11.5px;color:var(--muted);margin-top:2px">${e.words} mots · ${new Date(e.updatedAt).toLocaleDateString('fr-FR')}</div></div>
-            ${e.graded?`<span style="font-size:10.5px;font-weight:700;color:var(--success);background:rgba(31,169,113,.1);padding:2px 8px;border-radius:99px">✓ noté</span>`:''}
-            <div style="color:var(--muted);font-size:14px">›</div>
-          </div>`).join('')}
-        </div>`:''}
-        <!-- Retirer de la classe : en bas de la fiche, loin du bouton Remédiation (des élèves étaient retirés par erreur). -->
-        <div style="margin-top:28px;padding-top:18px;border-top:1px solid var(--border);display:flex;justify-content:flex-end">
-          <button onclick="app.removeStudentFromClass('${d.classId}','${d.studentId}')" style="background:none;border:none;color:var(--muted);font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;text-decoration:underline">Retirer cet élève de la classe</button>
-        </div>
-      </div></div>`;
   },
 
   async loadEtab(force){

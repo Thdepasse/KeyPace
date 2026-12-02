@@ -8,7 +8,8 @@ const root = path.join(__dirname, '..');
 
 function i1(opts) {
   const I = (opts && opts.i18n) || require('../i18n.js');
-  const html = (opts && opts.html !== undefined) ? opts.html : fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  // La page, plus l'espace prof chargé à la demande (espace-prof.js), qui appelle aussi kpT.
+  const html = (opts && opts.html !== undefined) ? opts.html : ['index.html', 'espace-prof.js'].map((f) => fs.readFileSync(path.join(root, f), 'utf8')).join('\n');
   const errs = [];
   const fr = I.dict.fr; const en = I.dict.en;
   const params = (s) => [...new Set((String(s).match(/\{(\w+)\}/g) || []))].sort().join(',');
