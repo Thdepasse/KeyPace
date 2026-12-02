@@ -3097,6 +3097,11 @@ footer{border-top:1px solid var(--border);margin-top:10px}
 .tc-card:hover .tc-ar{transform:translateX(4px)}
 .tc-foot{margin:28px 0 0;text-align:center;font-size:16px;font-weight:500;color:var(--muted,#716A5E)}
 .tc-foot a{color:#E8401F;font-weight:700;cursor:pointer}
+/* La frappe de la phrase sous les cartes de /test : le grand titre du test devient inutile */
+#page-test.tc-embed{max-width:1100px;margin:44px auto 0;padding:0 clamp(16px,3vw,28px)}
+#page-test.tc-embed .t4a-hero-copy{display:none}
+#page-test.tc-embed .t4a-head{justify-content:flex-end;padding-top:6px}
+#page-test.tc-embed .t4a-hero-img{height:clamp(90px,10vw,120px)}
 @media(max-width:820px){.tc-cards{grid-template-columns:1fr}.tc-head{padding:40px 0 26px}}
 @media(max-width:480px){.tc-typing{font-size:13.5px;padding:10px 12px}.tc-vis{height:auto;padding:18px;flex-wrap:wrap}.tc-ring{width:76px;height:76px}.tc-ring>div{width:58px;height:58px}}
 </style>
@@ -3383,8 +3388,8 @@ footer{border-top:1px solid var(--border);margin-top:10px}
     </section>
   </main>
 </noscript></div>
-<div id="page-test" style="display:none"></div>
 <div id="page-testchoix" style="display:none"></div>
+<div id="page-test" style="display:none"></div>
 <div id="page-testtime" style="display:none"></div>
 <div id="page-lessons" style="display:none"></div>
 <div id="page-games" style="display:none"></div>
@@ -4025,7 +4030,7 @@ document.addEventListener('keydown',e=>{
     const t=e.target,inPage=!t||t===document.body||t===document.documentElement||!!(t.closest&&t.closest('#page-test,#page-lessons'));
     // Seulement une fois la frappe commencée, et jamais Maj+Tab : avant, Tab relançait le test même
     // au repos, et la nav comme le bandeau cookies étaient inatteignables au clavier (WCAG 2.1.2).
-    if(!e.shiftKey&&!kpDialogOpen()&&!kpIsField(t)&&inPage&&app&&(app.view==='test'||app.view==='lessons')&&app.sess&&app.sess.started){
+    if(!e.shiftKey&&!kpDialogOpen()&&!kpIsField(t)&&inPage&&app&&(app.view==='test'||app.view==='testchoix'||app.view==='lessons')&&app.sess&&app.sess.started){
       e.preventDefault();
       app.restart();
     }
@@ -5274,7 +5279,7 @@ function kpRedrawKeyboard(){
   try{
     if(typeof app==='undefined'||!app.renderView)return;
     const s=app.sess;if(s&&s.started&&!s.finished)return;
-    if(app.view==='test'||app.view==='lessons')app.renderView(app.view);
+    if(app.view==='test'||app.view==='testchoix'||app.view==='lessons')app.renderView(app.view);
   }catch{}
 }
 /* Famille de clavier choisie par l'élève = cours. Chaque famille retient sa dernière variante (kp_kb_layout_azerty / _qwerty). */
@@ -9129,11 +9134,11 @@ const app={
     if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable))return;
     if([...document.querySelectorAll('.modal-overlay,.settings-overlay')].some(m=>m.classList.contains('open')))return;
     const s=this.sess;
-    if(!s||s.finished||!(this.view==='test'||(this.view==='lessons')))return;
+    if(!s||s.finished||!(this.view==='test'||this.view==='testchoix'||(this.view==='lessons')))return;
     this.typeKey({key:k,code:'',repeat:false,altKey:false,ctrlKey:false,shiftKey:false,target:t,preventDefault(){},getModifierState(){return false;}});
   },
   _kbRefresh(){
-    const s=this.sess;if(!s||s.finished||!(this.view==='test'||this.view==='lessons'))return;
+    const s=this.sess;if(!s||s.finished||!(this.view==='test'||this.view==='testchoix'||this.view==='lessons'))return;
     if(this._isPlainTest())this._patchTest4a();else this._patchTypingBox();
   },
   handleKey(e){
@@ -9183,7 +9188,7 @@ const app={
       // ~ et ` (touches mortes) : si c'est justement le caractère attendu, on le compte tout de suite.
       // Sinon « `code » ou « ~/dossier » décalait tout le texte, et un ` en fin de texte ne se validait jamais.
       // L'espace qui valide habituellement la touche morte devient facultative (cf. _deadSp dans typeKey).
-      if(!d&&this.sess&&!this.sess.finished&&!this.sess.vocal&&(this.view==='test'||(this.view==='lessons'))){
+      if(!d&&this.sess&&!this.sess.finished&&!this.sess.vocal&&(this.view==='test'||this.view==='testchoix'||(this.view==='lessons'))){
         const ex=this.sess.text&&this.sess.text[this.sess.idx];
         if(ex&&'~`'.includes(ex)){
           const s0=this.sess;
@@ -9208,7 +9213,7 @@ const app={
     // ne doit pas l'annuler : Ê, Ë… restent possibles.
     if(this._pendingDeadKey&&['Shift','Control','Alt','AltGraph','Meta','CapsLock'].includes(e.key))return;
     // Touche non transmise par le navigateur (clavier virtuel, méthode de saisie) : on le dit.
-    if((e.key==='Unidentified'||e.key==='Process')&&this.sess&&!this.sess.finished&&(this.view==='test'||this.view==='lessons')){
+    if((e.key==='Unidentified'||e.key==='Process')&&this.sess&&!this.sess.finished&&(this.view==='test'||this.view==='testchoix'||this.view==='lessons')){
       this._badKeyN=(this._badKeyN||0)+1;
       if(this._badKeyN===3)kbNotice(kpT('kbnote.badkeys'));
       return;
@@ -9237,7 +9242,7 @@ const app={
     if(this.view==='games'&&this.activeGame==='duel'&&this.duel&&this.duel.phase==='racing'){this.duelKey(e);return;}
     if(this.view==='games'&&SOURIS_GAMES.includes(this.activeGame)&&this.souris&&this.souris.phase==='play'){this.sourisKey(e);return;}
     if(this.view==='testtime'){this.ttKey(e);return;}
-    if((this.view==='test'||(this.view==='lessons'&&this.sess))&&this.sess&&!this.sess.finished)this.typeKey(e);
+    if((this.view==='test'||this.view==='testchoix'||(this.view==='lessons'&&this.sess))&&this.sess&&!this.sess.finished)this.typeKey(e);
   },
   // Rejoue un caractère déjà composé par le navigateur comme une frappe à part entière (même routage que handleKey).
   _directKey(e,c){
@@ -9640,13 +9645,14 @@ const app={
     // après avoir terminé une leçon, sans repasser par "← Tous les cours") —
     // sans ce contrôle, l'écran de résultat de la leçon s'affichait à la
     // place d'un nouveau test.
-    if(v==='test'){if(!this.sess||this.sess.mode!=='test')this.sess=this.makeSession('test');}
+    if(v==='test'||v==='testchoix'){if(!this.sess||this.sess.mode!=='test')this.sess=this.makeSession('test');}
     // Vider les pages avec #tb-scroll pour éviter les IDs dupliqués
-    if(v!=='test')document.getElementById('page-test').innerHTML='';
+    if(v!=='test'&&v!=='testchoix')document.getElementById('page-test').innerHTML='';
     if(v!=='testtime'){this._ttStop();this.tt=null;document.getElementById('page-testtime').innerHTML='';}
     if(v!=='testchoix'){this._tcStop();document.getElementById('page-testchoix').innerHTML='';}
     if(v!=='lessons')document.getElementById('page-lessons').innerHTML='';
-    ['home','test','testtime','testchoix','lessons','games','stats','classes'].forEach(p=>{const el=document.getElementById('page-'+p);if(!el)return;if(p===v){el.style.display='block';el.classList.remove('_pgAnim');void el.offsetWidth;el.classList.add('_pgAnim');}else el.style.display='none';});
+    {const pt=document.getElementById('page-test');if(pt)pt.classList.toggle('tc-embed',v==='testchoix');}
+    ['home','test','testtime','testchoix','lessons','games','stats','classes'].forEach(p=>{const el=document.getElementById('page-'+p);if(!el)return;if(p===v||(v==='testchoix'&&p==='test')){el.style.display='block';el.classList.remove('_pgAnim');void el.offsetWidth;el.classList.add('_pgAnim');}else el.style.display='none';});
     ['home','test','lessons','games','stats','classes'].forEach(id=>{const el=document.getElementById('nav-'+id);if(el)el.classList.toggle('active',id===v||(id==='test'&&(v==='testtime'||v==='testchoix')));});
     window.scrollTo({top:0,behavior:'instant'});
     const _meta={
@@ -9716,7 +9722,7 @@ const app={
       case 'home':this.renderHome();break;
       case 'test':this.renderTyping();break;
       case 'testtime':this.renderTestTime();break;
-      case 'testchoix':this.renderTestChoix();break;
+      case 'testchoix':if(!document.getElementById('tc-typing'))this.renderTestChoix();this.renderTyping();break;
       case 'lessons':this.renderLessons();break;
       case 'games':this.renderGames();break;
       case 'stats':this.renderStats();break;
@@ -10486,7 +10492,7 @@ const app={
   },
   _tcGo(n){
     this._tcPress(n);
-    if(n===1){setTimeout(()=>go('test'),120);return;}
+    if(n===1){setTimeout(()=>{this._clearNudge&&this._clearNudge();this.sess=this.makeSession('test');this.renderTyping();window.scrollTo({top:document.getElementById('page-test').offsetTop-80,behavior:'smooth'});},120);return;}
     const sec=this._tcDurs[this._tcSel].sec;
     // Visiteur : seul le test de 30 s est ouvert (une fois par jour). On reste
     // sur le choix et ttStart ouvre l'inscription, comme depuis l'écran des durées.
@@ -10550,12 +10556,6 @@ const app={
     el.querySelectorAll('.tc-dur').forEach(b=>b.onclick=e=>{e.stopPropagation();sel=this._tcSel=+b.dataset.k;p=0;drawDur();draw();});
     el.querySelectorAll('.tc-card').forEach(c=>c.onclick=()=>this._tcGo(+c.dataset.n));
     el.querySelectorAll('.tc-cta').forEach(b=>b.onclick=e=>{e.stopPropagation();this._tcGo(+b.closest('.tc-card').dataset.n);});
-    this._tcKey=e=>{
-      if(this.view!=='testchoix'||e.ctrlKey||e.metaKey||e.altKey)return;
-      if(document.querySelector('.modal-overlay.open,.overlay.open')||/INPUT|TEXTAREA|SELECT/.test((e.target&&e.target.tagName)||''))return;
-      if(e.key==='1'||e.key==='2'){e.preventDefault();this._tcGo(+e.key);}
-    };
-    document.addEventListener('keydown',this._tcKey);
   },
   renderTestTime(){
     const el=document.getElementById('page-testtime');if(!el)return;
