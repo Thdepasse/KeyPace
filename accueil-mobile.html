@@ -32,12 +32,6 @@ a{color:inherit}
 .fnt-h{font-family:'Bricolage Grotesque',sans-serif}
 .mono{font-family:'JetBrains Mono',monospace}
 
-/* Top bar */
-.top{display:flex;align-items:center;justify-content:space-between;padding:14px 20px}
-.logo{display:flex;align-items:center;gap:8px;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:20px}
-.logo i{width:30px;height:30px;border-radius:9px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font:700 15px 'JetBrains Mono',monospace;font-style:normal}
-.top-link{font-size:13px;font-weight:700;color:var(--txt);padding:8px 14px;border-radius:20px;background:var(--light);text-decoration:none}
-
 /* Hero */
 .hero{padding:6px 20px 26px;position:relative}
 .hero::before{content:'';position:absolute;top:-20px;right:-60px;width:260px;height:260px;background:radial-gradient(closest-side,rgba(255,77,46,.16),transparent 72%);pointer-events:none}
@@ -161,9 +155,6 @@ h2{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:27px;l
 .part-card p{font-size:13.5px;max-width:190px;margin-bottom:14px;opacity:.95;position:relative}
 .part-card .btn{width:auto;display:inline-flex;padding:12px 18px;font-size:14.5px;position:relative}
 
-.foot{padding:22px 20px 110px;text-align:center;font-size:12px;color:var(--muted);border-top:1px solid var(--border)}
-.foot a{margin:0 7px;text-decoration:none;font-weight:600}
-
 /* Barre collante */
 .dock{position:fixed;left:50%;bottom:0;transform:translate(-50%,0);width:100%;max-width:430px;z-index:200;padding:10px 14px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(250,249,245,0),var(--bg) 40%);transition:transform .3s}
 .dock.hide{transform:translate(-50%,120%)}
@@ -189,16 +180,18 @@ h2{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:27px;l
 .proto{font-size:11px;color:var(--muted);text-align:center;margin-top:10px}
 
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* Pied de page commun (site-nav.js) : place pour la barre d'actions fixée en bas */
+body #site-footer{padding-bottom:110px}
 </style>
+<link rel="stylesheet" href="/site-nav.css">
 </head>
 <body>
+<nav id="main-nav" data-site="be" data-active=""></nav>
+<script src="/site-nav.js"></script>
 
 <div class="app" id="app">
 
-  <header class="top">
-    <div class="logo"><i>K</i>KeyPace</div>
-    <a class="top-link" href="/?app=1">Se connecter</a>
-  </header>
+  
 
   <!-- HERO -->
   <section class="hero">
@@ -271,13 +264,7 @@ h2{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:27px;l
     </div>
   </section>
 
-  <footer class="foot">
-    <div class="logo" style="justify-content:center;margin-bottom:8px"><i>K</i>KeyPace</div>
-    <div><a href="/a-propos">À propos</a><a href="/ecoles">Établissements</a><a href="mailto:contact@keypace.be">Contact</a></div>
-    <div style="margin-top:10px"><a href="/?app=1" style="color:var(--accent)">Voir le site complet</a></div>
-    <div style="margin-top:8px"><a href="/conditions">Conditions</a><a href="/confidentialite">Confidentialité</a><a href="/cookies">Cookies</a></div>
-    <p style="margin-top:10px">Belgique · France</p>
-  </footer>
+  <footer id="site-footer"></footer>
 
   <!-- Barre collante -->
   <div class="dock" id="dock">

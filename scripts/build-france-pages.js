@@ -11,7 +11,8 @@ const root = path.join(__dirname, '..');
 const base = fs.readFileSync(path.join(root, 'dactylographie-primaire.html'), 'utf8');
 const BASE = 'https://keypace.be';
 const style = base.slice(base.indexOf('<style>'), base.indexOf('</style>') + 8);
-const footer = base.slice(base.indexOf('<footer>'), base.indexOf('</footer>') + 9);
+// Pied de page commun aux pages séparées de l'appli, écrit par site-nav.js (le même que l'appli).
+const footer = '<footer id="site-footer"></footer>';
 const fonts = base.split('\n').filter((l) => /fonts\.(googleapis|gstatic)|<noscript><link href="https:\/\/fonts/.test(l)).join('\n');
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 

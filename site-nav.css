@@ -1,10 +1,10 @@
-/* En-tête des pages HTML séparées de l'appli (établissements, France) : copie
-   fidèle de l'en-tête de l'appli (index.html, nav#main-nav et ses règles
-   .nav-*), y compris ses paliers d'écran. Toutes les règles sont préfixées
-   par #main-nav : elles l'emportent sur le style propre de chaque page et ne
-   touchent pas aux autres éléments (fil d'Ariane nav.crumb, pied de page).
-   Le contenu est écrit par /site-nav.js. Si l'en-tête de l'appli change,
-   reporter le changement ici et dans site-nav.js. */
+/* En-tête et pied de page des pages HTML séparées de l'appli : copie fidèle de
+   ceux de l'appli (index.html : nav#main-nav et ses règles .nav-*, drapeau,
+   pastille du clavier, footer), y compris leurs paliers d'écran. Toutes les
+   règles sont préfixées par #main-nav ou #site-footer : elles l'emportent sur le
+   style propre de chaque page et ne touchent pas aux autres éléments.
+   Le contenu est écrit par /site-nav.js. Si l'en-tête ou le pied de page de
+   l'appli change, reporter le changement ici et dans site-nav.js. */
 #main-nav{--accent:#FF4D2E;--card:#fff;--border:#E7E1D5;--txt:#16140F;--muted:#8A8275;--light:#F4F1EA;
   display:block;min-height:61px;border-bottom:1px solid var(--border);background:rgba(250,249,245,0.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);position:sticky;top:0;z-index:100;
   font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,Roboto,'Helvetica Neue',Arial,sans-serif;line-height:normal;-webkit-font-smoothing:antialiased}
@@ -42,6 +42,47 @@
 #main-nav .nav-logout{background:none;border:1px solid var(--border);border-radius:9px;padding:5px 10px;font-size:13px;font-weight:600;color:var(--muted)}
 #main-nav .nav-logout:hover{background:var(--light)}
 #main-nav .nav-upgrade-btn{display:inline-block;background:var(--accent);color:#fff;border:none;border-radius:9px;padding:6px 12px;font-size:13px;font-weight:700;box-shadow:0 4px 10px rgba(255,77,46,0.22)}
+/* Drapeau (pays et langue) et pastille du clavier */
+#main-nav .nav-region{position:relative;flex-shrink:0;margin-right:8px}
+#main-nav .nav-region-btn{height:34px;display:inline-flex;align-items:center;gap:6px;padding:0 10px;background:none;border:1.5px solid var(--border);border-radius:10px;color:var(--txt);font-size:13px;transition:border-color .15s,color .15s}
+#main-nav .nav-region-btn:hover,#main-nav .nav-region-btn[aria-expanded="true"]{border-color:var(--accent);color:var(--accent)}
+#main-nav .nav-region-flag{display:inline-flex;width:22px;height:15px;border-radius:3px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+#main-nav .nav-region-flag svg{width:100%;height:100%;display:block}
+#main-nav .nav-region-menu{position:absolute;right:0;top:calc(100% + 8px);width:min(280px,calc(100vw - 24px));background:var(--card);border:1px solid var(--border);border-radius:12px;padding:8px;box-shadow:0 12px 32px rgba(0,0,0,.14);z-index:60;text-align:left}
+#main-nav .nav-region-menu[hidden]{display:none}
+#main-nav .nav-region-title{font-size:11px;color:var(--muted);padding:6px 10px 4px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+#main-nav .nav-region-item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:none;padding:9px 10px;border-radius:8px;font-size:14px;color:var(--txt)}
+#main-nav .nav-region-item:hover,#main-nav .nav-region-item:focus-visible{background:var(--light);outline:none}
+#main-nav .nav-region-item[aria-checked="true"]{font-weight:700}
+#main-nav .nav-region-item .nav-region-tick{margin-left:auto;color:var(--accent);visibility:hidden}
+#main-nav .nav-region-item[aria-checked="true"] .nav-region-tick{visibility:visible}
+#main-nav .nav-region-note{font-size:12px;color:var(--muted);padding:8px 10px 4px;line-height:1.4}
+#main-nav .nav-kb-btn{max-width:210px}
+#main-nav .nav-kb-btn #nav-kb-text{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+#main-nav .nav-kb-menu{width:min(360px,calc(100vw - 24px))}
+#main-nav .kbc-variants{display:flex;flex-wrap:wrap;gap:6px;padding:4px 8px 6px}
+#main-nav .settings-btn{padding:6px 10px;border-radius:11px;border:1.5px solid var(--border);background:var(--card);color:var(--txt);font-size:13px;font-weight:700;white-space:nowrap;transition:all .15s;flex-shrink:0}
+#main-nav .settings-btn:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px);box-shadow:0 4px 12px rgba(255,77,46,.15)}
+#main-nav .settings-btn.active{background:var(--accent);border-color:var(--accent);color:#fff}
+#main-nav .settings-btn.active:hover{color:#fff;transform:none;box-shadow:none}
+#main-nav.kb-logged .nav-kb-btn #nav-kb-text{display:none}
+#main-nav.kb-logged .nav-region-btn>span:last-child{display:none}
+#main-nav.kb-logged .nav-region-btn{gap:0;padding:0 8px}
+@media(max-width:1480px){#main-nav .nav-kb-btn .kbc-var{display:none}}
+@media(max-width:1200px){#main-nav .nav-kb-btn #nav-kb-text{display:none}}
+
+/* Pied de page */
+#site-footer{display:block;border-top:1px solid #E7E1D5;margin:10px 0 0;padding:0;background:none;color:#A39C8D;
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,Roboto,'Helvetica Neue',Arial,sans-serif;font-size:14px;line-height:normal;text-align:left;-webkit-font-smoothing:antialiased}
+#site-footer *{box-sizing:border-box}
+#site-footer .footer-inner{max-width:1120px;margin:0 auto;padding:26px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+#site-footer .footer-logo{display:flex;align-items:center;gap:8px;font-weight:700;color:#16140F;font-family:'Bricolage Grotesque',sans-serif;font-size:14px}
+#site-footer .flogo-icon{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;background:#FF4D2E;color:#fff;border-radius:7px;font-family:'JetBrains Mono',monospace;font-size:13px}
+#site-footer .footer-tag{font-weight:400;color:#8A8275;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,Roboto,sans-serif;margin-left:10px;font-size:13px}
+#site-footer .footer-links{font-size:13px;color:#8A8275;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+#site-footer a{color:inherit;text-decoration:none;font-weight:400;transition:color .15s}
+#site-footer a:hover{color:#16140F;text-decoration:none}
+#site-footer .footer-copy{font-size:13px;color:#8A8275}
 @media(min-width:1181px){#main-nav.is-logged .nav-inner{gap:14px}}
 @media(min-width:769px) and (max-width:1000px){#main-nav.is-logged .nav-logout,#main-nav.is-logged .nav-plan-badge{display:none}}
 @media(min-width:769px) and (max-width:1180px){
@@ -49,6 +90,8 @@
   #main-nav .nav-link{padding:7px 8px;font-size:14px}
   #main-nav .nav-login-btn{padding:7px 10px}
   #main-nav .nav-signup-btn{padding:8px 12px}
+  #main-nav .nav-region{margin-right:0}
+  #main-nav .nav-region-btn{padding:0 8px}
 }
 @media(min-width:769px) and (max-width:900px){
   #main-nav .nav-logo-name{display:none}
@@ -60,6 +103,8 @@
   #main-nav .nav-link{padding:7px 4px;font-size:13px}
   #main-nav .nav-login-btn{padding:6px 8px;font-size:13px}
   #main-nav .nav-signup-btn{padding:8px 10px;font-size:13px}
+  #main-nav .nav-region-btn>span:last-child{display:none}
+  #main-nav .nav-region-btn{padding:0 7px;gap:0}
 }
 @media(max-width:768px){
   #main-nav{min-height:61px}
@@ -76,4 +121,10 @@
   #main-nav .nav-signup-btn{font-size:13px;padding:8px 10px;white-space:nowrap}
   #main-nav .nav-upgrade-btn{font-size:12px;padding:5px 8px}
   #main-nav .nav-logout{display:none}
+  #main-nav .nav-region{position:static;margin-right:0}
+  #main-nav .nav-region-btn{padding:0 7px;gap:0}
+  #main-nav .nav-region-btn>span:last-child{display:none}
+  #main-nav .nav-region-menu{position:fixed;left:12px;right:12px;top:62px;width:auto}
 }
+/* petit téléphone : le drapeau, le clavier, le bouton d'inscription et le menu tiennent, le logo garde son icône */
+@media(max-width:420px){#main-nav .nav-logo-name{display:none}}
