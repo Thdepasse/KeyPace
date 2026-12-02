@@ -5283,7 +5283,7 @@ function kpRedrawKeyboard(){
 /* Langue du cours : s'ajoute à la famille de clavier. Un cours = langue + famille (fr/azerty, fr/qwerty, en/azerty, en/qwerty). */
 const KP_LANG_NAMES={fr:'Français',en:'English',nl:'Nederlands'};
 function kpContentLang(){return KP_COURSES[kpCourseId()].content;}
-function kpLandingOk(){try{return !currentUser&&!isTeacher()&&!kpPathLang()&&kpContentLang()==='fr'&&KPI18n.lang()==='fr'&&KPProg.getCountry()!=='fr';}catch(e){return false;}}
+function kpLandingOk(){try{return !currentUser&&!isTeacher();}catch(e){return false;}}
 KPI18n.setCourseLangGetter(()=>kpContentLang()); /* l'interface suit la langue du cours actif (sauf ?ui= explicite) */
 /* Textes fixes de la page (menu du haut) : les éléments portent l'attribut data-i18n (valeur : la clé) ; le texte français écrit dans le HTML est le repli. Le texte est le premier noeud texte de l'élément (le soulignement des liens reste intact). */
 function kpApplyStatic(){
@@ -10106,14 +10106,16 @@ const app={
   _mountLanding(){
     const el=document.getElementById('page-home');if(!el)return false;
     if(window.KPLanding){
-      if(!this._lpHost){this._lpHost=document.createElement('div');this._lpHost.id='kp-landing';try{KPLanding.mount(this._lpHost);}catch(e){this._lpFail=true;this._lpHost=null;return false;}}
+      const lg=KPI18n.lang();
+      if(this._lpHost&&this._lpLang!==lg){this._lpHost.remove();this._lpHost=null;} // langue changée : on remonte l'accueil traduit
+      if(!this._lpHost){this._lpLang=lg;this._lpHost=document.createElement('div');this._lpHost.id='kp-landing';try{KPLanding.mount(this._lpHost,lg);}catch(e){this._lpFail=true;this._lpHost=null;return false;}}
       if(this._lpHost.parentNode!==el){el.innerHTML='';el.appendChild(this._lpHost);}
       return true;
     }
     if(this._lpFail)return false;
     if(!this._lpLoading){
       this._lpLoading=true;
-      const s=document.createElement('script');s.src='/accueil-visiteur.js?v=1';
+      const s=document.createElement('script');s.src='/accueil-visiteur.js?v=2';
       const again=()=>{if(this.view==='home'&&!currentUser)this.renderHome();};
       s.onload=again;s.onerror=()=>{this._lpFail=true;again();};
       document.head.appendChild(s);
