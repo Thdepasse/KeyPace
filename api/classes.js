@@ -797,9 +797,10 @@ async function assignmentDetail(req, res) {
         const rec = (data.assignmentsDone || {})[a.id];
         wpm = rec ? rec.wpm : null;
       }
-      return { studentId: m.student_id, username: m.username, done: assignmentDone(data, a), wpm };
+      // fullName : la page du devoir affiche le nom de l'élève, comme le reste de l'espace prof (repli : l'identifiant).
+      return { studentId: m.student_id, username: m.username, fullName: m.fullName || null, done: assignmentDone(data, a), wpm };
     })
-    .sort((x, y) => Number(x.done) - Number(y.done) || x.username.localeCompare(y.username));
+    .sort((x, y) => Number(x.done) - Number(y.done) || (x.fullName || x.username).localeCompare(y.fullName || y.username, 'fr'));
   return res.json({
     assignment: { id: a.id, title: a.title, targetWpm: a.target_wpm, dueDate: a.due_date, studentId: a.student_id || null },
     rows,

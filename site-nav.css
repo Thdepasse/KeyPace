@@ -69,7 +69,7 @@
 #main-nav.kb-logged .nav-region-btn>span:last-child{display:none}
 #main-nav.kb-logged .nav-region-btn{gap:0;padding:0 8px}
 @media(max-width:1480px){#main-nav .nav-kb-btn .kbc-var{display:none}}
-@media(max-width:1200px){#main-nav .nav-kb-btn #nav-kb-text{display:none}}
+@media(max-width:1320px){#main-nav .nav-kb-btn #nav-kb-text{display:none}}
 
 /* Pied de page */
 #site-footer{display:block;border-top:1px solid #E7E1D5;margin:10px 0 0;padding:0;background:none;color:#A39C8D;
@@ -126,5 +126,5 @@
   #main-nav .nav-region-btn>span:last-child{display:none}
   #main-nav .nav-region-menu{position:fixed;left:12px;right:12px;top:62px;width:auto}
 }
-/* petit téléphone : le drapeau, le clavier, le bouton d'inscription et le menu tiennent, le logo garde son icône */
+/* petit téléphone : le logo garde son icône, l'en-tête tient (compte connecté : badge, avatar, Passer Expert, menu) */
 @media(max-width:420px){#main-nav .nav-logo-name{display:none}}
