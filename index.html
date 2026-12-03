@@ -3277,13 +3277,7 @@ footer{border-top:1px solid var(--border);margin-top:10px}
           <a href="/dactylographie-superieur">Supérieur et adultes</a>
         </div>
       </div>
-      <div class="nav-dropdown" id="nav-test-wrap">
-        <a class="nav-link" id="nav-test" href="/test" data-href-en="/en/typing-tests" onclick="go('testchoix');return false" data-i18n="nav.test">Test<span class="underline"></span></a>
-        <div class="nav-dropdown-menu">
-          <a href="/test-frappe-en-ligne" data-href-en="/en/typing-test" onclick="go('test');return false" data-i18n="nav.test_length">Test sur base de longueur</a>
-          <a href="/test-dactylographie-chronometre" data-href-en="/en/timed-typing-test" onclick="app.openTimedTest();return false" data-i18n="nav.test_time">Test sur base de temps</a>
-        </div>
-      </div>
+      <a class="nav-link" id="nav-test" href="/test" data-href-en="/en/typing-tests" onclick="go('testchoix');return false" data-i18n="nav.test">Test<span class="underline"></span></a>
       <a class="nav-link" id="nav-lessons" href="/cours-dactylo-en-ligne" data-href-en="/en/typing-lessons" onclick="app._skipModulesHub=false;go('lessons');return false" data-i18n="nav.lessons">Cours<span class="underline"></span></a>
       <a class="nav-link" id="nav-games" href="/jeux-dactylo-en-ligne" data-href-en="/en/typing-games" onclick="go('games');return false" data-i18n="nav.games">Jeux<span class="underline"></span></a>
       <a class="nav-link" id="nav-stats" href="/progres" data-href-en="/en/progress" onclick="go('stats');return false" data-i18n="nav.stats">Progrès<span class="underline"></span></a>
@@ -9727,7 +9721,7 @@ const app={
       case 'home':this.renderHome();break;
       case 'test':this.renderTyping();break;
       case 'testtime':this.renderTestTime();break;
-      case 'testchoix':if(!document.getElementById('tc-typing'))this.renderTestChoix();if(this._tcMode==='timed'&&this.tt)this.renderTestTime();else this.renderTyping();break;
+      case 'testchoix':if(!document.getElementById('tc-typing'))this.renderTestChoix();if(this._tcMode==='timed')this.renderTestTime();else this.renderTyping();break;
       case 'lessons':this.renderLessons();break;
       case 'games':this.renderGames();break;
       case 'stats':this.renderStats();break;
@@ -10461,7 +10455,7 @@ const app={
   _ttGuestUsed(){try{const g=JSON.parse(localStorage.getItem('keypace-guest-timed')||'null');return !!(g&&g.d===this._todayKey());}catch{return false;}},
   _ttFmt(sec){const m=Math.floor(sec/60),s=Math.floor(sec%60);return m+':'+String(s).padStart(2,'0');},
   // Une seule page : le test chronométré se joue sous les cartes de /test, plus d'écran à part.
-  openTimedTest(){this._ttStop();this.tt=null;if(this.view==='testchoix'){this._tcShow('phrase');this.renderTyping();window.scrollTo({top:0,behavior:'smooth'});}else go('testchoix');},
+  openTimedTest(){this._ttStop();this.tt=null;if(this.view==='testchoix'){this._tcShow('timed');this.renderTestTime();window.scrollTo({top:document.getElementById('page-testtime').offsetTop-80,behavior:'smooth'});}else{go('testchoix');this._tcShow('timed');this.renderTestTime();}},
   _tcShow(mode){
     this._tcMode=mode;
     const a=document.getElementById('page-test'),b=document.getElementById('page-testtime');
@@ -10506,11 +10500,8 @@ const app={
   _tcGo(n){
     this._tcPress(n);
     if(n===1){setTimeout(()=>{this._clearNudge&&this._clearNudge();this._ttStop();this.tt=null;this._tcShow('phrase');this.sess=this.makeSession('test');this.renderTyping();window.scrollTo({top:document.getElementById('page-test').offsetTop-80,behavior:'smooth'});},120);return;}
-    const sec=this._tcDurs[this._tcSel].sec;
-    // Visiteur : seul le test de 30 s est ouvert (une fois par jour). On reste
-    // sur le choix et ttStart ouvre l'inscription, comme depuis l'écran des durées.
-    if(!currentUser&&(sec!==30||this._ttGuestUsed())){this.ttStart(sec);return;}
-    setTimeout(()=>{this._tcShow('timed');this.ttStart(sec);window.scrollTo({top:document.getElementById('page-testtime').offsetTop-80,behavior:'smooth'});},120);
+    // Carte 2 : le choix de la durée s'ouvre juste sous les cartes (visiteur : seul le 30 s est ouvert, les autres ouvrent l'inscription).
+    setTimeout(()=>{this._ttStop();this.tt=null;this._tcShow('timed');this.renderTestTime();window.scrollTo({top:document.getElementById('page-testtime').offsetTop-80,behavior:'smooth'});},120);
   },
   renderTestChoix(){
     const el=document.getElementById('page-testchoix');if(!el)return;
@@ -10536,15 +10527,11 @@ const app={
         <article class="tc-card" data-n="2" style="--c:var(--violet);--t:#F0EEFF">
           <div class="tc-vis">
             <div class="tc-ring" id="tc-ring" aria-hidden="true"><div><b id="tc-rbig">${durs[sel].b}</b><small id="tc-runit">${durs[sel].u}</small></div></div>
-            <div class="tc-durs">
-              <span>${kpT('tc.duration')}</span>
-              <div class="tc-row">${durs.map((d,k)=>`<button type="button" class="tc-dur" data-k="${k}" aria-pressed="${k===sel}">${d.l}</button>`).join('')}</div>
-            </div>
           </div>
           <div class="tc-body">
             <div class="tc-titlerow"><span class="tc-key">2</span><h2>${kpT('tc.c2_h')}</h2></div>
             <p class="tc-desc">${kpT('tc.c2_p')}</p>
-            <button type="button" class="tc-cta" id="tc-cta2"><span id="tc-cta2l">${kpT('tc.launch',{d:durs[sel].l})}</span><span class="tc-ar">→</span></button>
+            <button type="button" class="tc-cta" id="tc-cta2"><span id="tc-cta2l">${kpT('tc.choose')}</span><span class="tc-ar">→</span></button>
           </div>
         </article>
       </div>
@@ -10556,17 +10543,16 @@ const app={
       const t=Math.min(i,phrase.length);const w=document.getElementById('tc-wpm');if(w)w.textContent=t?Math.round(38+t*.9):0;
       const r=document.getElementById('tc-ring');if(r)r.style.background='conic-gradient(#6D5DF5 '+Math.round(p*360)+'deg,#DCD6FA 0)';
     };
+    // L'anneau de la carte 2 fait défiler les durées possibles (décoratif) ; le vrai choix se fait sous la carte.
     const drawDur=()=>{
-      el.querySelectorAll('.tc-dur').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===sel));
-      document.getElementById('tc-rbig').textContent=durs[sel].b;document.getElementById('tc-runit').textContent=durs[sel].u;
-      document.getElementById('tc-cta2l').textContent=kpT('tc.launch',{d:durs[sel].l});
+      const rb=document.getElementById('tc-rbig'),ru=document.getElementById('tc-runit');
+      if(rb)rb.textContent=durs[sel].b;if(ru)ru.textContent=durs[sel].u;
     };
     draw();
     // Démo décorative : coupée si l'utilisateur préfère moins d'animations.
     if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-      this._tcTimer=setInterval(()=>{i=i>=phrase.length+10?0:i+1;p=p>=1?0:p+.012;draw();},110);
+      this._tcTimer=setInterval(()=>{i=i>=phrase.length+10?0:i+1;if(p>=1){p=0;sel=this._tcSel=(sel+1)%durs.length;drawDur();}else p+=.012;draw();},110);
     }
-    el.querySelectorAll('.tc-dur').forEach(b=>b.onclick=e=>{e.stopPropagation();sel=this._tcSel=+b.dataset.k;p=0;drawDur();draw();});
     el.querySelectorAll('.tc-card').forEach(c=>c.onclick=()=>this._tcGo(+c.dataset.n));
     el.querySelectorAll('.tc-cta').forEach(b=>b.onclick=e=>{e.stopPropagation();this._tcGo(+b.closest('.tc-card').dataset.n);});
   },
@@ -10579,7 +10565,7 @@ const app={
         <h1 class="tt-title">${kpT('tt.title')}</h1>
         <p class="tt-sub">${kpT('tt.sub1')}${currentUser?'':' '+kpT('tt.sub_guest')} ${kpT('tt.sub2')}</p>
         <div class="tt-cards">${this._ttDurations().map(d=>{const b=currentUser?this._ttBest(d.sec):0;const lock=!currentUser&&(d.sec!==30||this._ttGuestUsed());return`<button class="tt-card${lock?' locked':''}" onclick="app.ttStart(${d.sec})"><span class="tt-card-num">${d.n}</span><span class="tt-card-unit">${d.label}</span><span class="tt-card-sub">${d.sub}</span>${b?`<span class="tt-card-best">${kpT('tt.best',{n:b})}</span>`:''}${lock?`<span class="tt-card-lock">${d.sec===30?kpT('tt.lock30'):kpT('tt.lock')}</span>`:''}</button>`;}).join('')}</div>
-        <p class="tt-note">${kpT('tt.note',{link:`<a onclick="go('test')">${kpT('nav.test_length')}</a>`})}</p>
+        <p class="tt-note">${kpT('tt.note',{link:`<a onclick="app._tcGo(1)">${kpT('nav.test_length')}</a>`})}</p>
       </div>`;
       return;
     }

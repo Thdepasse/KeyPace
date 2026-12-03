@@ -119,12 +119,13 @@ async function run(opts = {}) {
         const one = await ev(`(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));const vis=id=>{const e=document.getElementById(id);return !!e&&e.style.display!=='none'&&e.offsetHeight>0};
           const out={path0:location.pathname};
           document.querySelector('#page-testchoix .tc-card[data-n="2"] .tc-cta').click();await w(700);
-          out.timed={view:app.view,tt:!!app.tt,testtime:vis('page-testtime'),test:vis('page-test'),choix:vis('page-testchoix'),path:location.pathname};
+          out.picker=document.querySelectorAll('#page-testtime .tt-card').length;document.querySelector('#page-testtime .tt-card').click();await w(500);out.timed={view:app.view,tt:!!app.tt,testtime:vis('page-testtime'),test:vis('page-test'),choix:vis('page-testchoix'),path:location.pathname};
           document.querySelector('#page-testchoix .tc-card[data-n="1"] .tc-cta').click();await w(700);
           out.phrase={view:app.view,testtime:vis('page-testtime'),test:vis('page-test'),path:location.pathname};
           go('testtime');await w(400);out.alias={view:app.view};go('test');await w(400);out.alias2={view:app.view};
           return out})()`);
         if (!one.timed.testtime || one.timed.test || !one.timed.choix || one.timed.view !== 'testchoix' || !one.timed.tt) problems.push('BR2b : la carte 2 n\'ouvre pas le chronomètre sous les cartes : ' + JSON.stringify(one.timed));
+        if (one.picker < 5) problems.push('BR2b : le choix de durée sous la carte 2 est absent (' + one.picker + ' durées)');
         if (one.timed.path !== one.path0) problems.push('BR2b : la carte 2 change d\'adresse : ' + one.path0 + ' -> ' + one.timed.path);
         if (one.phrase.testtime || !one.phrase.test || one.phrase.view !== 'testchoix') problems.push('BR2b : la carte 1 ne ramène pas la frappe de la phrase : ' + JSON.stringify(one.phrase));
         if (one.alias.view !== 'testchoix' || one.alias2.view !== 'testchoix') problems.push('BR2b : les anciennes vues test/testtime ne renvoient pas à la page unique');

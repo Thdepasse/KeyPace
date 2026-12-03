@@ -36,8 +36,7 @@
   if (!user) links += '<div class="nav-dropdown">' + link('ecoles', S.ecoles, 'Établissements')
     + '<div class="nav-dropdown-menu">' + S.menu.map(function (m) { return '<a href="' + m[0] + '">' + m[1] + '</a>'; }).join('') + '</div></div>';
   if (!teacher) {
-    links += '<div class="nav-dropdown">' + link('test', '/test', 'Test')
-      + '<div class="nav-dropdown-menu"><a href="/test-frappe-en-ligne">Test sur base de longueur</a><a href="/test-dactylographie-chronometre">Test sur base de temps</a></div></div>'
+    links += link('test', '/test', 'Test')
       + link('lessons', S.lessons, 'Cours') + link('games', '/jeux-dactylo-en-ligne', 'Jeux') + link('stats', '/progres', 'Progrès');
     if (user && (sess.institutionName || sess.hasClass)) links += link('classes', '/classe', 'Classe');
   } else if (!admin) {
