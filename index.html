@@ -744,7 +744,7 @@ a.nav-link{text-decoration:none;display:inline-block}
 @media(min-width:769px) and (max-width:1000px){.kb-logged .nav-logout,.kb-logged .nav-plan-badge{display:none}}
 /* en-tête chargé : la variante disparaît d'abord, puis le texte (il reste l'icône ; le nom complet est dans l'infobulle et pour les lecteurs d'écran) */
 @media(max-width:1480px){.nav-kb-btn .kbc-var{display:none}}
-@media(max-width:1200px){.nav-kb-btn #nav-kb-text{display:none}}
+@media(max-width:1320px){.nav-kb-btn #nav-kb-text{display:none}}
 /* écrans entre téléphone et grand bureau : l'en-tête se resserre pour que le drapeau et la pastille tiennent sans faire défiler la page */
 @media(min-width:769px) and (max-width:1180px){
   .kb-logged .nav-username{display:none}
@@ -776,7 +776,7 @@ a.nav-link{text-decoration:none;display:inline-block}
 /* les deux cartes AZERTY / QWERTY tiennent dans le cadre (elles en sortaient : leur largeur minimale dépassait celle du menu) */
 .nav-kb-menu .kb-family-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
 .nav-kb-menu .kb-family-card{min-width:0;overflow:hidden;padding:12px 10px}
-@media(max-width:420px){.nav-logo-name{display:none}}
+@media(max-width:420px){.nav-logo-name{display:none}} /* petit téléphone : le logo garde son icône, l'en-tête tient */
 @media(max-width:420px){.nav-kb-menu .kb-family-card>span:first-child{transform:scale(.82);transform-origin:left center;margin-right:-30px}}
 .kbc-variants{display:flex;flex-wrap:wrap;gap:6px;padding:4px 8px 6px}
 .kbc-variants .settings-btn{font-size:13px;padding:6px 10px}
@@ -1239,7 +1239,9 @@ a.nav-link{text-decoration:none;display:inline-block}
 .les-dot.ex{background:rgba(255,77,46,0.08);color:var(--accent)}
 .les-title{font-size:14px;font-weight:700;margin-bottom:2px;overflow-wrap:break-word;hyphens:auto}
 .les-keys{font-size:12px;color:var(--muted)}
-.les-best{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;color:#1FA971}
+.les-best{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;color:#1FA971;white-space:nowrap}
+/* score et étiquette EXPERT empilés à droite : le titre garde sa largeur (sinon une lettre par ligne) */
+.les-side{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:3px}
 .expert-tag{flex-shrink:0;font-size:10px;font-weight:700;color:var(--accent);background:rgba(255,77,46,0.1);padding:2px 6px;border-radius:5px;letter-spacing:.04em}
 
 /* PAGE PROGRÈS (profil collant + chapitres) */
@@ -3646,6 +3648,7 @@ footer{border-top:1px solid var(--border);margin-top:10px}
       <a href="/cookies" style="color:inherit;text-decoration:none;transition:color .15s" onmouseenter="this.style.color='var(--txt)'" onmouseleave="this.style.color='var(--muted)'">Cookies</a>
       <a href="/mentions-legales" style="color:inherit;text-decoration:none;transition:color .15s" onmouseenter="this.style.color='var(--txt)'" onmouseleave="this.style.color='var(--muted)'">Mentions légales</a>
       <a href="mailto:contact@keypace.be" style="color:inherit;text-decoration:none;transition:color .15s" onmouseenter="this.style.color='var(--txt)'" onmouseleave="this.style.color='var(--muted)'">Contact</a>
+      <a href="/cookies" data-cookie-manage style="color:inherit;text-decoration:none;transition:color .15s" onmouseenter="this.style.color='var(--txt)'" onmouseleave="this.style.color='var(--muted)'">Gérer mes cookies</a>
     </div>
     <div style="font-size:13px;color:var(--muted)">© 2026 KeyPace</div>
   </div>
@@ -3726,14 +3729,10 @@ else track('pageview');
    format attendus : voir /sounds/README.md (créé avec ce commit).
    Activé par défaut ; préférence retenue dans localStorage (réglages). */
 const SOUND_FILES={
-  hit:'/sounds/hit.mp3',
-  miss:'/sounds/miss.mp3',
+  // hit, miss, victory, defeat, life : synthétisés (SYNTH_SOUNDS), sans fichier.
   record:'/sounds/record.mp3',
   levelup:'/sounds/levelup.mp3',
-  victory:'/sounds/victory.mp3',
-  defeat:'/sounds/defeat.mp3',
   countdown:'/sounds/countdown.mp3',
-  life:'/sounds/life.mp3',
 };
 const _soundCache={};
 function isSoundMuted(){try{return localStorage.getItem('kp_sound_muted')==='1';}catch{return false;}}
@@ -4638,6 +4637,13 @@ window.addEventListener('keydown',e=>{
 // pointeur précis ni clavier détecté. Les tablettes/iPad équipés d'un clavier
 // ou d'un trackpad — comme les ordinateurs — gardent donc l'expérience
 // KeyPace complète (Test, Cours, Jeux…), même en portrait ≤768px.
+// Message court en bas de l'écran (4 s), lu par les lecteurs d'écran.
+function kpNotice(text){
+  const old=document.getElementById('kp-notice');if(old)old.remove();
+  const el=document.createElement('div');el.id='kp-notice';el.setAttribute('role','status');el.textContent=text;
+  el.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:9999;background:#16140F;color:#fff;padding:12px 16px;border-radius:12px;font-size:14px;line-height:1.4;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.25);width:max-content;max-width:calc(100vw - 32px);text-align:center';
+  document.body.appendChild(el);setTimeout(()=>{if(el.isConnected)el.remove();},4000);
+}
 function isMobileLayout(){
   return window.matchMedia('(max-width:768px)').matches
       && !window.matchMedia('(any-pointer:fine)').matches
@@ -4971,6 +4977,7 @@ let _saveDebounce=null;
 // ce qui faisait ignorer les données serveur ET renvoyait le squelette.
 let _statsDirty=false;
 let _statsLoaded=false;
+let _statsFailed=false; // chargement de la progression abandonné après 3 essais (accueil élève : message et « Réessayer »)
 // Avertit visiblement l'utilisateur quand la sauvegarde serveur échoue (ex :
 // session expirée) — avant ce correctif, l'échec était totalement silencieux :
 // l'utilisateur voyait "Leçon validée" à chaque leçon sans jamais savoir que
@@ -7645,7 +7652,7 @@ function mount(host){
    {id:'recherche',k:'num',icon:'eye',img:'/images/keypace-mascot-books.webp',cat:'Outils numériques',title:'Écrire une recherche',short:'Choisir les bons mots-clés, utiliser un moteur de recherche et vérifier d’où vient l’information.'},
    {id:'fichiers',k:'num',icon:'layout',img:'/images/keypace-perso-nommer-fichier.webp',cat:'Outils numériques',title:'Ranger et retrouver ses fichiers',short:'Enregistrer, nommer, déplacer et organiser ses fichiers et ses dossiers.'},
    {id:'saisir-texte',k:'cla',icon:'keyboard',img:'/images/keypace-perso-saisir-texte.webp',cat:'Clavier',title:'Saisir un texte court',short:'Les touches principales du clavier, couper, copier, coller.'},
-   {id:'traitement-texte',k:'ecr',icon:'layout',img:'/images/keypace-perso-word.webp',cat:'Écriture',title:'Découvrir le traitement de texte',short:'Police, taille, alignement, encadré, image dans un texte : rendre un texte court agréable à lire.'},
+   {id:'traitement-texte',k:'ecr',icon:'layout',img:'/images/keypace-perso-dactylo.webp',cat:'Écriture',title:'Découvrir le traitement de texte',short:'Police, taille, alignement, encadré, image dans un texte : rendre un texte court agréable à lire.'},
    {id:'image-media',k:'num',icon:'eye',img:'/images/keypace-mascot-idea.webp',cat:'Outils numériques',title:'Traiter une image et créer un petit média',short:'Retoucher une image, enregistrer un son ou une photo, produire un contenu simple.'},
    {id:'droit-image',k:'num',icon:'lock',img:'/images/keypace-mascot-girl.webp',cat:'Outils numériques',title:'Droit à l’image et droits de propriété',short:'Ce qu’on a le droit de publier : photos, images et contenus des autres.'},
    {id:'ecrire-ensemble',k:'ecr',icon:'pen',img:'/images/keypace-perso-ecrire-a-plusieurs.webp',cat:'Écriture',title:'Écrire ensemble en ligne',short:'Participer à un espace partagé, y écrire à plusieurs et partager un contenu.'},
@@ -7669,7 +7676,7 @@ function mount(host){
    {id:'programmation-2',k:'pro',icon:'rocket',img:'/images/keypace-mascot-bureau-complet.webp',cat:'Programmation',title:'Programmer : variables et conditions',short:'Variables, logigrammes, opérateurs logiques et langage de programmation.'},
    {id:'recherche-avancee',k:'num',icon:'keyboard',img:'/images/keypace-mascot-books.webp',cat:'Outils numériques',title:'Les recherches avancées',short:'Opérateurs, options avancées et combinaisons de mots-clés.'},
    {id:'fiabilite',k:'num',icon:'eye',img:'/images/keypace-mascot-idea.webp',cat:'Outils numériques',title:'Vérifier une source',short:'Repérer l’auteur, la date, l’URL et évaluer la fiabilité avec une grille.'},
-   {id:'tableur-formules',k:'num',icon:'table',img:'/images/keypace-perso-tableur.webp',cat:'Outils numériques',title:'Tableur : formules et graphiques',short:'Lignes, colonnes, tri, formules, somme, moyenne et graphique.'},
+   {id:'tableur-formules',k:'num',icon:'table',img:'/images/keypace-perso-dactylo.webp',cat:'Outils numériques',title:'Tableur : formules et graphiques',short:'Lignes, colonnes, tri, formules, somme, moyenne et graphique.'},
    {id:'codage',k:'pro',icon:'rocket',img:'/images/keypace-mascot-idea.webp',cat:'Programmation',title:'Coder en binaire',short:'Comprendre le binaire et coder un nombre ou une phrase.'},
    {id:'culture-numerique-2',k:'num',icon:'cap',img:'/images/keypace-mascots-duo.webp',cat:'Outils numériques',title:'Culture numérique : histoire, écologie, accessibilité',short:'Histoire d’Internet, obsolescence programmée, impact écologique, accessibilité, fausses informations.'},
    {id:'partager',k:'num',icon:'mail',img:'/images/keypace-perso-ecrire-a-plusieurs.webp',cat:'Outils numériques',title:'Partager un contenu en ligne',short:'Choisir l’outil et l’espace de stockage, régler qui peut voir et téléverser.'},
@@ -7805,7 +7812,7 @@ function mount(host){
   function pick(id){
     curId=id;const m=MODS.find(x=>x.id===id);
     stage.style.setProperty('--m-grad',m.grad);
-    stage.innerHTML=`<img class="stageD1-mascot" src="${m.img}" alt=""><div class="stageD1-body"><span class="stageD1-cat">${m.cat}</span><h3>${m.title}</h3><p>${m.desc}</p><div class="stageD1-foot"><span class="stageD1-status">${statusLabel(m)}</span><button class="stageD1-cta" data-open="${m.id}" style="color:${m.color}" ${m.live?'':'disabled'}>${ctaLabel(m)}</button></div></div>${DEMOS[id]?`<div class="demo-col"><div id="demoSlot"></div><div class="demo-cap">${m.live?'Un aperçu de ce que tu vas faire':'Aperçu : ce module arrive bientôt'}</div></div>`:''}`;
+    stage.innerHTML=`<img class="stageD1-mascot" src="${m.img}" alt="" onerror="this.onerror=null;this.src='/images/keypace-perso-dactylo.webp'"><div class="stageD1-body"><span class="stageD1-cat">${m.cat}</span><h3>${m.title}</h3><p>${m.desc}</p><div class="stageD1-foot"><span class="stageD1-status">${statusLabel(m)}</span><button class="stageD1-cta" data-open="${m.id}" style="color:${m.color}" ${m.live?'':'disabled'}>${ctaLabel(m)}</button></div></div>${DEMOS[id]?`<div class="demo-col"><div id="demoSlot"></div><div class="demo-cap">${m.live?'Un aperçu de ce que tu vas faire':'Aperçu : ce module arrive bientôt'}</div></div>`:''}`;
     stage.style.setProperty('--m-color',m.color);runDemo(id);
     drawList();
   }
@@ -8304,7 +8311,8 @@ const app={
       openAuth('register',kpT('gate.lessons'),()=>this.tryStartLesson(id));
       return;
     }
-    if(!canAccessLesson(id)){
+    // Un devoir donné par le prof s'ouvre toujours : l'élève ne doit pas tomber sur la page de paiement pour faire son devoir.
+    if(!canAccessLesson(id)&&!this._asgForLesson(id)){
       openModal('upgrade-modal');return;
     }
     const les=this.lessonById(id);
@@ -8754,6 +8762,10 @@ const app={
       ov.id='essays-overlay';
       ov.style.cssText='position:fixed;inset:0;background:var(--bg);z-index:3200;overflow-y:auto;animation:settings-fade .18s ease';
       document.body.appendChild(ov);
+      // Écran plein : une entrée d'historique, pour que Retour le ferme (au lieu de changer de page dessous) ; Échap aussi.
+      try{history.pushState({kpEssays:1},'',location.href);this._essaysPushed=true;}catch{this._essaysPushed=false;}
+      this._essaysKey=e=>{if(e.key==='Escape'&&!document.querySelector('.modal-overlay.open,.overlay.open'))this.closeEssays();};
+      document.addEventListener('keydown',this._essaysKey);
     }
     ov.innerHTML=`<div style="padding:80px 20px;text-align:center;color:var(--muted)">Chargement des copies…</div>`;
     this._essaysOverlay=ov;
@@ -8804,7 +8816,12 @@ const app={
     this._essayListLast=d;
   },
 
-  closeEssays(){if(this._essaysOverlay){this._essaysOverlay.remove();this._essaysOverlay=null;}},
+  closeEssays(fromPop){
+    if(this._essaysKey){document.removeEventListener('keydown',this._essaysKey);this._essaysKey=null;}
+    if(this._essaysOverlay){this._essaysOverlay.remove();this._essaysOverlay=null;}
+    const ov=document.getElementById('essays-overlay');if(ov)ov.remove();
+    if(this._essaysPushed){this._essaysPushed=false;if(!fromPop){this._ignorePop=true;history.back();}}
+  },
 
   async viewEssayDetail(assignmentId,studentId){
     const ov=this._essaysOverlay;if(!ov)return;
@@ -9620,6 +9637,8 @@ const app={
     // Sur mobile : un visiteur ne voit que la landing ; les écrans de frappe
     // sont inaccessibles et redirigent vers l'espace pertinent du compte.
     if(isMobileLayout()){
+      // Écran de frappe demandé (bouton, adresse) : on le dit, au lieu de rester sans réaction.
+      if(MOBILE_BLOCKED_VIEWS.indexOf(v)>=0&&this.view)kpNotice(kpT('mob.need_kb'));
       if(!currentUser)v='home';
       else if(MOBILE_BLOCKED_VIEWS.indexOf(v)>=0)v=isTeacher()?'home':'stats';
     }
@@ -9989,6 +10008,14 @@ const app={
      Dans l'ordre : bonjour, le coach (Kiko dit quoi faire en priorité), le héros et son niveau, le devoir le plus urgent
      (s'il y en a un), la leçon du jour (là où l'élève en est), puis trois jeux conseillés selon les lettres déjà apprises. */
   _renderHomeStudent(){
+    // Progression pas encore reçue : pas d'accueil « première visite » trompeur (niveau 1, 0 XP) en attendant.
+    if(!_statsLoaded){
+      const el=document.getElementById('page-home');
+      if(el)el.innerHTML=_statsFailed
+        ?`<div style="max-width:520px;margin:0 auto;padding:90px 24px;text-align:center;color:var(--muted);font-size:15px">${kpT('home.load_err')}<br><button class="btn-primary" style="margin-top:16px;padding:10px 22px" onclick="_statsFailed=false;loadProgressFromServer();app.renderHome()">${kpT('typ.retry')}</button></div>`
+        :`<div style="min-height:60vh;padding:90px 24px;text-align:center;color:var(--muted);font-size:14px" aria-busy="true">${kpT('auth.loading')}</div>`;
+      return;
+    }
     const c=course()||{},tests=c.tests||[];
     const esc=v=>this._esc(v);
     const full=(currentDisplayName||currentUser||'').trim();
@@ -10118,7 +10145,7 @@ const app={
     if(this._lpFail)return false;
     if(!this._lpLoading){
       this._lpLoading=true;
-      const s=document.createElement('script');s.src='/accueil-visiteur.js?v=3';
+      const s=document.createElement('script');s.src='/accueil-visiteur.js?v=4';
       const again=()=>{if(this.view==='home'&&!currentUser)this.renderHome();};
       s.onload=again;s.onerror=()=>{this._lpFail=true;again();};
       document.head.appendChild(s);
@@ -10702,7 +10729,9 @@ const app={
     if(this.sess&&this.sess.mode==='lesson'&&this.view==='lessons'){this._renderTypingInto('page-lessons');_arm();return;}
     // Visiteur ayant déjà fait son test du jour : on bloque un NOUVEAU test,
     // mais on laisse s'afficher le résultat de celui qu'il vient de terminer.
-    if(!this._canGuestTest()&&!(this.sess&&this.sess.finished)){this._renderDailyLimit();return;}
+    if(this.sess&&this.sess._guestBlocked&&this._canGuestTest())this.sess=this.makeSession('test'); // connecté depuis : nouveau test
+    // La session bloquée est close (finished) : sinon la première touche relançait un test derrière l'écran de limite.
+    if(!this._canGuestTest()&&!(this.sess&&this.sess.finished&&!this.sess._guestBlocked)){if(this.sess){this.sess.finished=true;this.sess._guestBlocked=true;}this._renderDailyLimit();return;}
     if(this._isPlainTest()){this._renderTest4a();_arm();return;}
     this._renderTypingInto('page-test');
     _arm();
@@ -11449,8 +11478,7 @@ const app={
             <div class="les-title">${les.title}</div>
             <div class="les-keys">${kpLessonKeys(les)}</div>
           </div>
-          ${s.cleared?`<div class="les-best">${s.best} ${kpT('unit.wpm')}</div>`:''}
-          ${(expertLocked||guestExpertLocked)?`<div class="expert-tag">EXPERT</div>`:''}
+          ${s.cleared||expertLocked||guestExpertLocked?`<div class="les-side">${s.cleared?`<div class="les-best">${s.best} ${kpT('unit.wpm')}</div>`:''}${(expertLocked||guestExpertLocked)?`<div class="expert-tag">EXPERT</div>`:''}</div>`:''}
         </button>`;
       }).join('');
       const accessibleLessons=mod.lessons.filter(l=>currentUser&&(plan==='expert'||isLessonFree(l.id)));
@@ -18260,6 +18288,10 @@ const app={
     let asg=[];
     try{const ar=await fetch('/api/classes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'assignment-list',token:currentToken,classId:id})});if(ar.ok)asg=(await ar.json()).assignments||[];}catch{}
     if(this._classesSub!=='class'||this._classViewingId!==id)return;
+    // Rafraîchissement silencieux (retour sur l'onglet, Actualiser) sans aucun changement : la page reste telle quelle.
+    const _ck=JSON.stringify([d,asg]);
+    if(opts.silent&&this._classKey===_ck&&document.getElementById('kpp-detail')){this._startFeedPoll(d.id);return;}
+    this._classKey=_ck;
     this._classAsg=asg;
     // Onglets : l'onglet ouvert est gardé pour la même classe (Actualiser, retour d'une fiche élève), Suivi pour une autre classe.
     if(this._classTabFor!==d.id){this._classTabFor=d.id;this._classTab='suivi';}
@@ -19022,20 +19054,21 @@ const app={
     // écraser this.etab avec les données d'établissement du compte PRÉCÉDENT
     // sur l'écran du nouveau compte.
     const _token=currentToken;
-    let failed=false,errMsg='';
+    let failed=false,errMsg='',same=false;
     try{
       const mr=await fetch('/api/classes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'migrate-self',token:currentToken})});
       if(currentToken!==_token){this._etabLoading=false;return null;}
       if(mr.ok){const md=await mr.json();if(md&&md.role&&this.stats&&this.stats.role!==md.role){this.stats.role=md.role;const ss=kpReadSession();ss.role=md.role;localStorage.setItem('klak_session',JSON.stringify(ss));updateNavUser();}}
       const r=await fetch('/api/classes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'teacher-overview',token:currentToken})});
       if(currentToken!==_token){this._etabLoading=false;return null;}
-      if(r.ok){const data=await r.json();data.loaded=true;this.etab=data;}
+      // Données identiques (retour sur l'onglet, kpSync) : rien ne bouge à l'écran.
+      if(r.ok){const data=await r.json();const key=JSON.stringify(data);if(this.etab&&this.etab.loaded&&!this.etab.error&&this._etabKey===key)same=true;else{this._etabKey=key;data.loaded=true;this.etab=data;}}
       else{failed=true;const d=await r.json().catch(()=>({}));errMsg=d.error||('Erreur '+r.status);}
     }catch(e){failed=true;errMsg='Erreur réseau.';}
     this._etabLoading=false;
     if(currentToken!==_token)return null;
     if(failed&&(!this.etab||this.etab.error)){this.etab={loaded:true,error:errMsg,classes:[],global:{total:0,activeThisWeek:0,totalSessions:0,avgWpm:null,avgAcc:null},series:[]};}
-    if(this.view==='home')this.renderHome();else if(this.view==='classes')this.renderClasses();
+    if(!same){if(this.view==='home')this.renderHome();else if(this.view==='classes')this.renderClasses();}
     return this.etab;
   },
 
@@ -19492,6 +19525,7 @@ async function loadProgressFromServer(attempt){
     }
   }catch(e){
     if(attempt<3){setTimeout(()=>loadProgressFromServer(attempt+1),1000*Math.pow(2,attempt));}
+    else{_statsFailed=true;if(app.view==='home')app.renderHome();}
     // Après 3 essais, on abandonne pour cette session : _statsLoaded reste
     // false, donc flushStats() continuera de refuser d'écrire — aucune perte
     // de données possible, seulement une session sans sauvegarde serveur.
@@ -19520,6 +19554,7 @@ app.init();
 }
 window.addEventListener('popstate',()=>{
   if(app._ignorePop){app._ignorePop=false;return;}
+  if(document.getElementById('essays-overlay')){app.closeEssays(true);return;} // Retour ferme l'écran des copies
   if(app._sfsEl&&app._sfsEl()){app._sfsFromPop();return;} // Retour ferme le jeu plein ecran, pas la page
   if(app._sgrEl&&app._sgrEl()){app._sgrFromPop();return;}
   const v=VIEW_FROM_PATH[normPath(location.pathname)]||(isTeacher()||currentUser||kpLandingOk()?'home':'test');

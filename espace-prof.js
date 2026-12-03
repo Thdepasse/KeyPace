@@ -559,10 +559,15 @@ function drawFeed(fresh){
   box.innerHTML=rows||'<div class="k-none">Rien de neuf ces 14 derniers jours. Les leçons validées, les records et les devoirs rendus s\'afficheront ici.</div>';
 }
 // « + Assigner un devoir » : directement s'il n'y a qu'une classe, sinon choix de la classe.
+// La fenêtre d'assignation lit la classe dans app._classDetail (nom, élèves, rangée de repos) : on la charge d'abord.
+function openAsg(cid){
+  if(app._classDetail&&app._classDetail.id===cid)return app.openAssignModal(cid);
+  post('class-detail',{classId:cid}).then(function(d){if(d&&d.id===cid)app._classDetail=d;},function(){}).then(function(){app.openAssignModal(cid);});
+}
 function assign(btn){
   var cl=(app.etab&&app.etab.classes)||[];
-  if(cl.length===1)return app.openAssignModal(cl[0].id);
-  pop(btn,'Pour quelle classe ?',cl.map(function(c){return{label:c.name,sub:c.memberCount+' '+pl(c.memberCount,'élève','élèves'),fn:function(){app.openAssignModal(c.id);}};}));
+  if(cl.length===1)return openAsg(cl[0].id);
+  pop(btn,'Pour quelle classe ?',cl.map(function(c){return{label:c.name,sub:c.memberCount+' '+pl(c.memberCount,'élève','élèves'),fn:function(){openAsg(c.id);}};}));
 }
 
 /* ---------- Liste des classes ---------- */
@@ -709,8 +714,10 @@ function feed(a,cid,f){
 function flags(st){var n=S.needBy[st.studentId];return{aide:!!n,inactif:!!n&&(n.k==='inactive'||n.k==='never')};}
 function drawSide(){
   var box=$('kpp-side');if(!box)return;
-  var q=S.q.trim().toLowerCase();
-  var rows=S.students.filter(function(st){var f=flags(st);return(!q||(nameOf(st)+' '+(st.username||'')).toLowerCase().indexOf(q)>=0)&&(S.f==='tous'||f[S.f]);}).map(function(st){
+  // Sans accents ni majuscules : « elise » trouve « Élise ».
+  var fold=function(t){return String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();};
+  var q=fold(S.q.trim());
+  var rows=S.students.filter(function(st){var f=flags(st);return(!q||fold(nameOf(st)+' '+(st.username||'')).indexOf(q)>=0)&&(S.f==='tous'||f[S.f]);}).map(function(st){
     var nd=S.needBy[st.studentId];
     return'<button type="button" class="k-item'+(S.sel===st.studentId?' on':'')+'" data-s="'+st.studentId+'" aria-current="'+(S.sel===st.studentId)+'"><span class="k-av" style="--c:'+S.color[st.studentId]+'">'+E(ini(nameOf(st)))+'</span><b>'+E(nameOf(st))+'</b>'+(nd?'<span class="k-dot" title="'+NEED[nd.k][0]+'"></span>':'')+'<span class="v" title="Vitesse moyenne">'+(st.avgWpm!=null?st.avgWpm:'-')+'</span></button>';}).join('');
   box.innerHTML=rows||'<p style="padding:16px;color:var(--soft);font-size:14px">Aucun élève.</p>';

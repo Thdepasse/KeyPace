@@ -77,8 +77,18 @@
     });
   }
 
-  // Petit bouton persistant pour revenir sur son choix à tout moment.
+  // Revenir sur son choix à tout moment : le lien « Gérer mes cookies » du pied de page (data-cookie-manage),
+  // ou, sur les pages sans pied de page (écran géant, stands), un petit bouton fixé en bas à gauche.
+  // Le bouton flottant recouvrait des boutons sur téléphone (barre du bas, « Rendre mon essai »).
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-cookie-manage]');
+    if (a) { e.preventDefault(); renderBanner(); }
+  });
   function renderReopenButton() {
+    if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', function () { setTimeout(renderReopenButton, 0); }); return; }
+    var links = document.querySelectorAll('[data-cookie-manage]');
+    for (var i = 0; i < links.length; i++) links[i].textContent = T('manage', 'Gérer mes cookies'); // anglais dans l'appli en anglais
+    if (links.length || document.getElementById('site-footer')) return; // #site-footer : rempli par site-nav.js, avec le lien
     if (document.getElementById('cookie-consent-reopen')) return;
     var btn = document.createElement('button');
     btn.id = 'cookie-consent-reopen';

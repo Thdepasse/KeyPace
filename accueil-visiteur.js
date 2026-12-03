@@ -43,7 +43,7 @@ function mount(host,lang){
 const row=root.getElementById('trust-row');
 const set=hide=>L.map(([f,a,t])=>`<div class="logo-item${t?' tall':''}"${hide?' aria-hidden="true"':''}><img src="/images/partners/${f}" alt="${hide?'':a}"></div>`).join('');
 async function build(){row.innerHTML=set(false);await Promise.all([...row.querySelectorAll('img')].map(i=>i.decode().catch(()=>{})));
-  const w=row.scrollWidth,k=Math.max(1,Math.ceil(innerWidth/w)+1);let half=set(false);for(let n=1;n<k;n++)half+=set(true);
+  const w=row.scrollWidth;if(!w)return;/* accueil masqué : largeur nulle, rien à recalculer (sinon boucle sans fin) */const k=Math.max(1,Math.ceil(innerWidth/w)+1);let half=set(false);for(let n=1;n<k;n++)half+=set(true);
   row.innerHTML=half+half.replace(/<div class="logo-item([^"]*)"(?! aria)/g,'<div class="logo-item$1" aria-hidden="true"');
   row.style.setProperty('--dur',(k*w/45)+'s')}
 build();let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(build,300)})})();

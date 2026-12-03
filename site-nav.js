@@ -35,7 +35,14 @@
   // « Établissements » présente l'offre aux écoles : visiteurs seulement, comme dans l'appli.
   if (!user) links += '<div class="nav-dropdown">' + link('ecoles', S.ecoles, 'Établissements')
     + '<div class="nav-dropdown-menu">' + S.menu.map(function (m) { return '<a href="' + m[0] + '">' + m[1] + '</a>'; }).join('') + '</div></div>';
-  if (!teacher) {
+  // Téléphone sans clavier (même règle que isMobileLayout dans l'appli) : pas de Test, Cours, Jeux (la frappe se fait
+  // sur ordinateur ou tablette avec clavier), ni de drapeau et de pastille clavier ; Progrès seulement pour un élève.
+  var phone = false;
+  try { phone = matchMedia('(max-width:768px)').matches && !matchMedia('(any-pointer:fine)').matches; } catch (e) {}
+  if (!teacher && phone) {
+    if (user) links += link('stats', '/progres', 'Progrès');
+    if (user && (sess.institutionName || sess.hasClass)) links += link('classes', '/classe', 'Classe');
+  } else if (!teacher) {
     links += link('test', '/test', 'Test')
       + link('lessons', S.lessons, 'Cours') + link('games', '/jeux-dactylo-en-ligne', 'Jeux') + link('stats', '/progres', 'Progrès');
     if (user && (sess.institutionName || sess.hasClass)) links += link('classes', '/classe', 'Classe');
@@ -99,7 +106,7 @@
   nav.innerHTML = '<div class="nav-inner">'
     + '<a class="nav-logo" href="' + S.home + '" aria-label="KeyPace, accueil"><div class="nav-logo-icon">K</div><div class="nav-logo-name">KeyPace</div></a>'
     + '<div class="nav-links" id="site-nav-links">' + links + '</div>'
-    + '<div class="nav-spacer"></div>' + regionHtml + kbHtml + right
+    + '<div class="nav-spacer"></div>' + (phone ? '' : regionHtml + kbHtml) + right
     + (admin ? '' : '<button type="button" class="nav-burger" id="site-nav-burger" aria-label="Menu" aria-expanded="false" aria-controls="site-nav-links">☰</button>')
     + '</div>';
 
@@ -115,7 +122,7 @@
   });
 
   // Menus du drapeau et du clavier : un seul ouvert à la fois, fermés au clic ailleurs ou par Échap.
-  var menus = [['nav-region-btn', 'nav-region-menu'], ['nav-kb-btn', 'nav-kb-menu']].map(function (x) { return [document.getElementById(x[0]), document.getElementById(x[1])]; });
+  var menus = phone ? [] : [['nav-region-btn', 'nav-region-menu'], ['nav-kb-btn', 'nav-kb-menu']].map(function (x) { return [document.getElementById(x[0]), document.getElementById(x[1])]; });
   var close = function (refocus) { menus.forEach(function (m) { if (!m[1].hidden && refocus) m[0].focus(); m[1].hidden = true; m[0].setAttribute('aria-expanded', 'false'); }); };
   menus.forEach(function (m) {
     m[0].addEventListener('click', function (e) {
@@ -129,7 +136,7 @@
   document.addEventListener('click', function () { close(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(true); });
   // Pays : ouvre l'accueil de ce pays (la France a sa propre adresse, /fr). Langue anglaise : la version anglaise du site.
-  menus[0][1].addEventListener('click', function (e) {
+  if (menus.length) menus[0][1].addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
     var r = b.getAttribute('data-region'), l = b.getAttribute('data-lang');
     if (r) { set('kp_region', r); set('kp_lang', 'fr'); close(false); if (r !== region) location.assign(r === 'fr' ? '/fr' : '/'); return; }
@@ -137,7 +144,7 @@
     if (l === 'fr') close(false);
   });
   // Clavier : mêmes réglages que la pastille de l'appli, gardés dans ce navigateur.
-  menus[1][1].addEventListener('click', function (e) {
+  if (menus.length) menus[1][1].addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
     var k = b.getAttribute('data-kb'), a = b.getAttribute('data-acc');
     if (k) { set('kp_kb_layout', k); set('kp_kb_layout_azerty', k); kb = k; }
@@ -156,7 +163,7 @@
     var L = [['/a-propos', 'À propos'], ['/guide', 'Guides'], ['/comparatif', 'Comparatif'], ['/ebook-gratuit-dactylographie', 'E-book gratuit'], ['/conditions', 'Conditions d\'utilisation'], ['/cgv', 'CGV'], ['/confidentialite', 'Confidentialité'], ['/cookies', 'Cookies'], ['/mentions-legales', 'Mentions légales'], ['mailto:contact@keypace.be', 'Contact']];
     f.setAttribute('data-done', '1');
     f.innerHTML = '<div class="footer-inner"><div class="footer-logo"><span class="flogo-icon">K</span> KeyPace <span class="footer-tag">Dactylo AZERTY en français</span></div>'
-      + '<div class="footer-links">' + L.map(function (x) { return '<a href="' + x[0] + '">' + x[1] + '</a>'; }).join('') + '</div>'
+      + '<div class="footer-links">' + L.map(function (x) { return '<a href="' + x[0] + '">' + x[1] + '</a>'; }).join('') + '<a href="/cookies" data-cookie-manage>Gérer mes cookies</a></div>'
       + '<div class="footer-copy">© ' + new Date().getFullYear() + ' KeyPace</div></div>';
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', footer); else footer();
