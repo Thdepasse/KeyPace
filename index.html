@@ -504,7 +504,7 @@ a.nav-link{text-decoration:none;display:inline-block}
 .seo-sec .faq summary{font-weight:700;cursor:pointer;padding:12px 0;list-style:none;font-size:16px}
 .seo-sec .faq summary::-webkit-details-marker{display:none}
 .seo-sec .faq summary::after{content:"+";float:right;color:var(--accent);font-weight:800}
-.seo-sec .faq details[open] summary::after{content:"3"}
+.seo-sec .faq details[open] summary::after{content:"−"}
 .seo-sec .faq p{color:var(--muted);padding-bottom:8px}
 .seo-sec .final-cta{background:linear-gradient(135deg,#FFEDE8,#FFF6F2);border:1px solid var(--border);border-radius:22px;padding:28px 24px;text-align:center;margin:20px 0}
 .seo-sec .final-cta h2{margin-top:0}
@@ -3335,7 +3335,7 @@ footer{border-top:1px solid var(--border);margin-top:10px}
 <script src="/home-row-azer.js"></script>
 
 <div id="page-home"><noscript>
-  <main>
+  <div role="main">
     <h1>Apprends à taper vite sur clavier AZERTY</h1>
     <img src="/images/keypace-accueil-hero.webp" width="1600" height="720" alt="Capture d'écran de la page d'accueil de KeyPace, application gratuite d'apprentissage de la frappe au clavier AZERTY" style="max-width:100%;border-radius:16px">
     <p>KeyPace est une application web gratuite d'apprentissage de la frappe au clavier AZERTY, conçue pour les francophones. Grâce à 66 leçons progressives, un test de vitesse et un jeu de frappe, tu progresses du niveau débutant jusqu'à une frappe rapide et précise sans regarder le clavier.</p>
@@ -3389,7 +3389,7 @@ footer{border-top:1px solid var(--border);margin-top:10px}
         <p>KeyPace est entièrement en français, conçu pour le clavier AZERTY, avec une progression pédagogique basée sur des vrais mots français dès les premières leçons : plutôt que des séquences de lettres sans sens. L'interface est moderne et disponible directement dans le navigateur, sans installation.</p>
       </article>
     </section>
-  </main>
+  </div>
 </noscript></div>
 <div id="page-testchoix" style="display:none"></div>
 <div id="page-test" style="display:none"></div>
@@ -18043,9 +18043,9 @@ const app={
   },
   _clTiles(){
     return`<div class="cl-tiles">
-      <button class="cl-tile" onclick="go('test')"><div class="ti">${ICONS.zap}</div><b>${kpT('home.f_test')}</b><span>${kpT('cl.t_test')}</span></button>
-      <button class="cl-tile" onclick="go('lessons')"><div class="ti">${ICONS.bookOpen}</div><b>${kpT('cl.t_course')}</b><span>${kpT('cl.t_course_s')}</span></button>
-      <button class="cl-tile" onclick="go('games')"><div class="ti">${ICONS.gamepad}</div><b>${kpT('cl.t_play')}</b><span>${kpT('cl.t_play_s')}</span></button>
+      <button class="cl-tile" onclick="go('test')"><span class="ti">${ICONS.zap}</span><b>${kpT('home.f_test')}</b><span>${kpT('cl.t_test')}</span></button>
+      <button class="cl-tile" onclick="go('lessons')"><span class="ti">${ICONS.bookOpen}</span><b>${kpT('cl.t_course')}</b><span>${kpT('cl.t_course_s')}</span></button>
+      <button class="cl-tile" onclick="go('games')"><span class="ti">${ICONS.gamepad}</span><b>${kpT('cl.t_play')}</b><span>${kpT('cl.t_play_s')}</span></button>
     </div>`;
   },
   // Écran dédié quand il n'y a rien à faire (pas de classe, pas de devoir, ou tout rendu).
