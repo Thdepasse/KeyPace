@@ -125,7 +125,7 @@ history.replaceState({},'','/');
 // bandeau des cookies : on rejoue le script avec aucun choix retenu
 {try{localStorage.removeItem('keypace_cookie_consent');}catch(e){}['cookie-consent-banner','cookie-consent-reopen'].forEach(i=>{const x=document.getElementById(i);x&&x.remove();});
  const code=await (await fetch('/cookie-consent.js')).text();(0,eval)(code);const b=document.getElementById('cookie-consent-banner');snap('cookieBanner',b);b&&b.remove();
- try{localStorage.setItem('keypace_cookie_consent','rejected');}catch(e){}const x=document.getElementById('cookie-consent-reopen');x&&x.remove();(0,eval)(code);{const w=document.createElement('div');const r=document.getElementById('cookie-consent-reopen');if(r)w.appendChild(r.cloneNode(true));snap('cookieReopen',w);}}
+ try{localStorage.setItem('keypace_cookie_consent','rejected');}catch(e){}const x=document.getElementById('cookie-consent-reopen');x&&x.remove();(0,eval)(code);{const w=document.createElement('div');const r=document.getElementById('cookie-consent-reopen')||document.querySelector('[data-cookie-manage]');if(r)w.appendChild(r.cloneNode(true));snap('cookieReopen',w);}}
 });
 // ── Espace élève : classe et devoirs ──
 await guard('student',async()=>{
