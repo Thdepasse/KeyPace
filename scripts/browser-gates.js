@@ -101,6 +101,7 @@ async function run(opts = {}) {
     if (ready) {
       const views = await ev('Object.keys(VIEW_PATHS)');
       for (const v of views) {
+        if (v === 'testtime' || v === 'test') continue; // une seule page de test : ces vues renvoient à testchoix
         try {
           await ev(`go(${JSON.stringify(v)})`); await sleep(500);
           // Le texte d'un écran peut vivre dans un shadow DOM (le hub des cours) : on le mesure aussi.
@@ -110,6 +111,25 @@ async function run(opts = {}) {
         exceptions.splice(0).forEach((e) => problems.push(`BR2 : exception sur ${v} : ${e}`));
       }
       info.views = views.length;
+
+      // BR2b : une seule page de test. Carte 2 => le chronomètre s'ouvre sous les cartes (même vue, même adresse),
+      // carte 1 => la frappe de la phrase revient. Plus d'écran à part.
+      try {
+        await ev("go('testchoix')"); await sleep(600);
+        const one = await ev(`(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));const vis=id=>{const e=document.getElementById(id);return !!e&&e.style.display!=='none'&&e.offsetHeight>0};
+          const out={path0:location.pathname};
+          document.querySelector('#page-testchoix .tc-card[data-n="2"] .tc-cta').click();await w(700);
+          out.timed={view:app.view,tt:!!app.tt,testtime:vis('page-testtime'),test:vis('page-test'),choix:vis('page-testchoix'),path:location.pathname};
+          document.querySelector('#page-testchoix .tc-card[data-n="1"] .tc-cta').click();await w(700);
+          out.phrase={view:app.view,testtime:vis('page-testtime'),test:vis('page-test'),path:location.pathname};
+          go('testtime');await w(400);out.alias={view:app.view};go('test');await w(400);out.alias2={view:app.view};
+          return out})()`);
+        if (!one.timed.testtime || one.timed.test || !one.timed.choix || one.timed.view !== 'testchoix' || !one.timed.tt) problems.push('BR2b : la carte 2 n\'ouvre pas le chronomètre sous les cartes : ' + JSON.stringify(one.timed));
+        if (one.timed.path !== one.path0) problems.push('BR2b : la carte 2 change d\'adresse : ' + one.path0 + ' -> ' + one.timed.path);
+        if (one.phrase.testtime || !one.phrase.test || one.phrase.view !== 'testchoix') problems.push('BR2b : la carte 1 ne ramène pas la frappe de la phrase : ' + JSON.stringify(one.phrase));
+        if (one.alias.view !== 'testchoix' || one.alias2.view !== 'testchoix') problems.push('BR2b : les anciennes vues test/testtime ne renvoient pas à la page unique');
+      } catch (e) { problems.push('BR2b : ' + e.message); }
+      exceptions.splice(0).forEach((e) => problems.push(`BR2b : exception : ${e}`));
 
       // BR3 : le clavier dessiné, pour les 26 configurations (dessin réel, mesuré dans le navigateur)
       const preview = await ev(`(()=>{const out={};const host=document.createElement('div');host.style.cssText='position:absolute;left:0;top:0;width:1200px';document.body.appendChild(host);
@@ -505,7 +525,7 @@ async function run(opts = {}) {
           const keyLeft2 = names.filter((n) => /(^|[^A-Za-z0-9])(duel|royale|boss|clavier|net|cl|cj|inv|sso|up|ob|fpw|rst|ver|school|conv|rev|cel|tt|tc|dl|heat|mascot|kbn|kbp|tier|gate|gaze|intro|typ|chal|cfm)\.[a-z0-9_]+/.test(sc[n].t));
           if (keyLeft2.length) problems.push(`BR12 : clé de texte affichée telle quelle : ${keyLeft2.slice(0, 4).join(', ')}`);
           // Réglages : clavier par défaut d'un visiteur en Belgique = AZERTY belge (depuis 91ef66f), d'où sa note « Differs from the French layout… ».
-          for (const [n, w] of [['duelMenu', 'Real-time 1v1 duel'], ['duelHostJoined', 'Ben has joined'], ['duelWin', 'Victory!'], ['duelDraw', 'It’s a draw!'], ['duelRematchOpp', 'wants a rematch!'], ['royaleMenu', 'Create a game'], ['royaleLobbyHost1', 'at least 1 more player needed to start'], ['royaleWait2', 'Typing Race'], ['royaleFinal', 'Game results'], ['clavierDone0', 'Keyboard rebuilt!'], ['clavierPlay', 'PLACED'], ['bossLobbyFull', 'The challenge text'], ['bossPlaying', 'Type the challenge text'], ['bossResult', 'Challenge complete!'], ['schoolModal', 'School licence'], ['upgradeModal', 'Unlock the 56 advanced lessons'], ['upgradeModal', '4.99€'], ['upgradeModal', '/month'], ['upgradeModal', 'Go Expert: Pay'], ['obStudent', 'show you around KeyPace'], ['obTeacher', 'Your dashboard'], ['forcedPw', 'Choose your password'], ['resetPw', 'Save the new password'], ['joinClassPreview', 'Join the class'], ['joinClassDone', 'You have joined the class'], ['verified_success', 'Email confirmed!'], ['verified_expired', 'Link expired'], ['sso_state', 'The login has expired'], ['cookieBanner', 'Decline'], ['cookieBanner', 'Accept'], ['cookieReopen', 'Manage my cookies'], ['clLate5', 'overdue'], ['clWelcome', 'Welcome to your class'], ['clView', 'Joined on'], ['clNone', 'No class yet'], ['reviewAsk', 'Send my review'], ['celebrate', 'Lesson complete'], ['convGuest', 'Create your free account'], ['convUpgrade', 'Unlock everything with Expert'], ['page_testtime', 'Assess your level'], ['page_testchoix', 'Which test'], ['settings', 'Differs from the French layout']]) {
+          for (const [n, w] of [['duelMenu', 'Real-time 1v1 duel'], ['duelHostJoined', 'Ben has joined'], ['duelWin', 'Victory!'], ['duelDraw', 'It’s a draw!'], ['duelRematchOpp', 'wants a rematch!'], ['royaleMenu', 'Create a game'], ['royaleLobbyHost1', 'at least 1 more player needed to start'], ['royaleWait2', 'Typing Race'], ['royaleFinal', 'Game results'], ['clavierDone0', 'Keyboard rebuilt!'], ['clavierPlay', 'PLACED'], ['bossLobbyFull', 'The challenge text'], ['bossPlaying', 'Type the challenge text'], ['bossResult', 'Challenge complete!'], ['schoolModal', 'School licence'], ['upgradeModal', 'Unlock the 56 advanced lessons'], ['upgradeModal', '4.99€'], ['upgradeModal', '/month'], ['upgradeModal', 'Go Expert: Pay'], ['obStudent', 'show you around KeyPace'], ['obTeacher', 'Your dashboard'], ['forcedPw', 'Choose your password'], ['resetPw', 'Save the new password'], ['joinClassPreview', 'Join the class'], ['joinClassDone', 'You have joined the class'], ['verified_success', 'Email confirmed!'], ['verified_expired', 'Link expired'], ['sso_state', 'The login has expired'], ['cookieBanner', 'Decline'], ['cookieBanner', 'Accept'], ['cookieReopen', 'Manage my cookies'], ['clLate5', 'overdue'], ['clWelcome', 'Welcome to your class'], ['clView', 'Joined on'], ['clNone', 'No class yet'], ['reviewAsk', 'Send my review'], ['celebrate', 'Lesson complete'], ['convGuest', 'Create your free account'], ['convUpgrade', 'Unlock everything with Expert'], ['page_testchoix', 'Which test'], ['settings', 'Differs from the French layout']]) {
             if (!(sc[n] && sc[n].t.toLowerCase().includes(w.toLowerCase()))) problems.push(`BR12 : « ${w} » absent de l'écran ${n} (jeux multijoueurs et fenêtres en anglais)`);
           }
         }
@@ -535,7 +555,7 @@ async function run(opts = {}) {
 
       // BR13 : interface en anglais (bêta, ?ui=en) : l'écran Test passe en anglais sans reste de français, se retient, et ?ui=fr ramène le français
       try {
-        const readTest = `(async()=>{app._challenge={name:'Ana',wpm:40,acc:95};go('test');await new Promise(r=>setTimeout(r,400));const el=document.getElementById('page-test');return{lang:document.documentElement.lang,ui:localStorage.getItem('kp_ui'),text:el?el.innerText:'',btns:[...document.querySelectorAll('#page-test button')].map(b=>b.innerText.trim())}})()`;
+        const readTest = `(async()=>{app._challenge={name:'Ana',wpm:40,acc:95};go('test');await new Promise(r=>setTimeout(r,400));const el=document.getElementById('page-test'),ch=document.getElementById('page-testchoix');return{lang:document.documentElement.lang,ui:localStorage.getItem('kp_ui'),text:(ch?ch.innerText+' ':'')+(el?el.innerText:''),btns:[...document.querySelectorAll('#page-test button')].map(b=>b.innerText.trim())}})()`;
         await ev("localStorage.clear();true");
         await S('Page.navigate', { url: `http://127.0.0.1:${port}/?ui=en` }); await sleep(2500); exceptions.splice(0);
         const en = await ev(readTest);
@@ -549,12 +569,12 @@ async function run(opts = {}) {
         const fa = ['Connexion', "Nom d'utilisateur", 'Mot de passe', 'Adresse email', 'Date de naissance', "conditions d'utilisation", 'Continuer avec', 'ex: jean42'].filter((w) => enAuth.includes(w)); if (fa.length) problems.push(`BR13 : du français dans la fenêtre de connexion en anglais : ${fa.join(', ')}`);
         const frLeft = ['Tape la phrase', 'ta vitesse', 'Recommencer', 'Autre texte', 'PRÉCISION', 'VITESSE', 'PROGRESSION', 'Commence à taper', 'Règle l', 'Espaces visibles', 'Lecture facile', 'caractères', 'mots / min', 'te défie', 'Son score', 'Après le test', 'Créer mon compte'].filter((w) => en.text.toLowerCase().includes(w.toLowerCase()));
         if (en.lang !== 'en' || en.ui !== 'en') problems.push(`BR13 : langue de l'interface non prise en compte (${en.lang}/${en.ui})`);
-        for (const w of ['Type the sentence', 'your speed.', 'ACCURACY', 'SPEED', 'PROGRESS', 'words / min', 'Show spaces:', 'Restart', 'Another text', 'Ana is challenging you!', 'Their score:', 'After the test', 'Create my free account']) if (!en.text.toLowerCase().includes(w.toLowerCase()) && !en.btns.some((b) => b.toLowerCase().includes(w.toLowerCase()))) problems.push(`BR13 : « ${w} » absent de l'écran Test en anglais`);
+        for (const w of ['Which test', 'ACCURACY', 'SPEED', 'PROGRESS', 'words / min', 'Show spaces:', 'Restart', 'Another text', 'Ana is challenging you!', 'Their score:', 'After the test', 'Create my free account']) if (!en.text.toLowerCase().includes(w.toLowerCase()) && !en.btns.some((b) => b.toLowerCase().includes(w.toLowerCase()))) problems.push(`BR13 : « ${w} » absent de l'écran Test en anglais`);
         if (frLeft.length) problems.push(`BR13 : du français reste sur l'écran Test en anglais : ${frLeft.join(', ')}`);
         if (/\{\w+\}|test\.[a-z_]+/.test(en.text)) problems.push('BR13 : une clé ou un paramètre non remplacé est visible');
         await S('Page.navigate', { url: `http://127.0.0.1:${port}/` }); await sleep(2500); exceptions.splice(0);
         const keep = await ev(readTest); // sans ?ui : la langue est retenue
-        if (keep.lang !== 'en' || !keep.text.includes('Type the sentence')) problems.push('BR13 : la langue de l\'interface n\'est pas retenue au rechargement');
+        if (keep.lang !== 'en' || !keep.text.includes('Which test')) problems.push('BR13 : la langue de l\'interface n\'est pas retenue au rechargement');
         await S('Page.navigate', { url: `http://127.0.0.1:${port}/?ui=fr` }); await sleep(2500); exceptions.splice(0);
         const fr = await ev(readTest);
         // accueil visiteur belge en français : nouveau contenu (accueil-visiteur.js) monté dans #kp-landing (shadow DOM)
@@ -562,7 +582,7 @@ async function run(opts = {}) {
         if (!/Commencer gratuitement/i.test(frHome) || !/Ce qu'ils en pensent/i.test(frHome) || !/MANOLO/i.test(frHome)) problems.push('BR13 : ?ui=fr ne ramène pas l\'accueil complet en français (blocs belges masqués ?)');
         const frAuth = await ev(readAuth);
         if (!frAuth.includes('Mot de passe') || !frAuth.includes('Continuer avec Google') || !frAuth.includes('ex: jean42')) problems.push('BR13 : ?ui=fr ne ramène pas la fenêtre de connexion en français');
-        if (fr.lang !== 'fr' || !fr.text.includes('Tape la phrase') || !fr.text.includes('Ana te défie') || !fr.text.toLowerCase().includes('après le test') || !fr.btns.includes('Recommencer') || /Type the sentence|ACCURACY/.test(fr.text)) problems.push('BR13 : ?ui=fr ne ramène pas le français');
+        if (fr.lang !== 'fr' || !fr.text.includes('Quel test') || !fr.text.includes('Ana te défie') || !fr.text.toLowerCase().includes('après le test') || !fr.btns.includes('Recommencer') || /Type the sentence|ACCURACY/.test(fr.text)) problems.push('BR13 : ?ui=fr ne ramène pas le français');
         exceptions.splice(0).forEach((e) => problems.push(`BR13 : exception : ${e}`));
         info.interfaceEn = 'ok';
       } catch (e) { problems.push(`BR13 : ${e.message}`); }

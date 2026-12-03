@@ -9244,7 +9244,7 @@ const app={
     if(this.view==='games'&&this.activeGame==='boss'&&this.boss&&this.boss.phase==='playing'){this.bossKey(e);return;}
     if(this.view==='games'&&this.activeGame==='duel'&&this.duel&&this.duel.phase==='racing'){this.duelKey(e);return;}
     if(this.view==='games'&&SOURIS_GAMES.includes(this.activeGame)&&this.souris&&this.souris.phase==='play'){this.sourisKey(e);return;}
-    if(this.view==='testtime'){this.ttKey(e);return;}
+    if(this.view==='testtime'||(this.view==='testchoix'&&this._tcMode==='timed'&&this.tt)){this.ttKey(e);return;}
     if((this.view==='test'||this.view==='testchoix'||(this.view==='lessons'&&this.sess))&&this.sess&&!this.sess.finished)this.typeKey(e);
   },
   // Rejoue un caractère déjà composé par le navigateur comme une frappe à part entière (même routage que handleKey).
@@ -9620,6 +9620,8 @@ const app={
   },
 
   renderView(v){
+    // Une seule page de test : /test. Les anciennes vues « longueur » et « chronométré » y renvoient.
+    if(v==='test'||v==='testtime')v='testchoix';
     let _req=v; // vue demandée (avant redirection mobile) : sert à l'adresse et au contenu de référencement
     // Sur mobile : un visiteur ne voit que la landing ; les écrans de frappe
     // sont inaccessibles et redirigent vers l'espace pertinent du compte.
@@ -9651,11 +9653,11 @@ const app={
     if(v==='test'||v==='testchoix'){if(!this.sess||this.sess.mode!=='test')this.sess=this.makeSession('test');}
     // Vider les pages avec #tb-scroll pour éviter les IDs dupliqués
     if(v!=='test'&&v!=='testchoix')document.getElementById('page-test').innerHTML='';
-    if(v!=='testtime'){this._ttStop();this.tt=null;document.getElementById('page-testtime').innerHTML='';}
-    if(v!=='testchoix'){this._tcStop();document.getElementById('page-testchoix').innerHTML='';}
+    if(v!=='testtime'&&v!=='testchoix'){this._ttStop();this.tt=null;document.getElementById('page-testtime').innerHTML='';}
+    if(v!=='testchoix'){this._tcStop();this._tcMode=null;document.getElementById('page-testchoix').innerHTML='';}
     if(v!=='lessons')document.getElementById('page-lessons').innerHTML='';
     {const pt=document.getElementById('page-test');if(pt)pt.classList.toggle('tc-embed',v==='testchoix');}
-    ['home','test','testtime','testchoix','lessons','games','stats','classes'].forEach(p=>{const el=document.getElementById('page-'+p);if(!el)return;if(p===v||(v==='testchoix'&&p==='test')){el.style.display='block';el.classList.remove('_pgAnim');void el.offsetWidth;el.classList.add('_pgAnim');}else el.style.display='none';});
+    ['home','test','testtime','testchoix','lessons','games','stats','classes'].forEach(p=>{const el=document.getElementById('page-'+p);if(!el)return;if(p===v||(v==='testchoix'&&p==='test'&&this._tcMode!=='timed')||(v==='testchoix'&&p==='testtime'&&this._tcMode==='timed')){el.style.display='block';el.classList.remove('_pgAnim');void el.offsetWidth;el.classList.add('_pgAnim');}else el.style.display='none';});
     ['home','test','lessons','games','stats','classes'].forEach(id=>{const el=document.getElementById('nav-'+id);if(el)el.classList.toggle('active',id===v||(id==='test'&&(v==='testtime'||v==='testchoix')));});
     window.scrollTo({top:0,behavior:'instant'});
     const _meta={
@@ -9725,7 +9727,7 @@ const app={
       case 'home':this.renderHome();break;
       case 'test':this.renderTyping();break;
       case 'testtime':this.renderTestTime();break;
-      case 'testchoix':if(!document.getElementById('tc-typing'))this.renderTestChoix();this.renderTyping();break;
+      case 'testchoix':if(!document.getElementById('tc-typing'))this.renderTestChoix();if(this._tcMode==='timed'&&this.tt)this.renderTestTime();else this.renderTyping();break;
       case 'lessons':this.renderLessons();break;
       case 'games':this.renderGames();break;
       case 'stats':this.renderStats();break;
@@ -10458,7 +10460,15 @@ const app={
   // Visiteur sans compte : seul le test de 30 s, une fois par jour (même principe que le test court).
   _ttGuestUsed(){try{const g=JSON.parse(localStorage.getItem('keypace-guest-timed')||'null');return !!(g&&g.d===this._todayKey());}catch{return false;}},
   _ttFmt(sec){const m=Math.floor(sec/60),s=Math.floor(sec%60);return m+':'+String(s).padStart(2,'0');},
-  openTimedTest(){this._ttStop();this.tt=null;go('testtime');},
+  // Une seule page : le test chronométré se joue sous les cartes de /test, plus d'écran à part.
+  openTimedTest(){this._ttStop();this.tt=null;if(this.view==='testchoix'){this._tcShow('phrase');this.renderTyping();window.scrollTo({top:0,behavior:'smooth'});}else go('testchoix');},
+  _tcShow(mode){
+    this._tcMode=mode;
+    const a=document.getElementById('page-test'),b=document.getElementById('page-testtime');
+    if(a)a.style.display=mode==='timed'?'none':'block';
+    if(b){b.style.display=mode==='timed'?'block':'none';if(mode!=='timed')b.innerHTML='';}
+    if(mode==='timed'&&this._clearNudge)this._clearNudge();
+  },
   _ttStop(){if(this._ttTimer){clearInterval(this._ttTimer);this._ttTimer=null;}},
   ttStart(sec){
     if(!currentUser&&(sec!==30||this._ttGuestUsed())){
@@ -10495,12 +10505,12 @@ const app={
   },
   _tcGo(n){
     this._tcPress(n);
-    if(n===1){setTimeout(()=>{this._clearNudge&&this._clearNudge();this.sess=this.makeSession('test');this.renderTyping();window.scrollTo({top:document.getElementById('page-test').offsetTop-80,behavior:'smooth'});},120);return;}
+    if(n===1){setTimeout(()=>{this._clearNudge&&this._clearNudge();this._ttStop();this.tt=null;this._tcShow('phrase');this.sess=this.makeSession('test');this.renderTyping();window.scrollTo({top:document.getElementById('page-test').offsetTop-80,behavior:'smooth'});},120);return;}
     const sec=this._tcDurs[this._tcSel].sec;
     // Visiteur : seul le test de 30 s est ouvert (une fois par jour). On reste
     // sur le choix et ttStart ouvre l'inscription, comme depuis l'écran des durées.
     if(!currentUser&&(sec!==30||this._ttGuestUsed())){this.ttStart(sec);return;}
-    setTimeout(()=>{this.openTimedTest();this.ttStart(sec);},120);
+    setTimeout(()=>{this._tcShow('timed');this.ttStart(sec);window.scrollTo({top:document.getElementById('page-testtime').offsetTop-80,behavior:'smooth'});},120);
   },
   renderTestChoix(){
     const el=document.getElementById('page-testchoix');if(!el)return;
@@ -10692,7 +10702,7 @@ const app={
         <div class="tt-actions">
           <button class="tt-btn pri" onclick="app.ttStart(${t.sec})">${kpT('tt.restart',{d:t.sec<60?t.sec+' s':t.sec/60+' min'})}</button>
           <button class="tt-btn" onclick="app.openTimedTest()">${kpT('tt.change')}</button>
-          <button class="tt-btn" onclick="go('test')">${kpT('nav.test_length')}</button>
+          <button class="tt-btn" onclick="app._tcGo(1)">${kpT('nav.test_length')}</button>
         </div>
         ${currentUser?'':`<p class="tt-save">${kpT('tt.not_saved',{link:`<a onclick="openAuth('register')">${kpT('tt.link_create')}</a>`})}</p>`}
       </div>
