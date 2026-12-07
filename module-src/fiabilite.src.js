@@ -14,7 +14,7 @@ const GRILLE = [
 /* =====================  PARTIE 1 : LES TYPES DE MÉDIAS (vue d'ensemble)  ===================== */
 /* Définitions générales, sans exemple réel ni chiffre. Les types « institutions », « vérificateurs », « sponsorisé » et « faux sites » s'appuient sur les sources lues (EGE, Centre de crise). */
 const TAGS = ["Informer", "Donner un avis", "Faire rire", "Vendre", "Partager", "Tromper"];
-/* Exemples réels : seulement des noms vérifiés (Faky, La Source, AFP Factuel, Les Décodeurs cités par le Centre de crise ; Le Soir, La Libre Belgique, RTBF, L'Avenir, Statbel, Sciensano, Le Gorafi retrouvés par recherche). Les extraits « ça ressemble à ça » sont inventés. */
+/* Exemples réels : seulement des noms vérifiés (Faky, La Source, AFP Factuel, Les Décodeurs cités par le Centre de crise ; Le Soir, La Libre Belgique, RTBF, L'Avenir, Statbel, Sciensano, Le Gorafi, Nordpresse retrouvés par recherche). Les extraits « ça ressemble à ça » sont inventés. */
 const TYPES = [
   { id:'info', name:"Médias d'information", tag:"Informer", what:"Des journalistes cherchent, vérifient et publient des faits. Ils signent leurs articles et corrigent leurs erreurs.",
     sample:{ src:"Le Journal de Valmont (inventé)", title:"La piscine de Valmont rouvrira lundi, annonce la commune", lab:"Article signé et daté", kind:"ok" },
@@ -38,7 +38,7 @@ const TYPES = [
     spot:["Les mots « opinion », « tribune », « édito » ou « chronique »","Un « je » ou un « nous »","Des mots qui jugent : « excellent », « scandaleux »"] },
   { id:'sat', name:"Satire et parodie", tag:"Faire rire", what:"De fausses informations inventées pour faire rire ou critiquer, en imitant le style d'un journal.",
     sample:{ src:"Journal humoristique (inventé)", title:"Valmont : la piscine rouvre, le maire promet de la remplir d'eau cette fois", lab:"Satire, pas une info", kind:"mid" },
-    real:["Le Gorafi"], realNote:"Un site d'actualité parodique, avec un style de vrai journal.",
+    real:["Le Gorafi","Nordpresse (Belgique)"], realNote:"Des sites d'actualité parodiques, avec un style de vrai journal. Leurs articles sont parfois pris pour des vrais et partagés.",
     ok:"Rire et réfléchir. Elle n'est pas faite pour informer.", careful:"Sortie de son contexte, une satire est prise au sérieux et devient une fausse information partagée par erreur.",
     spot:["Un ton absurde ou exagéré","Une mention « humour » ou « satire » dans « À propos »","Une info trop énorme pour être vraie, sans source"] },
   { id:'spons', name:"Publicité et contenus sponsorisés", tag:"Vendre", what:"Une marque ou une entreprise paie, ou publie elle-même, pour mettre en avant un produit ou son image.",
