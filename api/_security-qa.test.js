@@ -19,7 +19,8 @@ let CALLS, ROUTES;
 const jsonRes = (body, status = 200) => ({
   ok: status < 400, status,
   headers: new Map([['content-type', 'application/json']]),
-  text: async () => JSON.stringify(body), json: async () => body,
+  // copie neuve à chaque appel, comme la vraie API (le SDK Stripe décore la réponse)
+  text: async () => JSON.stringify(body), json: async () => JSON.parse(JSON.stringify(body)),
 });
 global.fetch = async (url, opts = {}) => {
   const u = String(url);
