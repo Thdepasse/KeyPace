@@ -2,6 +2,7 @@ const Stripe = require('stripe');
 const { setCorsOrigin } = require('./_cors');
 const sessions = require('./_sessions');
 const { notifyTeam, checkoutClickedEmail } = require('./_notify');
+const { sendSubscriptionConfirmation } = require('./_confirmation');
 const SUPABASE_URL = process.env.SUPABASE_URL;
 const SUPABASE_KEY = process.env.SUPABASE_SECRET_KEY;
 
@@ -103,6 +104,9 @@ module.exports = async function handler(req, res) {
       const patch = { plan: 'expert' };
       if (!user.stripe_customer_id) patch.stripe_customer_id = cs.customer;
       await sb(`/users?id=eq.${user.id}`, { method: 'PATCH', body: JSON.stringify(patch) });
+      // Filet de sécurité : si le webhook Stripe n'est pas (encore) passé, le
+      // client reçoit quand même sa confirmation de commande (sans doublon).
+      await sendSubscriptionConfirmation({ stripe, sb, cs, user });
       return res.json({ plan: 'expert' });
     }
     return res.json({ plan: 'free', pending: true });
@@ -147,7 +151,10 @@ module.exports = async function handler(req, res) {
     });
   }
 
-  const session = await stripe.checkout.sessions.create({
+  // Textes légaux affichés par Stripe Checkout (CDE livre VI) : obligation de
+  // paiement indiquée près du bouton, et consentement EXPRÈS à l'accès immédiat
+  // avec reconnaissance de la perte du droit de rétractation (art. VI.53).
+  const checkoutParams = {
     customer: customerId,
     payment_method_types: ['card'],
     line_items: [{ price: priceId, quantity: 1 }],
@@ -155,7 +162,32 @@ module.exports = async function handler(req, res) {
     allow_promotion_codes: true,
     success_url: `${appUrl}?payment=success&session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${appUrl}?payment=cancel`,
-  });
+    custom_text: {
+      submit: {
+        message: "Commande avec obligation de paiement : 4,99 € par mois, TVA comprise, renouvelé automatiquement chaque mois jusqu'à résiliation. Résiliable à tout moment depuis ton espace compte. Détails dans les [CGV](" + appUrl + "/cgv).",
+      },
+    },
+  };
+  const waiver = "l'accès immédiat au contenu numérique Expert et je reconnais que je perds mon droit de rétractation de 14 jours dès que cet accès commence.";
+  const consentText = "Je demande " + waiver + " J'ai lu et j'accepte les [CGV](" + appUrl + "/cgv).";
+  let session;
+  try {
+    session = await stripe.checkout.sessions.create({
+      ...checkoutParams,
+      consent_collection: { terms_of_service: 'required' },
+      custom_text: { ...checkoutParams.custom_text, terms_of_service_acceptance: { message: consentText } },
+    });
+  } catch (e) {
+    // Stripe refuse la case à cocher tant que l'URL des conditions n'est pas
+    // renseignée dans le Dashboard (Paramètres > Public details). On ne bloque
+    // pas la vente pour autant : le même texte passe alors près du bouton.
+    if (!(e && /terms of service|terms_of_service/i.test(e.message || ''))) throw e;
+    console.error('checkout: case CGV indisponible, URL des conditions absente du Dashboard Stripe');
+    session = await stripe.checkout.sessions.create({
+      ...checkoutParams,
+      custom_text: { submit: { message: checkoutParams.custom_text.submit.message + " En cliquant sur « S'abonner », je demande " + waiver } },
+    });
+  }
 
   // Alerte interne : mesure l'intérêt réel pour Expert (clic sur Payer, que le
   // paiement aboutisse ou non). Attendue avant de répondre car Vercel gèle la

@@ -1,5 +1,6 @@
 const Stripe = require('stripe');
 const { notifyTeam, subscribedEmail } = require('./_notify');
+const { sendSubscriptionConfirmation } = require('./_confirmation');
 const SUPABASE_URL = process.env.SUPABASE_URL;
 const SUPABASE_KEY = process.env.SUPABASE_SECRET_KEY;
 
@@ -95,10 +96,15 @@ module.exports = async function handler(req, res) {
     });
   };
 
+  let confirmation = null;
   switch (event.type) {
     // Paiement initial réussi → activation immédiate
     case 'checkout.session.completed':
       await setPlan(event.data.object.customer, 'expert');
+      // Confirmation de commande AU CLIENT (support durable, obligation légale).
+      // Si Resend a échoué alors qu'il est configuré, on répond 500 : Stripe
+      // rejouera l'événement (plan déjà à jour, mail non doublé grâce au marqueur).
+      confirmation = await sendSubscriptionConfirmation({ stripe, sb, cs: event.data.object });
       await announceSubscriber(stripe, event.data.object);
       break;
 
@@ -135,6 +141,9 @@ module.exports = async function handler(req, res) {
     }
   }
 
+  if (confirmation === 'failed' && process.env.RESEND_API_KEY) {
+    return res.status(500).json({ error: 'confirmation_email_failed' });
+  }
   res.json({ received: true });
 };
 
