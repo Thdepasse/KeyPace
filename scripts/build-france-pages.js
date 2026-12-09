@@ -202,7 +202,7 @@ function build(p) {
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="${url}">
 <link rel="alternate" hreflang="fr-FR" href="${url}">
-<meta property="og:type" content="article">
+${p.path === '/fr/ecoles' ? `<link rel="alternate" hreflang="fr-BE" href="${BASE}/ecoles">\n<link rel="alternate" hreflang="x-default" href="${BASE}/ecoles">\n` : ''}<meta property="og:type" content="article">
 <meta property="og:url" content="${url}">
 <meta property="og:title" content="${esc(p.ogTitle)}">
 <meta property="og:description" content="${esc(p.ogDescription)}">

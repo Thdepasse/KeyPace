@@ -70,3 +70,16 @@ test('langue de l\'interface : une adresse /en passe en anglais, sans rien reten
     globalThis.location = { pathname: '/cours-dactylo-en-ligne', search: '' }; assert.strictEqual(I.lang(), 'fr');
   } finally { globalThis.location = saved; if (saved === undefined) delete globalThis.location; }
 });
+
+test('langue et pays : og:locale et contenu sans JavaScript suivent la page (en, nl, fr)', () => {
+  const loc = (k) => (render(html, k).match(/<meta property="og:locale" content="([^"]+)"/) || [])[1];
+  assert.strictEqual(loc('en-home'), 'en_GB');
+  assert.strictEqual(loc('nl-lessons'), 'nl_BE');
+  assert.strictEqual(loc('fr-home'), 'fr_FR');
+  assert.strictEqual(loc('test'), 'fr_BE');
+  const h1 = (k) => (render(html, k).match(/<noscript>[\s\S]*?<h1>([^<]*)/) || [])[1];
+  assert.ok(!/AZERTY/.test(h1('en-home')) || /touch type/.test(h1('en-home')));
+  assert.ok(/touch type/i.test(h1('en-home')));
+  assert.ok(/typen/i.test(h1('nl-home')));
+  assert.ok(/CE2/.test(h1('fr-home')));
+});

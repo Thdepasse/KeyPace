@@ -11,6 +11,19 @@ function setMeta(html, re, tag) {
   return re.test(html) ? html.replace(re, () => tag) : html.replace('</head>', () => tag + '\n</head>');
 }
 
+// Langue et pays de la page : balises Open Graph et contenu de repli sans JavaScript.
+const LOCALES = {
+  en: { loc: 'en_GB', alt: ['nl_BE', 'fr_BE'], imgAlt: 'KeyPace: learn to touch type on your keyboard' },
+  nl: { loc: 'nl_BE', alt: ['en_GB', 'fr_BE'], imgAlt: 'KeyPace: leer blind typen op je toetsenbord' },
+  fr: { loc: 'fr_FR', alt: ['fr_BE'], imgAlt: 'KeyPace France : apprendre à taper au clavier, du CE2 à la terminale' },
+};
+const NOSCRIPT = {
+  'en-home': { h1: 'Learn to touch type fast, on AZERTY or QWERTY', p: 'KeyPace is a free web app for learning to type without looking at the keyboard. Follow 66 step-by-step lessons, test your speed in words per minute, play typing games and track your progress.', links: [['/en/typing-test', 'Typing test'], ['/en/typing-lessons', 'Typing lessons'], ['/en/typing-games', 'Typing games']] },
+  'nl-home': { h1: 'Leer snel blind typen, op AZERTY of QWERTY', p: 'KeyPace is een gratis webapp om te leren typen zonder naar het toetsenbord te kijken. Volg 66 lessen stap voor stap, test je snelheid in woorden per minuut, speel typspellen en volg je voortgang.', links: [['/nl/typtest', 'Typtest'], ['/nl/typlessen', 'Typlessen'], ['/nl/typspellen', 'Typspellen']] },
+  'fr-home': { h1: 'La frappe au clavier, du CE2 à la terminale', p: 'KeyPace propose un parcours de dactylographie AZERTY classe par classe, en lien avec le CRCN et Pix : 66 leçons progressives, test de vitesse et jeux de frappe. Gratuit pour commencer.', links: [['/fr/cours-dactylo-en-ligne', 'Les leçons'], ['/fr/ecoles', 'Établissements'], ['/fr/dactylographie-college', 'Collège'], ['/fr/dactylographie-lycee', 'Lycée']] },
+};
+const esc2 = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+
 function render(html, key) {
   const r = ROUTES[key];
   if (!r) return html;
@@ -32,6 +45,21 @@ function render(html, key) {
     out = out.replace(/<link rel="alternate" hreflang="en-GB"[^>]*>\n?/, '');
     out = out.replace(/<link rel="alternate" hreflang="nl-BE"[^>]*>\n?/, '');
     out = out.replace(/(<link rel="alternate" hreflang="[^"]+" href=")[^"]*(">)/g, (_, a, b) => a + url + b);
+  }
+  const lk = key.startsWith('fr-') ? 'fr' : (r.lang === 'en' || r.lang === 'nl' ? r.lang : '');
+  if (lk) {
+    const L = LOCALES[lk];
+    out = setMeta(out, /<meta property="og:locale"[^>]*>/, `<meta property="og:locale" content="${L.loc}">`);
+    out = out.replace(/<meta property="og:locale:alternate"[^>]*>\n?/g, '');
+    out = out.replace(/(<meta property="og:locale" content="[^"]*">\n?)/, (m) => m + L.alt.map((a) => `<meta property="og:locale:alternate" content="${a}">\n`).join(''));
+    out = setMeta(out, /<meta property="og:image:alt"[^>]*>/, `<meta property="og:image:alt" content="${esc2(L.imgAlt)}">`);
+    out = setMeta(out, /<meta name="twitter:image:alt"[^>]*>/, `<meta name="twitter:image:alt" content="${esc2(L.imgAlt)}">`);
+  }
+  const ns = NOSCRIPT[key] || (lk && r.index ? { h1: String(r.title).replace(/ \| KeyPace$/, ''), p: r.description, links: [] } : null);
+  if (ns) {
+    const links = ns.links.map(([h, t]) => `<li><a href="${h}">${esc2(t)}</a></li>`).join('');
+    out = out.replace(/(<div id="page-home"><noscript>)[\s\S]*?(<\/noscript>)/, (m, a, b) =>
+      `${a}\n  <main>\n    <h1>${esc2(ns.h1)}</h1>\n    <p>${esc2(ns.p)}</p>\n    <ul>${links}</ul>\n  </main>\n${b}`);
   }
   out = setMeta(out, /<meta property="og:url"[^>]*>/, `<meta property="og:url" content="${url}">`);
   out = setMeta(out, /<meta property="og:title"[^>]*>/, `<meta property="og:title" content="${esc(r.ogTitle || r.title)}">`);
