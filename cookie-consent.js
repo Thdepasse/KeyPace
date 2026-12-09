@@ -35,6 +35,21 @@
     gtag('config', GA_ID);
   }
 
+  // Vercel Web Analytics : mesure d'audience sans cookie ni identifiant persistant, donc chargée sans attendre
+  // le choix de la bannière (comme la mesure interne, voir /confidentialite). Équivalent de inject() de
+  // @vercel/analytics pour un site sans bundler ; le script est servi par Vercel lui-même (same-origin, CSP ok).
+  function loadVercelAnalytics() {
+    if (window.__vaLoaded) return;
+    // En local, /_vercel/insights/script.js n'existe pas (les serveurs de dev renvoient la page d'accueil, lue comme du JS) et rien ne serait mesuré.
+    if (/^(localhost|127\.0\.0\.1|\[::1\])$|\.localhost$/.test(location.hostname)) return;
+    window.__vaLoaded = true;
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    var s = document.createElement('script');
+    s.defer = true;
+    s.src = '/_vercel/insights/script.js';
+    document.head.appendChild(s);
+  }
+
   function setChoice(choice) {
     try { localStorage.setItem(STORAGE_KEY, choice); } catch (e) {}
     if (choice === 'accepted') loadAnalytics();
@@ -101,6 +116,7 @@
   }
 
   function init() {
+    loadVercelAnalytics();
     var choice = getChoice();
     if (choice === 'accepted') { loadAnalytics(); renderReopenButton(); }
     else if (choice === 'rejected') { renderReopenButton(); }
