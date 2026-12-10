@@ -32,7 +32,7 @@ test('compte gratuit : 403, rien du module', async () => {
 });
 test('compte Expert : 200 et code du module, sans cache', async () => {
   USERS = { t2: { id: 2, plan: 'expert' } };
-  for (const m of ['cv', 'mail', 'mdp', 'lettre', 'adresse', 'signature', 'fiabilite', 'fichiers']) {
+  for (const m of ['cv', 'mail', 'mdp', 'lettre', 'adresse', 'signature', 'fiabilite', 'fichiers', 'formulaire']) {
     const r = await call(m, 'POST', { token: 't2' });
     assert.equal(r.status, 200);
     assert.ok(typeof r.body === 'string' && r.body.length > 10000);
