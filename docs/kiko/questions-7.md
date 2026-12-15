@@ -15,7 +15,7 @@ Format en plus des autres fichiers :
 ## 12. Mon compte et ma progression
 
 ### Où en est ma progression ?
-- **Mots-clés :** mes performances, c'est quoi mes performances, mes résultats, mes chiffres, mes données, mon bilan, est-ce que je progresse, est-ce que j'avance, mon évolution, comment je m'en sors, comment je vais, mon niveau de dactylo, où j'en suis dans mes progrès, mes points, ma progression, où j'en suis, mon avancement, mes progrès, combien de leçons j'ai faites, combien de leçons j'ai validées, comment je progresse, comment je me débrouille, où j'en suis dans les leçons
+- **Mots-clés :** mes performances, c'est quoi mes performances, mes résultats, mes chiffres, mon bilan, est-ce que je progresse, est-ce que j'avance, mon évolution, comment je m'en sors, comment je vais, mon niveau de dactylo, où j'en suis dans mes progrès, mes points, ma progression, où j'en suis, mon avancement, mes progrès, combien de leçons j'ai faites, combien de leçons j'ai validées, comment je progresse, comment je me débrouille, où j'en suis dans les leçons
 - **Perso :** élève
 - **Réponse :** Je ne vois ta progression que si tu es **connecté** : leçons validées, niveau, vitesse, série… Connecte-toi (ou crée un compte gratuit) et redemande-moi !
 - **Bouton :** Se connecter → /?auth=login
@@ -88,7 +88,7 @@ Format en plus des autres fichiers :
 - **Puce :** Mes leçons gratuites
 
 ### Tu sais qui je suis ?
-- **Mots-clés :** tu sais qui je suis, tu me connais, tu me reconnais, comment je m'appelle, avec quel compte je suis connecté, quel est mon pseudo, mon pseudo, qui suis-je, suis-je connecté
+- **Mots-clés :** quel est mon pseudo, quel pseudo j'utilise, avec quel pseudo je suis connecté, tu sais qui je suis, tu me connais, tu me reconnais, comment je m'appelle, avec quel compte je suis connecté, qui suis-je, suis-je connecté
 - **Réponse :** Pour l'instant, tu n'es pas connecté, donc je ne sais pas qui tu es. Connecte-toi et je te reconnaîtrai !
 - **Bouton :** Se connecter → /?auth=login
 - **Réponse connecté :** Tu es connecté avec le compte **{pseudo}**{?ecole}, rattaché à **{ecole}**{/ecole}. {?prof}C'est un compte enseignant ou établissement.{/prof}{!prof}{?expert}Ton abonnement **Expert** est actif.{/expert}{!expert}C'est un compte gratuit.{/expert}{/prof}
