@@ -15,7 +15,7 @@ Format en plus des autres fichiers :
 ## 12. Mon compte et ma progression
 
 ### Où en est ma progression ?
-- **Mots-clés :** ma progression, où j'en suis, mon avancement, mes progrès, combien de leçons j'ai faites, combien de leçons j'ai validées, comment je progresse, comment je me débrouille, où j'en suis dans les leçons
+- **Mots-clés :** mes performances, c'est quoi mes performances, mes résultats, mes chiffres, mes données, mon bilan, est-ce que je progresse, est-ce que j'avance, mon évolution, comment je m'en sors, comment je vais, mon niveau de dactylo, où j'en suis dans mes progrès, mes points, ma progression, où j'en suis, mon avancement, mes progrès, combien de leçons j'ai faites, combien de leçons j'ai validées, comment je progresse, comment je me débrouille, où j'en suis dans les leçons
 - **Perso :** élève
 - **Réponse :** Je ne vois ta progression que si tu es **connecté** : leçons validées, niveau, vitesse, série… Connecte-toi (ou crée un compte gratuit) et redemande-moi !
 - **Bouton :** Se connecter → /?auth=login
@@ -25,7 +25,7 @@ Format en plus des autres fichiers :
 - **Puce :** Où en est ma progression ?
 
 ### Quelle est ma meilleure vitesse ?
-- **Mots-clés :** ma meilleure vitesse, mon record de vitesse, ma vitesse actuelle, combien de mpm je fais, mon dernier test, mon dernier score, ma vitesse de frappe, à combien de mots par minute je tape, mon score au test
+- **Mots-clés :** mes mots par minute, combien de mots par minute je fais, combien de mpm j'ai, ma vitesse, ma précision, ma précision actuelle, mon pourcentage de précision, mon taux de précision, mon meilleur résultat, mon meilleur test, mon dernier résultat, ma meilleure vitesse, mon record de vitesse, ma vitesse actuelle, combien de mpm je fais, mon dernier test, mon dernier score, ma vitesse de frappe, à combien de mots par minute je tape, mon score au test
 - **Perso :** élève
 - **Réponse :** Je ne vois ta vitesse que si tu es **connecté**. Passe un **test de vitesse** (c'est gratuit), puis connecte-toi pour que tes résultats soient gardés.
 - **Bouton :** Passer le test → /test-vitesse-frappe
