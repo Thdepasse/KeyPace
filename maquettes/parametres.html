@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maquette · Fenêtre de paramètres (3 propositions)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* 3 propositions pour refaire la fenêtre de paramètres. Même contenu que l'appli (clavier, sons, regard, profil, email,
+   compte, RGPD), trois façons de le ranger. Fenêtre grande : jusqu'à 1080 × 720. Données d'exemple, hors appli. */
+:root{--accent:#FF4D2E;--accent-soft:rgba(255,77,46,.09);--bg:#FAF9F5;--card:#fff;--border:#E7E1D5;--line:#F1ECE4;--txt:#16140F;--muted:#5E574C;--soft:#8A8275;--light:#F4F1EA;--red:#E5484D;--green:#1FA971}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,Roboto,sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh}
+button,input{font-family:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3,.bg{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;letter-spacing:-.02em}
+.mono{font-family:'JetBrains Mono',monospace;font-weight:700}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+
+/* ── Barre de choix de la maquette ── */
+.picker{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 16px;background:rgba(22,20,15,.92);backdrop-filter:blur(10px);color:#fff}
+.picker span{font-size:13px;opacity:.65;margin-right:6px}
+.picker button{border:1.5px solid rgba(255,255,255,.22);background:transparent;color:#fff;border-radius:11px;padding:8px 14px;font-weight:700;font-size:14px}
+.picker button.on{background:var(--accent);border-color:var(--accent)}
+.picker button small{display:block;font-weight:500;opacity:.8;font-size:11px}
+
+/* ── Faux site derrière la fenêtre ── */
+.site{padding:80px 24px 24px;filter:blur(2px);opacity:.9;pointer-events:none;user-select:none}
+.site .bar{max-width:1120px;margin:0 auto 22px;display:flex;align-items:center;gap:14px}
+.site .logo{width:30px;height:30px;border-radius:9px;background:var(--accent)}
+.site .pill{height:12px;border-radius:6px;background:#E7E1D5;width:70px}
+.site .grid{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.site .blk{height:200px;border-radius:20px;background:#fff;border:1.5px solid var(--border)}
+.scrim{position:fixed;inset:0;z-index:10;background:rgba(20,16,12,.45);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:64px 20px 20px}
+
+/* ── Fenêtre (commun) ── */
+.win{position:relative;background:var(--card);border:1px solid var(--border);border-radius:26px;box-shadow:0 40px 100px rgba(20,16,12,.32);width:min(1080px,100%);height:min(720px,100%);overflow:hidden;display:none;animation:pop .25s cubic-bezier(.16,1,.3,1)}
+.win.on{display:flex}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}}
+.x{position:absolute;top:16px;right:16px;z-index:5;width:36px;height:36px;border-radius:50%;border:none;background:rgba(20,16,12,.06);font-size:15px;color:var(--muted);display:flex;align-items:center;justify-content:center;transition:background .15s}
+.x:hover{background:rgba(20,16,12,.13);color:var(--txt)}
+.avatar{width:46px;height:46px;border-radius:14px;background:linear-gradient(170deg,#FFF1E8,#FFD9C7);overflow:hidden;position:relative;flex-shrink:0;box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--accent)}
+.avatar::after{content:'';position:absolute;left:50%;top:14%;width:62%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:var(--accent);opacity:.9}
+.avatar::before{content:'';position:absolute;left:50%;bottom:-18%;width:92%;aspect-ratio:1.2;transform:translateX(-50%);border-radius:50% 50% 0 0;background:var(--accent);opacity:.9}
+.plan{display:inline-block;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:800;letter-spacing:.05em;background:var(--accent-soft);color:var(--accent)}
+
+/* Contrôles partagés */
+.seg{display:inline-flex;background:var(--light);border-radius:12px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{border:none;background:transparent;border-radius:9px;padding:8px 14px;font-weight:700;font-size:13.5px;color:var(--muted);transition:all .15s}
+.seg button:hover{color:var(--txt)}
+.seg button.on{background:#fff;color:var(--txt);box-shadow:0 1px 3px rgba(20,16,12,.14),0 0 0 1px rgba(20,16,12,.04)}
+.sw{position:relative;width:46px;height:27px;border-radius:20px;border:none;background:#D8D1C3;transition:background .2s;flex-shrink:0}
+.sw::after{content:'';position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.sw.on{background:var(--accent)}
+.sw.on::after{transform:translateX(19px)}
+.btn{border:1.5px solid var(--border);background:#fff;border-radius:11px;padding:9px 16px;font-weight:700;font-size:13.5px;white-space:nowrap;transition:all .15s}
+.btn:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.pri:hover{color:#fff;box-shadow:0 6px 14px rgba(255,77,46,.28)}
+.btn.dng{color:var(--red);border-color:rgba(229,72,77,.45)}
+.btn.dng:hover{background:var(--red);color:#fff;border-color:var(--red)}
+.inp{flex:1;min-width:150px;padding:10px 13px;border:1.5px solid var(--border);border-radius:11px;font-size:14px;background:#fff;transition:border-color .15s,box-shadow .15s}
+.inp:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.fl{display:flex;gap:8px;flex-wrap:wrap;width:100%}
+.badge-ok{font-size:12px;font-weight:800;color:var(--green);background:rgba(31,169,113,.1);padding:4px 10px;border-radius:20px}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--border);background:#fff;border-radius:14px;padding:12px 16px;text-align:left;min-width:150px;transition:all .15s}
+.chip b{display:block;font-size:14.5px}
+.chip small{color:var(--soft);font-size:12.5px}
+.chip:hover{border-color:#D6CCBB}
+.chip.on{border-color:var(--accent);background:var(--accent-soft)}
+/* Aperçu clavier */
+.kbd{background:var(--light);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px;align-items:center;width:100%}
+.kbd .r{display:flex;gap:6px}
+.kbd .k{width:40px;height:40px;border-radius:9px;background:#fff;border:1.5px solid var(--border);border-bottom-width:3px;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:14px;color:var(--muted)}
+.kbd .k.h{background:var(--accent-soft);border-color:rgba(255,77,46,.4);color:var(--accent)}
+.kbd .sp{width:240px}
+.kbd .cap{font-size:12px;color:var(--soft);margin-top:4px}
+.msg{font-size:13px;color:var(--green);font-weight:700;display:none}
+
+/* ═════════ PROPOSITION A · Barre latérale ═════════ */
+#wa{flex-direction:row}
+#wa .side{width:264px;flex-shrink:0;background:var(--bg);border-right:1px solid var(--border);display:flex;flex-direction:column;padding:22px 14px 16px}
+#wa .who{display:flex;align-items:center;gap:12px;padding:4px 10px 20px}
+#wa .who strong{display:block;font-size:16px;font-family:'Bricolage Grotesque',sans-serif;font-weight:800}
+#wa .nav{display:flex;flex-direction:column;gap:2px}
+#wa .nav button{display:flex;align-items:center;gap:12px;border:none;background:transparent;border-radius:12px;padding:11px 12px;font-size:14.5px;font-weight:700;color:var(--muted);text-align:left;transition:all .12s}
+#wa .nav button:hover{background:rgba(20,16,12,.05);color:var(--txt)}
+#wa .nav button.on{background:#fff;color:var(--txt);box-shadow:0 1px 3px rgba(20,16,12,.1),0 0 0 1px var(--border)}
+#wa .nav button.on svg{color:var(--accent)}
+#wa .side .out{margin-top:auto;padding-top:12px;border-top:1px solid var(--border)}
+#wa .side .out button{width:100%;display:flex;align-items:center;gap:12px;border:none;background:none;padding:11px 12px;border-radius:12px;font-weight:700;font-size:14.5px;color:var(--red)}
+#wa .side .out button:hover{background:rgba(229,72,77,.08)}
+#wa .main{flex:1;min-width:0;display:flex;flex-direction:column}
+#wa .main-h{padding:30px 44px 18px}
+#wa .main-h h2{font-size:28px}
+#wa .main-h p{color:var(--soft);margin-top:2px}
+#wa .main-b{flex:1;overflow-y:auto;padding:4px 44px 36px}
+#wa .grp{border:1.5px solid var(--border);border-radius:18px;margin-bottom:18px}
+#wa .row{display:flex;align-items:center;gap:20px;padding:16px 20px;border-bottom:1px solid var(--line)}
+#wa .row:last-child{border-bottom:none}
+#wa .row .t{flex:1;min-width:0}
+#wa .row .t b{display:block;font-size:15px}
+#wa .row .t span{font-size:13px;color:var(--soft);line-height:1.4;display:block}
+#wa .row.wide{flex-direction:column;align-items:stretch;gap:12px}
+#wa .main-f{padding:12px 44px;border-top:1px solid var(--line);font-size:12.5px;color:var(--soft);display:flex;align-items:center;gap:7px}
+#wa .main-f i{width:7px;height:7px;border-radius:50%;background:var(--green)}
+
+/* ═════════ PROPOSITION B · Onglets + cartes ═════════ */
+#wb{flex-direction:column;background:var(--bg)}
+#wb .top{background:#fff;border-bottom:1px solid var(--border);padding:22px 36px 0;position:relative}
+#wb .id{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+#wb .id strong{font-size:22px;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;display:block;line-height:1.15}
+#wb .tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-right:56px}
+#wb .tabs::-webkit-scrollbar{display:none}
+#wb .tabs button{display:flex;align-items:center;gap:8px;border:none;background:none;padding:12px 16px;font-weight:700;font-size:14.5px;color:var(--soft);border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap;transition:color .12s}
+#wb .tabs button:hover{color:var(--txt)}
+#wb .tabs button.on{color:var(--txt);border-bottom-color:var(--accent)}
+#wb .tabs button.on svg{color:var(--accent)}
+#wb .body{flex:1;overflow-y:auto;padding:26px 36px 36px}
+#wb .cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+#wb .card{background:#fff;border:1.5px solid var(--border);border-radius:20px;padding:20px 22px;display:flex;flex-direction:column;gap:14px}
+#wb .card.wide{grid-column:1/-1}
+#wb .card .t b{display:block;font-size:15.5px;font-family:'Bricolage Grotesque',sans-serif;font-weight:800}
+#wb .card .t span{font-size:13px;color:var(--soft);line-height:1.4;display:block;margin-top:2px}
+#wb .card.line{flex-direction:row;align-items:center;gap:16px}
+#wb .card.line .t{flex:1}
+#wb .foot{display:flex;justify-content:space-between;align-items:center;padding:12px 36px;background:#fff;border-top:1px solid var(--border);font-size:12.5px;color:var(--soft)}
+
+/* ═════════ PROPOSITION C · Accueil en tuiles + recherche ═════════ */
+#wc{flex-direction:column}
+#wc .hd{padding:30px 44px 20px;display:flex;align-items:center;gap:18px;background:linear-gradient(135deg,rgba(255,77,46,.09),rgba(124,58,237,.06));border-bottom:1px solid var(--border)}
+#wc .hd .who{display:flex;align-items:center;gap:14px;min-width:210px}
+#wc .hd strong{font-size:20px;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;display:block;line-height:1.15}
+#wc .search{flex:1;max-width:420px;margin-right:50px;position:relative}
+#wc .search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--soft);width:18px;height:18px}
+#wc .search input{width:100%;padding:12px 14px 12px 42px;border:1.5px solid var(--border);border-radius:14px;font-size:15px;background:#fff}
+#wc .search input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+#wc .stage{flex:1;overflow-y:auto;padding:30px 44px 36px}
+#wc .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+#wc .tile{background:#fff;border:1.5px solid var(--border);border-radius:22px;padding:22px;text-align:left;display:flex;flex-direction:column;gap:10px;transition:all .15s;min-height:156px}
+#wc .tile:hover{transform:translateY(-3px);border-color:#D6CCBB;box-shadow:0 16px 30px -18px rgba(22,20,15,.25)}
+#wc .tile .ic{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center}
+#wc .tile b{font-size:17px;font-family:'Bricolage Grotesque',sans-serif;font-weight:800}
+#wc .tile span.s{font-size:13px;color:var(--soft);line-height:1.4}
+#wc .tile .go{margin-top:auto;font-size:13px;font-weight:800;color:var(--accent)}
+#wc .tile.danger b{color:var(--txt)}
+#wc .detail{max-width:700px;margin:0 auto}
+#wc .back{border:none;background:none;font-weight:700;font-size:14px;color:var(--soft);padding:0;margin-bottom:14px}
+#wc .back:hover{color:var(--txt)}
+#wc .detail h2{font-size:32px;margin-bottom:4px}
+#wc .detail .lead{color:var(--soft);margin-bottom:22px}
+#wc .setrow{display:flex;align-items:center;gap:20px;padding:18px 0;border-top:1px solid var(--line)}
+#wc .setrow:first-of-type{border-top:none}
+#wc .setrow .t{flex:1;min-width:0}
+#wc .setrow .t b{display:block;font-size:15.5px}
+#wc .setrow .t span{font-size:13px;color:var(--soft);display:block;line-height:1.4}
+#wc .setrow.wide{flex-direction:column;align-items:stretch;gap:12px}
+#wc .res-tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:2px 8px;border-radius:6px;margin-bottom:5px}
+#wc .none{text-align:center;color:var(--soft);padding:60px 0}
+
+@media(max-width:760px){
+  #wa{flex-direction:column}#wa .side{width:auto;flex-direction:row;overflow-x:auto;padding:12px;border-right:none;border-bottom:1px solid var(--border)}
+  #wa .who,#wa .side .out{display:none}#wa .nav{flex-direction:row}#wa .main-h,#wa .main-b,#wa .main-f{padding-left:20px;padding-right:20px}
+  #wb .cards{grid-template-columns:1fr}#wc .tiles{grid-template-columns:1fr 1fr}#wc .hd{flex-wrap:wrap}#wc .search{margin-right:0;max-width:none;min-width:100%}
+  .scrim{padding:56px 0 0}.win{border-radius:20px 20px 0 0}
+}
+</style>
+</head>
+<body>
+
+<div class="picker">
+  <span>Fenêtre de paramètres :</span>
+  <button data-p="a" class="on">A · Barre latérale<small>un réglage à la fois</small></button>
+  <button data-p="b">B · Onglets + cartes<small>tout en un coup d'œil</small></button>
+  <button data-p="c">C · Tuiles + recherche<small>accueil puis détail</small></button>
+</div>
+
+<div class="site" aria-hidden="true">
+  <div class="bar"><div class="logo"></div><div class="pill"></div><div class="pill"></div><div class="pill"></div></div>
+  <div class="grid"><div class="blk"></div><div class="blk"></div><div class="blk"></div></div>
+</div>
+
+<div class="scrim">
+  <section class="win on" id="wa"></section>
+  <section class="win" id="wb"></section>
+  <section class="win" id="wc"></section>
+</div>
+
+<script>
+/* ── Icônes ── */
+const P={
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
+  keyboard:'<rect x="2" y="6" width="20" height="12" rx="3"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>',
+  volume:'<path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 010 7"/>',
+  eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>',
+  shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
+  out:'<path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/>'
+};
+const ic=(n,c)=>`<svg class="i" viewBox="0 0 24 24"${c?` style="color:${c}"`:''}>${P[n]}</svg>`;
+
+/* ── Contrôles ── */
+const seg=(o,a=0)=>`<div class="seg">${o.map((x,i)=>`<button${i===a?' class="on"':''}>${x}</button>`).join('')}</div>`;
+const sw=on=>`<button class="sw${on?' on':''}" role="switch" aria-checked="${!!on}"></button>`;
+const btn=(l,c='')=>`<button class="btn ${c}">${l}</button>`;
+const inp=(v,ph='',t='text')=>`<input class="inp" type="${t}" value="${v}" placeholder="${ph}">`;
+const chips=(o,a=0)=>`<div class="chips">${o.map((x,i)=>`<button class="chip${i===a?' on':''}"><b>${x[0]}</b><small>${x[1]}</small></button>`).join('')}</div>`;
+const kb=()=>{const R=[['A','Z','E','R','T','Y','U','I','O','P'],['Q','S','D','F','G','H','J','K','L','M'],['W','X','C','V','B','N']],H='QSDFJKLM';
+  return`<div class="kbd">${R.map(r=>`<div class="r">${r.map(k=>`<div class="k${H.includes(k)?' h':''}">${k}</div>`).join('')}</div>`).join('')}<div class="r"><div class="k sp"></div></div><div class="cap">AZERTY belge · rangée de repos Q S D F · J K L M</div></div>`;};
+const saved=id=>`<span class="msg" id="${id}">✓ Enregistré</span>`;
+
+/* ── Contenu (partagé par les trois propositions) ──
+   w = le réglage a besoin de toute la largeur (le contrôle passe sous le texte) */
+const S=[
+ {id:'profil',n:'Profil',ic:'user',col:'#FF4D2E',bg:'rgba(255,77,46,.1)',lead:'Comment les autres te voient sur KeyPace.',sum:'Camille_92 · héros Nova',items:[
+  {t:'Identifiant',h:'Ton pseudo de connexion (24 caractères max.).',w:1,c:`<div class="fl">${inp('Camille_92')}${btn('Enregistrer','pri')}</div>`},
+  {t:'Nom affiché',h:'Visible dans ta classe et dans les classements.',w:1,c:`<div class="fl">${inp('','Camille_92')}${btn('Enregistrer','pri')}</div>`},
+  {t:'Mon héros',h:'Choisis la mascotte qui t\'accompagne.',c:btn('Changer')},
+  {t:'Didacticiel',h:'Refaire la visite guidée de KeyPace.',c:btn('Revoir')}
+ ]},
+ {id:'clavier',n:'Clavier',ic:'keyboard',col:'#6D5DF5',bg:'rgba(109,93,245,.1)',lead:'Tout ce qui change ce qu\'on te demande de taper.',sum:'AZERTY belge · accents exacts',items:[
+  {t:'Ma famille de clavier',h:'Celle que tu as vraiment sous les doigts.',w:1,c:chips([['AZERTY','France, Belgique'],['QWERTY','International'],['QWERTZ','Suisse, Allemagne']],0)},
+  {t:'Disposition',h:'Pour que les symboles tombent sur les bonnes touches.',w:1,c:seg(['Belge','Français','Canadien','Suisse romand'],0)},
+  {t:'Forme du clavier',h:'Taille du clavier affiché à l\'écran.',w:1,c:seg(['Complet','Compact','Portable'],0)},
+  {t:'Normes typographiques',h:'Espaces avant « ; : ? ! » selon le pays. Fixé par le prof si tu es dans une classe.',w:1,c:seg(['France','Belgique','Suisse'],1)},
+  {t:'Rangée de repos',h:'Les touches où posent tes doigts : change le programme des modules 1 et 2.',w:1,c:seg(['Q S D F','A S D F'],0)},
+  {t:'Guillemets',h:'Style des guillemets dans les exercices.',c:seg(['« Français »','"Droits"'],0)},
+  {t:'Accents',h:'Exact : é ≠ e. Tolérant : une faute d\'accent ne compte pas.',c:seg(['Exact','Tolérant'],0)},
+  {t:'Aperçu de mon clavier',h:'Les touches en orange sont celles du repos.',w:1,c:kb(),preview:1}
+ ]},
+ {id:'sons',n:'Sons',ic:'volume',col:'#2F7DF6',bg:'rgba(47,125,246,.1)',lead:'Bruitages et musique des jeux.',sum:'Bruitages activés · musique coupée',items:[
+  {t:'Sons des jeux',h:'Bruitages quand tu touches une lettre, gagnes ou perds.',c:sw(1)},
+  {t:'Musique',h:'Morceaux d\'ambiance pendant les parties.',c:sw(0)},
+  {t:'Crédits',h:'Musiques de Kevin MacLeod, Eric Skiff et Kubbi (licences libres).',c:''}
+ ]},
+ {id:'regard',n:'Regard',ic:'eye',col:'#1FA971',bg:'rgba(31,169,113,.1)',lead:'Le suivi du regard apprend à ne plus regarder le clavier.',sum:'Calibré le 3 décembre',items:[
+  {t:'Calibrage de la caméra',h:'Calibré le 3 décembre 2026 · seuil 0,142.',c:'<span class="badge-ok">Calibré</span>'},
+  {t:'Refaire le calibrage',h:'À refaire si tu changes de place, d\'écran ou d\'éclairage.',c:btn('Recalibrer','pri')},
+  {t:'Effacer le calibrage',h:'Supprime les données de calibrage de cet appareil.',c:btn('Réinitialiser','dng')}
+ ]},
+ {id:'securite',n:'Sécurité',ic:'lock',col:'#E5722B',bg:'rgba(229,114,43,.1)',lead:'Connexion, adresse email et abonnement.',sum:'camille@exemple.be · Expert',items:[
+  {t:'Adresse email',h:'Actuelle : camille@exemple.be',w:1,c:`<div class="fl">${inp('','Nouvelle adresse','email')}${inp('','Mot de passe actuel','password')}${btn('Changer')}</div>`},
+  {t:'Mot de passe',h:'Au moins 8 caractères.',w:1,c:`<div class="fl">${inp('','Mot de passe actuel','password')}${inp('','Nouveau mot de passe','password')}${btn('Enregistrer','pri')}</div>`},
+  {t:'Abonnement Expert',h:'Factures, moyen de paiement, résiliation.',c:btn('Gérer')},
+  {t:'Déconnexion',h:'Tu pourras te reconnecter à tout moment.',c:btn('Me déconnecter','dng')}
+ ]},
+ {id:'donnees',n:'Données',ic:'shield',col:'#716A5E',bg:'rgba(113,106,94,.12)',lead:'Tes données t\'appartiennent (RGPD).',sum:'Export · suppression du compte',items:[
+  {t:'Exporter mes données',h:'Un fichier avec tout ce que KeyPace sait de toi.',c:btn('Télécharger')},
+  {t:'Supprimer mon compte',h:'Définitif : progression, scores et classes sont effacés.',c:btn('Supprimer','dng')}
+ ]}
+];
+const $=s=>document.querySelector(s);
+const who=(cls='')=>`<div class="avatar"></div><div><strong>Camille_92</strong><span class="plan">EXPERT</span></div>`;
+const X='<button class="x" aria-label="Fermer">✕</button>';
+
+/* ═══ A ═══ */
+function renderA(id){
+  const s=S.find(x=>x.id===id)||S[0];
+  const rows=s.items.map(i=>`<div class="row${i.w?' wide':''}"><div class="t"><b>${i.t}</b><span>${i.h}</span></div>${i.c?`<div${i.w?'':' style="flex-shrink:0"'}>${i.c}</div>`:''}</div>`).join('');
+  $('#wa').innerHTML=`${X}
+  <aside class="side"><div class="who">${who()}</div>
+    <nav class="nav">${S.map(x=>`<button data-s="${x.id}"${x.id===s.id?' class="on"':''}>${ic(x.ic)}${x.n}</button>`).join('')}</nav>
+    <div class="out"><button>${ic('out')}Me déconnecter</button></div></aside>
+  <div class="main"><div class="main-h"><h2>${s.n}</h2><p>${s.lead}</p></div>
+    <div class="main-b"><div class="grp">${rows}</div></div>
+    <div class="main-f"><i></i>Les changements sont enregistrés automatiquement.</div></div>`;
+  $('#wa').querySelectorAll('.nav button').forEach(b=>b.onclick=()=>renderA(b.dataset.s));
+  bind($('#wa'));
+}
+/* ═══ B ═══ */
+function renderB(id){
+  const s=S.find(x=>x.id===id)||S[0];
+  const cards=s.items.map(i=>{
+    if(i.w) return `<div class="card wide"><div class="t"><b>${i.t}</b><span>${i.h}</span></div>${i.c}</div>`;
+    return `<div class="card line"><div class="t"><b>${i.t}</b><span>${i.h}</span></div>${i.c||''}</div>`;
+  }).join('');
+  $('#wb').innerHTML=`<div class="top">${X}<div class="id">${who()}</div>
+      <div class="tabs">${S.map(x=>`<button data-s="${x.id}"${x.id===s.id?' class="on"':''}>${ic(x.ic)}${x.n}</button>`).join('')}</div></div>
+    <div class="body"><div class="cards">${cards}</div></div>
+    <div class="foot"><span>Les changements sont enregistrés automatiquement.</span><span>KeyPace · v2.4</span></div>`;
+  $('#wb').querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>renderB(b.dataset.s));
+  bind($('#wb'));
+}
+/* ═══ C ═══ */
+let cState={view:'home',q:''};
+function renderC(){
+  const {view,q}=cState;
+  let stage='';
+  if(q.trim()){
+    const k=q.trim().toLowerCase();
+    const hits=S.flatMap(s=>s.items.filter(i=>(i.t+' '+i.h).toLowerCase().includes(k)).map(i=>({s,i})));
+    stage=hits.length?`<div class="detail"><h2>Résultats</h2><p class="lead">${hits.length} réglage${hits.length>1?'s':''} trouvé${hits.length>1?'s':''}</p>${hits.map(({s,i})=>row(i,`<span class="res-tag">${s.n}</span>`)).join('')}</div>`
+      :`<div class="none">Aucun réglage ne correspond à « ${q.replace(/</g,'&lt;')} ».</div>`;
+  }else if(view==='home'){
+    stage=`<div class="tiles">${S.map(s=>`<button class="tile" data-s="${s.id}"><div class="ic" style="background:${s.bg};color:${s.col}">${ic(s.ic)}</div><b>${s.n}</b><span class="s">${s.sum}</span><span class="go">Ouvrir →</span></button>`).join('')}</div>`;
+  }else{
+    const s=S.find(x=>x.id===view);
+    stage=`<div class="detail"><button class="back">← Tous les réglages</button><h2>${s.n}</h2><p class="lead">${s.lead}</p>${s.items.map(i=>row(i)).join('')}</div>`;
+  }
+  $('#wc').innerHTML=`<div class="hd">${X}<div class="who">${who()}</div>
+    <label class="search">${ic('search')}<input id="cq" placeholder="Chercher un réglage : accents, mot de passe, son…" value="${q.replace(/"/g,'&quot;')}"></label></div>
+    <div class="stage">${stage}</div>`;
+  const w=$('#wc');
+  w.querySelectorAll('.tile').forEach(t=>t.onclick=()=>{cState={view:t.dataset.s,q:''};renderC();});
+  const bk=w.querySelector('.back');if(bk)bk.onclick=()=>{cState={view:'home',q:''};renderC();};
+  const inpq=w.querySelector('#cq');
+  inpq.oninput=e=>{cState.q=e.target.value;const p=e.target.selectionStart;renderC();const n=$('#cq');n.focus();n.setSelectionRange(p,p);};
+  bind(w);
+}
+function row(i,tag=''){return `<div class="setrow${i.w?' wide':''}"><div class="t">${tag}<b>${i.t}</b><span>${i.h}</span></div>${i.c?`<div${i.w?'':' style="flex-shrink:0"'}>${i.c}</div>`:''}</div>`;}
+
+/* ── Interactions factices : segmenté, interrupteur, puces ── */
+function bind(root){
+  root.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{b.parentElement.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');});
+  root.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{b.parentElement.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');});
+  root.querySelectorAll('.sw').forEach(b=>b.onclick=()=>{b.classList.toggle('on');b.setAttribute('aria-checked',b.classList.contains('on'));});
+}
+/* ── Sélecteur de maquette ── */
+document.querySelectorAll('.picker button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.picker button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.win').forEach(w=>w.classList.toggle('on',w.id==='w'+b.dataset.p));
+});
+renderA('profil');renderB('profil');renderC();
+</script>
+</body>
+</html>

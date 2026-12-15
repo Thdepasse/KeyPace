@@ -821,6 +821,67 @@ a.nav-link{text-decoration:none;display:inline-block}
 .settings-btn.danger:hover{background:#E5484D;color:#fff;border-color:#E5484D;box-shadow:0 4px 12px rgba(229,72,77,.25)}
 .settings-btn.active{background:var(--accent);border-color:var(--accent);color:#fff}
 .settings-btn.active:hover{color:#fff;transform:none;box-shadow:none}
+/* FENÊTRE DES RÉGLAGES (grande, barre latérale à gauche, un sujet à la fois) */
+.sx-modal{position:relative;display:flex;width:min(1080px,100%);height:min(720px,100%);background:var(--card);border:1px solid var(--border);border-radius:26px;box-shadow:0 40px 100px rgba(20,16,12,.32);overflow:hidden;animation:settings-pop .25s cubic-bezier(.16,1,.3,1)}
+.sx-close{position:absolute;top:16px;right:16px;z-index:5;width:36px;height:36px;border-radius:50%;border:none;background:rgba(20,16,12,.06);font-size:15px;color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s}
+.sx-close:hover{background:rgba(20,16,12,.13);color:var(--txt)}
+.sx-side{width:264px;flex-shrink:0;background:var(--bg);border-right:1px solid var(--border);display:flex;flex-direction:column;padding:22px 14px 16px}
+.sx-who{display:flex;align-items:center;gap:12px;padding:4px 10px 20px}
+.sx-avatar{width:46px;height:46px;border-radius:14px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:700;flex-shrink:0;box-shadow:0 4px 14px rgba(255,77,46,.28)}
+.sx-who-info{min-width:0}
+.sx-who-info strong{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:16px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sx-plan{display:inline-block;margin-top:2px;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:800;letter-spacing:.05em}
+.sx-nav{display:flex;flex-direction:column;gap:2px}
+.sx-nav button{display:flex;align-items:center;gap:12px;border:none;background:transparent;border-radius:12px;padding:11px 12px;font-family:inherit;font-size:14.5px;font-weight:700;color:var(--muted);text-align:left;cursor:pointer;transition:all .12s}
+.sx-nav button svg{width:20px;height:20px;flex-shrink:0}
+.sx-nav button:hover{background:rgba(20,16,12,.05);color:var(--txt)}
+.sx-nav button.on{background:#fff;color:var(--txt);box-shadow:0 1px 3px rgba(20,16,12,.1),0 0 0 1px var(--border)}
+.sx-nav button.on svg{color:var(--accent)}
+.sx-out{margin-top:auto;padding-top:12px;border-top:1px solid var(--border)}
+.sx-out button{width:100%;border:none;background:none;padding:11px 12px;border-radius:12px;font-family:inherit;font-weight:700;font-size:14.5px;color:#E5484D;text-align:left;cursor:pointer}
+.sx-out button:hover{background:rgba(229,72,77,.08)}
+.sx-main{flex:1;min-width:0;display:flex;flex-direction:column}
+.sx-title{font-family:'Bricolage Grotesque',sans-serif;font-size:28px;font-weight:800;letter-spacing:-.02em;padding:30px 60px 14px 44px}
+.sx-body{flex:1;overflow-y:auto;padding:4px 44px 36px}
+.sx-panel{display:none}
+.sx-panel.on{display:block}
+.sx-sub{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:22px 0 10px 4px}
+.sx-sub:first-child{margin-top:4px}
+.sx-grp{border:1.5px solid var(--border);border-radius:18px;margin-bottom:18px}
+.sx-sub+.sx-grp{margin-bottom:0}
+.sx-row{display:flex;align-items:center;gap:20px;padding:16px 20px;border-bottom:1px solid var(--line,#F1ECE4)}
+.sx-row:last-child{border-bottom:none}
+.sx-row>.settings-row-info{flex:1}
+.sx-row.wide{flex-direction:column;align-items:stretch;gap:12px}
+.sx-row.sx-actions{justify-content:flex-start;gap:10px}
+.sx-modal .settings-row-info strong{font-size:15px}
+.sx-modal .settings-row-info span{font-size:13px}
+.sx-fl{display:flex;gap:8px;flex-wrap:wrap;width:100%}
+.sx-in{flex:1;min-width:150px;padding:10px 13px;border:1.5px solid var(--border);border-radius:11px;font:inherit;font-size:14px;background:#fff;color:var(--txt);box-sizing:border-box;transition:border-color .15s,box-shadow .15s}
+.sx-in:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px rgba(255,77,46,.09)}
+.sx-modal .settings-btn.sx-pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.sx-modal .settings-btn.sx-pri:hover{color:#fff}
+.sx-btns{display:flex;gap:8px;flex-wrap:wrap}
+.sx-note{font-size:12.5px;color:var(--muted);margin:-4px 4px 0}
+/* Clavier : un seul bloc, chaque réglage séparé par un filet (les fabriques de HTML sortent titre + boutons en frères) */
+.sx-kb{padding:6px 20px 20px;display:flex;flex-direction:column;gap:10px}
+.sx-kb .settings-row-info{margin-top:10px!important;padding-top:20px;border-top:1px solid var(--line,#F1ECE4)}
+.sx-kb>.settings-row-info:first-child,#kb-family-box>.settings-row-info:first-child,#kb-family-box:empty+.settings-row-info{margin-top:0!important;padding-top:14px;border-top:none}
+#kb-family-box>.settings-row-info:first-child{padding-top:14px;margin-bottom:10px}
+.sx-preview{width:100%;overflow-x:auto;margin-top:10px;padding-top:20px;border-top:1px solid var(--line,#F1ECE4)}
+.sx-logout-row{display:none}
+@media(max-width:760px){
+  .settings-overlay{padding:56px 0 0!important;align-items:flex-end}
+  .sx-modal{flex-direction:column;height:100%;border-radius:20px 20px 0 0}
+  .sx-side{width:auto;flex-direction:row;overflow-x:auto;padding:12px;border-right:none;border-bottom:1px solid var(--border);scrollbar-width:none}
+  .sx-who,.sx-out{display:none}
+  .sx-nav{flex-direction:row}
+  .sx-nav button{white-space:nowrap;padding:9px 12px}
+  .sx-title{font-size:22px;padding:16px 56px 8px 20px}
+  .sx-body{padding:4px 16px 28px}
+  .sx-row{flex-wrap:wrap}
+  .sx-logout-row{display:flex}
+}
 .kb-form-group{display:flex;flex-direction:column;gap:6px}
 .kb-form-group-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
 .kb-form-group-btns{display:flex;gap:8px;flex-wrap:wrap}
@@ -2803,7 +2864,7 @@ body.sfs-open #cookie-consent-reopen{display:none!important}
 @media (prefers-reduced-motion:reduce){.kt-hole,.kt-guide{transition:none}.kt-ring::before,.kt-ring::after,.kt-hand,.kt-masc.hop{animation:none}}
 /* Héros (avatar choisi par l'élève) : buste cadré dans un rond */
 .kp-hero-img{width:100%;height:auto;display:block;transform:translateY(4%) scale(1.9);transform-origin:50% 0}
-.nav-avatar.has-hero,.settings-modal-avatar.has-hero,.pg-av.has-hero{background:linear-gradient(170deg,#FFF1E8,#FFD9C7);overflow:hidden;align-items:flex-start;padding:0}
+.nav-avatar.has-hero,.settings-modal-avatar.has-hero,.sx-avatar.has-hero,.pg-av.has-hero{background:linear-gradient(170deg,#FFF1E8,#FFD9C7);overflow:hidden;align-items:flex-start;padding:0}
 .nav-avatar.has-hero{border-radius:50%;box-shadow:0 0 0 1.5px var(--accent)}
 .pg-av.has-hero{display:block}
 .sh-av .disc .kp-hero-img{align-self:flex-start}
@@ -4769,7 +4830,7 @@ async function kpSetSiteLanguage(lang){
   if(KP_COURSES_OFFERED.some(c=>KP_COURSES[c].content===lang)&&kpContentLang()!==lang)await kpChooseLanguage(lang);
   kpSyncUiLang();kpKbChipRender();
   try{if(typeof app!=='undefined'&&app.renderView)app.renderView(app.view||'home');}catch{}
-  try{if(document.getElementById('settings-overlay')){app.closeSettings();app.openSettings();}}catch{}
+  try{if(document.getElementById('settings-overlay')){const t=app._settingsTab;app.closeSettings();app.openSettings(t);}}catch{}
 }
 /* Sous « Établissements » : selon le drapeau. Belgique : les quatre pages établissements (mêmes catégories que les portes
    de la page Cours, plus le supérieur). France : pas de portes, un seul lien vers le programme officiel. */
@@ -16620,194 +16681,188 @@ const app={
     const calibrated=!!calibData;
     const overlay=document.createElement('div');
     overlay.className='settings-overlay';overlay.id='settings-overlay';
-    overlay.innerHTML=`<div class="settings-modal">
-      <div class="settings-modal-head">
-        <div class="settings-modal-avatar${kpHero()&&!isTeacher()?' has-hero':''}">${kpHero()&&!isTeacher()?kpHeroImg(kpHero()):(user?user[0].toUpperCase():'?')}</div>
-        <div class="settings-modal-head-info">
-          <strong>${user||kpT('set.guest')}</strong>
-          <span style="display:flex;align-items:center;gap:6px;margin-top:3px">
-            <span style="display:inline-block;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:700;letter-spacing:.04em;background:${(isEtab||role==='prof'||plan==='expert')?'rgba(255,77,46,0.1)':'var(--light)'};color:${planColor}">${planLabel.toUpperCase()}</span>
-          </span>
+    const heroOn=kpHero()&&!isTeacher();
+    const nav=[['profile','user',kpT('set.profile')],['keyboard','keyboard',kpT('set.keyboard')],['sounds','volume',kpT('set.sounds')],['gaze','eye',kpT('set.gaze')],['account','lock',kpT('set.account')],['privacy','shield',kpT('set.privacy')]];
+    const tab=nav.some(n=>n[0]===section)?section:'profile';
+    this._settingsTab=tab;
+    const attr=s=>String(s).replace(/"/g,'&quot;');
+    const msg=id=>`<div id="${id}" style="display:none;font-size:13px;padding:8px 10px;border-radius:9px;width:100%;box-sizing:border-box"></div>`;
+    overlay.innerHTML=`<div class="sx-modal" role="dialog" aria-modal="true" aria-labelledby="sx-title">
+      <button class="sx-close" onclick="app.closeSettings()" aria-label="✕">✕</button>
+      <aside class="sx-side">
+        <div class="sx-who">
+          <div class="sx-avatar${heroOn?' has-hero':''}">${heroOn?kpHeroImg(kpHero()):(user?user[0].toUpperCase():'?')}</div>
+          <div class="sx-who-info">
+            <strong>${this._esc(user||kpT('set.guest'))}</strong>
+            <span class="sx-plan" style="background:${(isEtab||role==='prof'||plan==='expert')?'rgba(255,77,46,0.1)':'var(--light)'};color:${planColor}">${planLabel.toUpperCase()}</span>
+          </div>
         </div>
-        <button class="settings-modal-close" onclick="app.closeSettings()">✕</button>
-      </div>
-      <div class="settings-modal-body">
-      <div class="settings-section" id="settings-gaze-section">
-        <div class="settings-section-title"><span style="color:var(--accent)">${ICONS.eye}</span> ${kpT('set.gaze')}</div>
-        <div class="settings-row">
-          <div class="settings-row-info">
-            <strong>${kpT('set.gaze_calib')}</strong>
-            <span>${calibrated?kpT('set.calibrated_on',{date:new Date(calibData.date).toLocaleDateString(kpLocale()),thr:calibData.threshold.toFixed(3)}):kpT('set.calib_help')}</span>
+        <nav class="sx-nav" role="tablist">${nav.map(n=>`<button type="button" role="tab" data-sx="${n[0]}" class="${n[0]===tab?'on':''}" aria-selected="${n[0]===tab}" onclick="app.setSettingsTab('${n[0]}')">${ICONS[n[1]]}<span>${n[2]}</span></button>`).join('')}</nav>
+        <div class="sx-out"><button type="button" onclick="app.closeSettings();logout()">${kpT('set.logout_btn')}</button></div>
+      </aside>
+      <div class="sx-main">
+        <h2 class="sx-title" id="sx-title">${nav.find(n=>n[0]===tab)[2]}</h2>
+        <div class="sx-body" id="sx-body">
+
+        <section class="sx-panel${tab==='profile'?' on':''}" data-sx="profile">
+          <div class="sx-grp">
+            <div class="sx-row wide">
+              <div class="settings-row-info"><strong>${kpT('auth.username')}</strong><span>${kpT('set.username_help')}</span></div>
+              <div class="sx-fl">
+                <input class="sx-in" id="settings-username-input" value="${attr(user)}" maxlength="24">
+                <button class="settings-btn sx-pri" id="settings-username-btn" onclick="app.updateUsername()">${kpT('set.save')}</button>
+              </div>
+              ${msg('settings-username-msg')}
+            </div>
+            <div class="sx-row wide">
+              <div class="settings-row-info"><strong>${kpT('set.display_name')}</strong><span>${kpT('set.display_name_help')}</span></div>
+              <div class="sx-fl">
+                <input class="sx-in" id="settings-displayname-input" value="${attr(currentDisplayName||'')}" maxlength="24" placeholder="${attr(user)}">
+                <button class="settings-btn sx-pri" id="settings-displayname-btn" onclick="app.updateDisplayName()">${kpT('set.save')}</button>
+              </div>
+              ${msg('settings-displayname-msg')}
+            </div>
+            ${isTeacher()?'':`<div class="sx-row">
+              <div class="settings-row-info"><strong>${kpT('hero.title')}</strong><span>${kpT('hero.set_help')}</span></div>
+              <button class="settings-btn" onclick="app.closeSettings();kpOpenHeroPicker()">${kpT('set.change')}</button>
+            </div>`}
           </div>
-          ${calibrated?'<span class="gaze-calibrated-badge">'+kpT('set.calibrated')+'</span>':''}
+        </section>
+
+        <section class="sx-panel${tab==='keyboard'?' on':''}" data-sx="keyboard" id="settings-keyboard-section">
+          <div class="sx-grp sx-kb">
+            <div id="kb-family-box">${kbFamilyBoxHTML()}</div>
+            <div class="settings-row-info">
+              <strong id="kb-layout-title">${kbLayoutTitle()}</strong>
+              <span>${kpT('set.layout_help')}</span>
+            </div>
+            <div id="kb-layout-btns" class="sx-btns">${kbLayoutBtnsHTML()}</div>
+            <div class="settings-row-info">
+              <strong>${kpT('set.form')}</strong>
+              <span>${kpT('set.form_help')}</span>
+            </div>
+            <div id="kb-form-btns" style="display:flex;flex-direction:column;gap:10px">${kbFormBtnsHTML(getKbLayoutId())}</div>
+            ${kpTypoSettingsHTML()}
+            ${kpHomeRowSettingsHTML()}
+            <div id="quote-block" style="display:${kpTypoNorm()==='be'?'none':'contents'}">
+              <div class="settings-row-info">
+                <strong>${kpT('set.quotes')}</strong>
+                <span>${kpT('set.quotes_help')}</span>
+              </div>
+              <div id="quote-btns" class="sx-btns">
+                <button class="settings-btn${getQuoteStyle()==='fr'?' active':''}" onclick="app.setQuotes('fr')">${kpT('set.quotes_fr')}</button>
+                <button class="settings-btn${getQuoteStyle()==='droits'?' active':''}" onclick="app.setQuotes('droits')">${kpT('set.quotes_straight')}</button>
+              </div>
+            </div>
+            <div class="settings-row-info">
+              <strong>${kpT('chip.accents')}</strong>
+              <span>${kpT('set.accents_help')}</span>
+            </div>
+            <div id="accent-btns" class="sx-btns">
+              <button class="settings-btn${getAccentMode()==='exact'?' active':''}" onclick="app.setAccents('exact')">${kpT('chip.exact')}</button>
+              <button class="settings-btn${getAccentMode()==='tolerant'?' active':''}" onclick="app.setAccents('tolerant')">${kpT('chip.tolerant')}</button>
+            </div>
+            <div id="kb-layout-preview" class="sx-preview">${kbFullPreviewHTML(getKbLayoutId(),getKbFormFactorId())}</div>
+          </div>
+        </section>
+
+        <section class="sx-panel${tab==='sounds'?' on':''}" data-sx="sounds">
+          <div class="sx-grp">
+            <div class="sx-row">
+              <div class="settings-row-info"><strong>${kpT('set.game_sounds')}</strong><span>${kpT('set.game_sounds_help')}</span></div>
+              <button class="settings-btn" id="sound-toggle-btn" onclick="app.toggleSound()">${isSoundMuted()?kpT('set.enable'):kpT('set.disable')}</button>
+            </div>
+            <div class="sx-row">
+              <div class="settings-row-info"><strong>${kpT('set.music')}</strong><span>${kpT('set.music_help')}</span></div>
+              <button class="settings-btn" id="music-toggle-btn" onclick="app.toggleMusic()">${isMusicMuted()?kpT('set.enable'):kpT('set.disable')}</button>
+            </div>
+          </div>
+          <div class="sx-note">${kpT('set.music_credits',{artists:[...new Set(TILES_SONGS.map(s=>s.artist))].join(', ')})}</div>
+        </section>
+
+        <section class="sx-panel${tab==='gaze'?' on':''}" data-sx="gaze" id="settings-gaze-section">
+          <div class="sx-grp">
+            <div class="sx-row">
+              <div class="settings-row-info">
+                <strong>${kpT('set.gaze_calib')}</strong>
+                <span>${calibrated?kpT('set.calibrated_on',{date:new Date(calibData.date).toLocaleDateString(kpLocale()),thr:calibData.threshold.toFixed(3)}):kpT('set.calib_help')}</span>
+              </div>
+              ${calibrated?'<span class="gaze-calibrated-badge">'+kpT('set.calibrated')+'</span>':''}
+            </div>
+            <div class="sx-row sx-actions">
+              <button class="settings-btn sx-pri" onclick="app.startCalibration()">${calibrated?kpT('set.recalibrate'):kpT('set.calibrate_now')}</button>
+              ${calibrated?'<button class="settings-btn danger" onclick="app.resetCalibration()">'+kpT('set.reset')+'</button>':''}
+            </div>
+          </div>
+        </section>
+
+        <section class="sx-panel${tab==='account'?' on':''}" data-sx="account">
+          <div class="sx-grp">
+            <div class="sx-row wide">
+              <div class="settings-row-info"><strong>${kpT('set.current_address')}</strong><span>${currentEmail?this._esc(currentEmail):kpT('set.not_set')}</span></div>
+              <div class="sx-fl">
+                <input class="sx-in" type="email" id="settings-email-input" placeholder="${kpT('set.new_email_ph')}">
+                <input class="sx-in" type="password" id="settings-email-pw" placeholder="${kpT('set.current_pw')}" autocomplete="current-password">
+                <button class="settings-btn" id="settings-email-btn" onclick="app.requestEmailChange()">${kpT('set.change')}</button>
+              </div>
+              ${msg('settings-email-msg')}
+            </div>
+          </div>
+          <div class="sx-grp">
+            <div class="sx-row wide">
+              <div class="settings-row-info"><strong>${kpT('auth.password')}</strong><span>${kpT('set.pw_help')}</span></div>
+              <div class="sx-fl">
+                <input class="sx-in" type="password" id="settings-pw-old" placeholder="${kpT('set.current_pw')}" autocomplete="current-password">
+                <input class="sx-in" type="password" id="settings-pw-new" placeholder="${kpT('set.new_pw')}" autocomplete="new-password">
+                <button class="settings-btn sx-pri" id="settings-pw-btn" onclick="app.changePasswordInline()">${kpT('set.save')}</button>
+              </div>
+              ${msg('settings-pw-msg')}
+              <div id="reset-pw-msg" style="display:none;font-size:13px;padding:10px 12px;border-radius:10px"></div>
+            </div>
+          </div>
+          <div class="sx-grp">
+            <div class="sx-row">
+              <div class="settings-row-info"><strong>${kpT('set.tutorial')}</strong><span>${kpT('set.tutorial_help')}</span></div>
+              <button class="settings-btn" onclick="obReplay()">${kpT('set.replay')}</button>
+            </div>
+            ${currentPlan==='expert'?`<div class="sx-row">
+              <div class="settings-row-info"><strong>${kpT('set.expert_sub')}</strong><span>${kpT('set.expert_sub_help')}</span></div>
+              <button class="settings-btn" id="billing-portal-btn" onclick="app.openBillingPortal(this)">${kpT('set.manage')}</button>
+            </div>`:''}
+            <div class="sx-row sx-logout-row">
+              <div class="settings-row-info"><strong>${kpT('nav.logout')}</strong><span>${kpT('set.logout_help')}</span></div>
+              <button class="settings-btn danger" onclick="app.closeSettings();logout()">${kpT('set.logout_btn')}</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="sx-panel${tab==='privacy'?' on':''}" data-sx="privacy">
+          <div class="sx-grp">
+            <div class="sx-row">
+              <div class="settings-row-info"><strong>${kpT('set.export')}</strong><span>${kpT('set.export_help')}</span></div>
+              <button class="settings-btn" id="export-data-btn" onclick="app.exportMyData(this)">${kpT('set.export_btn')}</button>
+            </div>
+            <div class="sx-row">
+              <div class="settings-row-info"><strong>${kpT('set.delete')}</strong><span>${kpT('set.delete_help')}</span></div>
+              <button class="settings-btn danger" onclick="app.deleteMyAccount()">${kpT('set.delete_btn')}</button>
+            </div>
+          </div>
+        </section>
+
         </div>
-        <div style="display:flex;gap:10px;margin-top:4px">
-          <button class="settings-btn" onclick="app.startCalibration()">${calibrated?kpT('set.recalibrate'):kpT('set.calibrate_now')}</button>
-          ${calibrated?'<button class="settings-btn danger" onclick="app.resetCalibration()">'+kpT('set.reset')+'</button>':''}
-        </div>
-      </div>
-      <div class="settings-section">
-        <div class="settings-section-title"><span style="color:var(--accent)">${ICONS.volume}</span> ${kpT('set.sounds')}</div>
-        <div class="settings-row">
-          <div class="settings-row-info">
-            <strong>${kpT('set.game_sounds')}</strong>
-            <span>${kpT('set.game_sounds_help')}</span>
-          </div>
-          <button class="settings-btn" id="sound-toggle-btn" onclick="app.toggleSound()">${isSoundMuted()?kpT('set.enable'):kpT('set.disable')}</button>
-        </div>
-        <div class="settings-row" style="margin-top:10px">
-          <div class="settings-row-info">
-            <strong>${kpT('set.music')}</strong>
-            <span>${kpT('set.music_help')}</span>
-          </div>
-          <button class="settings-btn" id="music-toggle-btn" onclick="app.toggleMusic()">${isMusicMuted()?kpT('set.enable'):kpT('set.disable')}</button>
-        </div>
-        <div style="font-size:12px;color:var(--muted);margin-top:8px">${kpT('set.music_credits',{artists:[...new Set(TILES_SONGS.map(s=>s.artist))].join(', ')})}</div>
-      </div>
-      <div class="settings-section" id="settings-keyboard-section">
-        <div class="settings-section-title"><span style="color:var(--accent)">${ICONS.keyboard}</span> ${kpT('set.keyboard')}</div>
-        <div class="settings-row" style="flex-direction:column;align-items:flex-start;gap:10px">
-          <div id="kb-family-box">${kbFamilyBoxHTML()}</div>
-          <div class="settings-row-info">
-            <strong id="kb-layout-title">${kbLayoutTitle()}</strong>
-            <span>${kpT('set.layout_help')}</span>
-          </div>
-          <div id="kb-layout-btns" style="display:flex;gap:8px;flex-wrap:wrap">
-            ${kbLayoutBtnsHTML()}
-          </div>
-          <div class="settings-row-info" style="margin-top:4px">
-            <strong>${kpT('set.form')}</strong>
-            <span>${kpT('set.form_help')}</span>
-          </div>
-          <div id="kb-form-btns" style="display:flex;flex-direction:column;gap:10px">
-            ${kbFormBtnsHTML(getKbLayoutId())}
-          </div>
-          ${kpTypoSettingsHTML()}
-          ${kpHomeRowSettingsHTML()}
-          <div id="quote-block" style="display:${kpTypoNorm()==='be'?'none':'contents'}">
-          <div class="settings-row-info" style="margin-top:4px">
-            <strong>${kpT('set.quotes')}</strong>
-            <span>${kpT('set.quotes_help')}</span>
-          </div>
-          <div id="quote-btns" style="display:flex;gap:8px;flex-wrap:wrap">
-            <button class="settings-btn${getQuoteStyle()==='fr'?' active':''}" onclick="app.setQuotes('fr')">${kpT('set.quotes_fr')}</button>
-            <button class="settings-btn${getQuoteStyle()==='droits'?' active':''}" onclick="app.setQuotes('droits')">${kpT('set.quotes_straight')}</button>
-          </div>
-          </div>
-          <div class="settings-row-info" style="margin-top:4px">
-            <strong>${kpT('chip.accents')}</strong>
-            <span>${kpT('set.accents_help')}</span>
-          </div>
-          <div id="accent-btns" style="display:flex;gap:8px;flex-wrap:wrap">
-            <button class="settings-btn${getAccentMode()==='exact'?' active':''}" onclick="app.setAccents('exact')">${kpT('chip.exact')}</button>
-            <button class="settings-btn${getAccentMode()==='tolerant'?' active':''}" onclick="app.setAccents('tolerant')">${kpT('chip.tolerant')}</button>
-          </div>
-          <div id="kb-layout-preview" style="width:100%;overflow-x:auto">${kbFullPreviewHTML(getKbLayoutId(),getKbFormFactorId())}</div>
-        </div>
-      </div>
-      <div class="settings-section">
-        <div class="settings-section-title"><span style="color:var(--accent)">${ICONS.user}</span> ${kpT('set.profile')}</div>
-        <div class="settings-row" style="align-items:flex-start;flex-direction:column;gap:8px">
-          <div class="settings-row-info" style="width:100%">
-            <strong>${kpT('auth.username')}</strong>
-            <span>${kpT('set.username_help')}</span>
-          </div>
-          <div style="display:flex;gap:8px;width:100%">
-            <input id="settings-username-input" value="${user.replace(/"/g,'&quot;')}" maxlength="24" style="flex:1;padding:9px 12px;border:1.5px solid var(--border);border-radius:9px;font:inherit;font-size:14px;background:var(--bg);color:var(--txt);box-sizing:border-box">
-            <button class="settings-btn" id="settings-username-btn" onclick="app.updateUsername()">${kpT('set.save')}</button>
-          </div>
-          <div id="settings-username-msg" style="display:none;font-size:13px;padding:8px 10px;border-radius:9px;width:100%;box-sizing:border-box"></div>
-        </div>
-        <div class="settings-row" style="align-items:flex-start;flex-direction:column;gap:8px;margin-top:14px">
-          <div class="settings-row-info" style="width:100%">
-            <strong>${kpT('set.display_name')}</strong>
-            <span>${kpT('set.display_name_help')}</span>
-          </div>
-          <div style="display:flex;gap:8px;width:100%">
-            <input id="settings-displayname-input" value="${(currentDisplayName||'').replace(/"/g,'&quot;')}" maxlength="24" placeholder="${user.replace(/"/g,'&quot;')}" style="flex:1;padding:9px 12px;border:1.5px solid var(--border);border-radius:9px;font:inherit;font-size:14px;background:var(--bg);color:var(--txt);box-sizing:border-box">
-            <button class="settings-btn" id="settings-displayname-btn" onclick="app.updateDisplayName()">${kpT('set.save')}</button>
-          </div>
-          <div id="settings-displayname-msg" style="display:none;font-size:13px;padding:8px 10px;border-radius:9px;width:100%;box-sizing:border-box"></div>
-        </div>
-      </div>
-      <div class="settings-section">
-        <div class="settings-section-title"><span style="color:var(--accent)">${ICONS.mail}</span> ${kpT('set.email')}</div>
-        <div class="settings-row" style="align-items:flex-start;flex-direction:column;gap:8px">
-          <div class="settings-row-info" style="width:100%">
-            <strong>${kpT('set.current_address')}</strong>
-            <span>${currentEmail?this._esc(currentEmail):kpT('set.not_set')}</span>
-          </div>
-          <div style="display:flex;gap:8px;width:100%;flex-wrap:wrap">
-            <input type="email" id="settings-email-input" placeholder="${kpT('set.new_email_ph')}" style="flex:1;min-width:180px;padding:9px 12px;border:1.5px solid var(--border);border-radius:9px;font:inherit;font-size:14px;background:var(--bg);color:var(--txt);box-sizing:border-box">
-            <input type="password" id="settings-email-pw" placeholder="${kpT('set.current_pw')}" autocomplete="current-password" style="flex:1;min-width:150px;padding:9px 12px;border:1.5px solid var(--border);border-radius:9px;font:inherit;font-size:14px;background:var(--bg);color:var(--txt);box-sizing:border-box">
-            <button class="settings-btn" id="settings-email-btn" onclick="app.requestEmailChange()">${kpT('set.change')}</button>
-          </div>
-          <div id="settings-email-msg" style="display:none;font-size:13px;padding:8px 10px;border-radius:9px;width:100%;box-sizing:border-box"></div>
-        </div>
-      </div>
-      <div class="settings-section">
-        <div class="settings-section-title"><span style="color:var(--accent)">${ICONS.lock}</span> ${kpT('set.account')}</div>
-        ${isTeacher()?'':`<div class="settings-row" style="margin-bottom:10px">
-          <div class="settings-row-info">
-            <strong>${kpT('hero.title')}</strong>
-            <span>${kpT('hero.set_help')}</span>
-          </div>
-          <button class="settings-btn" onclick="app.closeSettings();kpOpenHeroPicker()">${kpT('set.change')}</button>
-        </div>`}
-        <div class="settings-row">
-          <div class="settings-row-info">
-            <strong>${kpT('set.tutorial')}</strong>
-            <span>${kpT('set.tutorial_help')}</span>
-          </div>
-          <button class="settings-btn" onclick="obReplay()">${kpT('set.replay')}</button>
-        </div>
-        <div class="settings-row" style="align-items:flex-start;flex-direction:column;gap:8px;margin-top:10px">
-          <div class="settings-row-info" style="width:100%">
-            <strong>${kpT('auth.password')}</strong>
-            <span>${kpT('set.pw_help')}</span>
-          </div>
-          <div style="display:flex;gap:8px;width:100%;flex-wrap:wrap">
-            <input type="password" id="settings-pw-old" placeholder="${kpT('set.current_pw')}" autocomplete="current-password" style="flex:1;min-width:140px;padding:9px 12px;border:1.5px solid var(--border);border-radius:9px;font:inherit;font-size:14px;background:var(--bg);color:var(--txt);box-sizing:border-box">
-            <input type="password" id="settings-pw-new" placeholder="${kpT('set.new_pw')}" autocomplete="new-password" style="flex:1;min-width:140px;padding:9px 12px;border:1.5px solid var(--border);border-radius:9px;font:inherit;font-size:14px;background:var(--bg);color:var(--txt);box-sizing:border-box">
-            <button class="settings-btn" id="settings-pw-btn" onclick="app.changePasswordInline()">${kpT('set.save')}</button>
-          </div>
-          <div id="settings-pw-msg" style="display:none;font-size:13px;padding:8px 10px;border-radius:9px;width:100%;box-sizing:border-box"></div>
-        </div>
-        <div id="reset-pw-msg" style="display:none;font-size:13px;margin-top:6px;padding:10px 12px;border-radius:10px"></div>
-        ${currentPlan==='expert'?`<div class="settings-row" style="margin-top:10px">
-          <div class="settings-row-info">
-            <strong>${kpT('set.expert_sub')}</strong>
-            <span>${kpT('set.expert_sub_help')}</span>
-          </div>
-          <button class="settings-btn" id="billing-portal-btn" onclick="app.openBillingPortal(this)">${kpT('set.manage')}</button>
-        </div>`:''}
-        <div class="settings-row" style="margin-top:10px">
-          <div class="settings-row-info"><strong>${kpT('nav.logout')}</strong><span>${kpT('set.logout_help')}</span></div>
-          <button class="settings-btn danger" onclick="app.closeSettings();logout()">${kpT('set.logout_btn')}</button>
-        </div>
-      </div>
-      <div class="settings-section">
-        <div class="settings-section-title"><span style="color:var(--accent)">${ICONS.shield}</span> ${kpT('set.privacy')}</div>
-        <div class="settings-row">
-          <div class="settings-row-info">
-            <strong>${kpT('set.export')}</strong>
-            <span>${kpT('set.export_help')}</span>
-          </div>
-          <button class="settings-btn" id="export-data-btn" onclick="app.exportMyData(this)">${kpT('set.export_btn')}</button>
-        </div>
-        <div class="settings-row" style="margin-top:10px">
-          <div class="settings-row-info">
-            <strong>${kpT('set.delete')}</strong>
-            <span>${kpT('set.delete_help')}</span>
-          </div>
-          <button class="settings-btn danger" onclick="app.deleteMyAccount()">${kpT('set.delete_btn')}</button>
-        </div>
-      </div>
       </div>
     </div>`;
     document.body.appendChild(overlay);
     overlay.addEventListener('click',e=>{if(e.target===overlay)this.closeSettings();});
-    if(section==='gaze'){setTimeout(()=>{const el=document.getElementById('settings-gaze-section');if(el)el.scrollIntoView({behavior:'smooth'});},100);}
+  },
+  /* Change d'onglet dans la fenêtre des réglages (barre latérale). Tous les panneaux restent dans la page : les identifiants
+     (aperçu du clavier, boutons de disposition, messages) existent toujours, seul l'affichage change. */
+  setSettingsTab(id){
+    const ov=document.getElementById('settings-overlay');if(!ov)return;
+    this._settingsTab=id;
+    ov.querySelectorAll('.sx-nav button').forEach(b=>{const on=b.dataset.sx===id;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false');if(on){const t=document.getElementById('sx-title');if(t)t.textContent=b.querySelector('span').textContent;}});
+    ov.querySelectorAll('.sx-panel').forEach(p=>p.classList.toggle('on',p.dataset.sx===id));
+    const body=document.getElementById('sx-body');if(body)body.scrollTop=0;
   },
   closeSettings(){document.getElementById('settings-overlay')?.remove();},
   toggleSound(){
