@@ -1,0 +1,132 @@
+/* Kiko, la mascotte-chatbot de KeyPace. Chargé par /kiko.js (lui-même chargé par /cookie-consent.js tant que Kiko est en test).
+   Tout est préfixé par .kk- et limité à #kk : aucune règle ne touche le reste de la page.
+   Maquette de référence : maquettes/chatbot-kiko.html, proposition A « La bulle douce ». */
+#kk{--kk-accent:#FF4D2E;--kk-accent2:#FF8A3D;--kk-bg:#FAF9F5;--kk-border:#E7E1D5;--kk-txt:#16140F;--kk-muted:#716A5E;--kk-light:#F4F1EA;--kk-success:#1FA971;
+  --kk-lift:0px;--kk-out:-1;
+  position:fixed;inset:0;z-index:9000;pointer-events:none;
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,Roboto,'Helvetica Neue',Arial,sans-serif;line-height:normal;color:var(--kk-txt);-webkit-font-smoothing:antialiased;text-align:left}
+#kk[data-side=left]{--kk-out:1}
+#kk *,#kk *::before,#kk *::after{box-sizing:border-box}
+#kk button,#kk input{font-family:inherit;margin:0}
+#kk button{cursor:pointer;color:inherit}
+#kk[hidden]{display:none}
+@media print{#kk{display:none!important}}
+
+/* ───────── Kiko qui dépasse du bord de l'écran ───────── */
+#kk .kk-pk{position:absolute;bottom:calc(clamp(50px,10vh,120px) + var(--kk-lift));width:78px;height:130px;padding:0;border:0;background:none;pointer-events:auto;-webkit-tap-highlight-color:transparent;
+  transform:translateX(calc(108% * var(--kk-out)*-1));animation:kk-slide-in .7s cubic-bezier(.3,1.35,.5,1) 1.2s both;transition:bottom .25s}
+#kk[data-side=right] .kk-pk{right:0}
+#kk[data-side=left] .kk-pk{left:0}
+@keyframes kk-slide-in{from{transform:translateX(calc(108% * var(--kk-out)*-1))}to{transform:none}}
+#kk.kk-open .kk-pk,#kk.kk-away .kk-pk{animation:none;transform:translateX(calc(-108% * var(--kk-out)));transition:transform .35s ease-in,bottom .25s}
+#kk.kk-away .kk-pk{pointer-events:none}
+#kk.kk-open .kk-tag,#kk.kk-away .kk-tag{display:none}
+#kk:not(.kk-open):not(.kk-away) .kk-pk{transition:bottom .25s}
+#kk .kk-pk:focus-visible{outline:3px solid var(--kk-accent2);outline-offset:2px;border-radius:20px}
+#kk .kk-door{position:absolute;inset:0;overflow:visible}
+#kk .kk-flip{position:absolute;inset:0}
+#kk[data-side=left] .kk-flip{transform:scaleX(-1)}
+#kk .kk-pk-img{position:absolute;width:78px;height:auto;left:0;top:0;transform-origin:100% 60%;animation:kk-peek 8s ease-in-out 3s infinite;filter:drop-shadow(0 6px 8px rgba(22,20,15,.22));pointer-events:none;user-select:none}
+#kk .kk-pk:hover .kk-pk-img,#kk .kk-pk:focus-visible .kk-pk-img{animation:none;transform:translateY(-4px) scale(1.05);transition:transform .3s}
+#kk .kk-pk::before{content:'';position:absolute;inset:-26px -30px -20px -44px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,138,61,.34),rgba(255,138,61,.12) 62%,transparent);pointer-events:none}
+#kk[data-side=left] .kk-pk::before{inset:-26px -44px -20px -30px}
+@keyframes kk-peek{0%,52%{transform:none}58%{transform:translateY(-5px) scale(1.04)}64%{transform:none}70%{transform:translateY(-5px) scale(1.04)}76%,100%{transform:none}}
+#kk .kk-tag{position:absolute;bottom:62px;font:800 13.5px 'Bricolage Grotesque',sans-serif;background:#fff;border:1.5px solid var(--kk-border);border-radius:14px;padding:8px 13px;white-space:nowrap;box-shadow:0 10px 24px -10px rgba(22,20,15,.3);opacity:0;transform:translateY(6px) scale(.92);pointer-events:none;color:var(--kk-txt);animation:kk-tag 8s ease-in-out 3s infinite}
+#kk .kk-tag b{color:var(--kk-accent)}
+#kk .kk-tag::after{content:'';position:absolute;top:50%;margin-top:-5px;width:11px;height:11px;background:#fff;transform:rotate(45deg);border-radius:2px}
+#kk[data-side=right] .kk-tag{right:calc(100% + 6px)}
+#kk[data-side=right] .kk-tag::after{right:-6px;border-top:1.5px solid var(--kk-border);border-right:1.5px solid var(--kk-border)}
+#kk[data-side=left] .kk-tag{left:calc(100% + 6px)}
+#kk[data-side=left] .kk-tag::after{left:-6px;border-bottom:1.5px solid var(--kk-border);border-left:1.5px solid var(--kk-border)}
+#kk .kk-pk:hover .kk-tag,#kk .kk-pk:focus-visible .kk-tag{animation:none;opacity:1;transform:none;transition:all .25s}
+@keyframes kk-tag{0%,58%{opacity:0;transform:translateY(6px) scale(.92)}63%,80%{opacity:1;transform:none}86%,100%{opacity:0;transform:translateY(6px) scale(.92)}}
+
+/* ───────── Le panneau : bulle + Kiko assis sur son nuage ───────── */
+#kk .kk-panel{position:absolute;bottom:calc(10px + var(--kk-lift));width:min(348px,calc(100% - 24px));max-height:calc(100vh - 20px - var(--kk-lift));max-height:calc(100dvh - 20px - var(--kk-lift));display:flex;flex-direction:column;visibility:hidden;transition:visibility 0s .8s}
+#kk[data-side=right] .kk-panel{right:16px;align-items:flex-end}
+#kk[data-side=left] .kk-panel{left:16px;align-items:flex-start}
+#kk.kk-open .kk-panel{visibility:visible;pointer-events:auto;transition-delay:0s}
+#kk .kk-bubble{position:relative;width:100%;flex:0 1 auto;min-height:0;display:flex;flex-direction:column;filter:drop-shadow(0 24px 30px rgba(255,77,46,.16)) drop-shadow(0 6px 14px rgba(22,20,15,.12));opacity:0;transform:scale(.35) translateY(40px);transition:transform .25s ease-in,opacity .18s}
+#kk[data-side=right] .kk-bubble{transform-origin:calc(100% - 118px) 100%}
+#kk[data-side=left] .kk-bubble{transform-origin:118px 100%}
+#kk.kk-open .kk-bubble{opacity:1;transform:none;transition:transform .55s cubic-bezier(.3,1.5,.5,1) .32s,opacity .2s .32s}
+#kk .kk-in{flex:1 1 auto;min-height:0;background:#fff;border:1.5px solid var(--kk-border);border-radius:28px;overflow:hidden;display:flex;flex-direction:column}
+#kk .kk-head{flex:none;display:flex;align-items:center;gap:11px;padding:14px 14px 10px 16px;background:linear-gradient(180deg,#FFF5EE,#fff)}
+#kk .kk-av{flex:none;width:40px;height:40px;border-radius:50%;overflow:hidden;background:linear-gradient(160deg,#FFE3D6,#FFC9B3);border:2px solid #fff;box-shadow:0 0 0 2px var(--kk-accent)}
+#kk .kk-av img{width:100%;height:100%;object-fit:cover;display:block}
+#kk .kk-name{font:800 17.5px/1.1 'Bricolage Grotesque',sans-serif;letter-spacing:-.01em}
+#kk .kk-sub{display:flex;align-items:center;gap:6px;font:600 11px/1.3 'JetBrains Mono',monospace;color:var(--kk-muted);margin-top:3px}
+#kk .kk-sub::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--kk-success);box-shadow:0 0 0 3px rgba(31,169,113,.18)}
+#kk .kk-x{margin-left:auto;flex:none;width:34px;height:34px;border-radius:11px;border:1px solid var(--kk-border);background:var(--kk-bg);font-size:17px;line-height:1;color:var(--kk-muted);transition:all .15s}
+#kk .kk-x:hover{background:var(--kk-light);color:var(--kk-txt)}
+#kk .kk-thread{padding:18px 18px 16px;overflow:auto;display:flex;flex-direction:column;gap:13px;flex:1 1 auto;max-height:330px;min-height:70px;scroll-behavior:smooth;scrollbar-width:none;-ms-overflow-style:none;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 16px,#000 calc(100% - 12px),transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 16px,#000 calc(100% - 12px),transparent 100%)}
+#kk .kk-thread::-webkit-scrollbar{display:none}
+#kk .kk-msg{max-width:94%;line-height:1.5;margin:0}
+#kk .kk-msg.kk-bot{font-size:15.5px;font-weight:500}
+#kk .kk-msg.kk-me{align-self:flex-end;background:linear-gradient(160deg,#FF7A5C,var(--kk-accent));color:#fff;padding:9px 15px;border-radius:18px 18px 5px 18px;font-weight:600;font-size:15px;box-shadow:0 8px 18px -10px var(--kk-accent);overflow-wrap:anywhere}
+#kk .kk-msg b{color:var(--kk-accent)}
+#kk .kk-btn{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:8px 14px;border-radius:999px;background:var(--kk-accent);color:#fff!important;font-weight:700;font-size:13px;line-height:1;text-decoration:none!important;box-shadow:0 6px 14px -6px rgba(255,77,46,.6);transition:transform .15s,box-shadow .15s}
+#kk .kk-btn:hover{transform:translateY(-1px);box-shadow:0 9px 18px -6px rgba(255,77,46,.7)}
+#kk .kk-chips{display:flex;flex-wrap:wrap;gap:7px;padding:2px 0 0}
+#kk .kk-chips:empty{display:none}
+#kk .kk-chip{border:1.5px solid #FFD3C4;background:#FFF4EF;color:#C8341A;border-radius:999px;padding:7px 12px;font-weight:700;font-size:13px;line-height:1.2;text-align:left;transition:all .15s}
+#kk .kk-chip:hover{background:var(--kk-accent);border-color:var(--kk-accent);color:#fff;transform:translateY(-1px)}
+#kk .kk-chips.kk-show .kk-chip{animation:kk-chipin .4s cubic-bezier(.3,1.5,.5,1) both}
+#kk .kk-chips.kk-show .kk-chip:nth-child(2){animation-delay:.06s}
+#kk .kk-chips.kk-show .kk-chip:nth-child(3){animation-delay:.12s}
+#kk .kk-chips.kk-show .kk-chip:nth-child(4){animation-delay:.18s}
+@keyframes kk-chipin{from{opacity:0;transform:translateY(8px) scale(.9)}}
+#kk .kk-form{flex:none;display:flex;gap:8px;padding:2px 14px 14px;margin:0}
+#kk .kk-form input{flex:1;min-width:0;background:var(--kk-light);border:1.5px solid transparent;border-radius:999px;padding:12px 16px;font-size:15px;color:var(--kk-txt);outline:0;transition:border-color .15s,background .15s}
+#kk .kk-form input:focus{background:#fff;border-color:var(--kk-accent)}
+#kk .kk-form button{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--kk-accent);color:#fff;font-size:19px;font-weight:800;box-shadow:0 10px 20px -8px var(--kk-accent);transition:transform .12s;padding:0}
+#kk .kk-form button:active{transform:scale(.93)}
+#kk .kk-cur{display:inline-block;width:2px;height:1.05em;background:var(--kk-accent);vertical-align:-2px;margin-left:1px;animation:kk-blink .7s steps(1) infinite}
+@keyframes kk-blink{50%{opacity:0}}
+#kk .kk-dots{display:inline-flex;gap:5px;align-items:center;height:1.4em}
+#kk .kk-dots i{width:8px;height:8px;border-radius:50%;background:var(--kk-accent);animation:kk-dot 1s ease-in-out infinite}
+#kk .kk-dots i:nth-child(2){animation-delay:.15s}
+#kk .kk-dots i:nth-child(3){animation-delay:.3s}
+@keyframes kk-dot{0%,60%,100%{transform:none;opacity:.45}30%{transform:translateY(-6px);opacity:1}}
+#kk .kk-tail{position:absolute;top:calc(100% - 2.5px);width:48px;height:32px;overflow:visible}
+#kk[data-side=right] .kk-tail{right:84px}
+#kk[data-side=left] .kk-tail{left:72px}
+#kk[data-side=left] .kk-tail{transform:scaleX(-1)}
+
+/* Kiko assis sur son nuage */
+#kk .kk-seat{position:relative;flex:none;width:200px;height:204px;margin-top:2px;transform:translateY(calc(100% + 30px));transition:transform .35s ease-in}
+#kk.kk-open .kk-seat{transform:none;transition:transform .85s cubic-bezier(.25,1.45,.45,1) .02s}
+#kk .kk-seat-in{position:absolute;inset:0;animation:kk-float 5.5s ease-in-out infinite}
+@keyframes kk-float{50%{transform:translateY(-7px)}}
+#kk .kk-seat-img{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 14px 14px rgba(255,138,61,.22));pointer-events:none;user-select:none}
+#kk .kk-talking .kk-seat-img{animation:kk-talk .42s ease-in-out infinite}
+@keyframes kk-talk{0%,100%{translate:0 0}50%{translate:0 -4px}}
+#kk .kk-seat::before{content:'';position:absolute;inset:-6% -26% -6% -26%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,138,61,.28),rgba(255,138,61,.08) 65%,transparent);pointer-events:none}
+#kk .kk-spark{position:absolute;z-index:3;color:var(--kk-accent2);font-size:18px;animation:kk-tw 2.6s ease-in-out infinite;pointer-events:none}
+#kk .kk-spark:nth-of-type(1){left:2px;bottom:150px}
+#kk .kk-spark:nth-of-type(2){right:0;bottom:118px;animation-delay:.9s;font-size:13px}
+@keyframes kk-tw{0%,100%{transform:scale(.4) rotate(0);opacity:.2}50%{transform:scale(1) rotate(25deg);opacity:1}}
+
+/* Petits écrans : la bulle prend presque toute la largeur ; 16 px dans le champ pour que iOS ne zoome pas */
+@media (max-width:520px){
+  #kk .kk-panel{width:calc(100% - 20px)}
+  #kk[data-side=right] .kk-panel{right:10px}
+  #kk[data-side=left] .kk-panel{left:10px}
+  #kk .kk-pk{bottom:calc(clamp(70px,14vh,130px) + env(safe-area-inset-bottom,0px) + var(--kk-lift))}
+  #kk .kk-thread{max-height:min(330px,calc(100dvh - 350px));padding:14px 14px 12px}
+  #kk .kk-form input{font-size:16px}
+  #kk .kk-seat{width:160px;height:163px}
+}
+@media (max-height:620px){#kk .kk-seat{display:none}#kk .kk-tail{display:none}}
+
+/* Moins d'animation pour ceux qui l'ont demandé : Kiko reste en place, sans va-et-vient ni frappe animée */
+@media (prefers-reduced-motion:reduce){
+  #kk .kk-pk,#kk .kk-pk-img,#kk .kk-tag,#kk .kk-seat-in,#kk .kk-spark,#kk .kk-talking .kk-seat-img,#kk .kk-bubble,#kk .kk-seat,#kk .kk-chips.kk-show .kk-chip{animation:none!important;transition:none!important}
+  #kk .kk-pk{transform:none}
+  #kk.kk-open .kk-pk,#kk.kk-away .kk-pk{transform:translateX(calc(-108% * var(--kk-out)))}
+  #kk .kk-tag{opacity:0}
+  #kk .kk-pk:hover .kk-tag,#kk .kk-pk:focus-visible .kk-tag{opacity:1;transform:none}
+  #kk .kk-seat{transform:translateY(calc(100% + 30px))}
+  #kk.kk-open .kk-seat{transform:none}
+}
