@@ -27,8 +27,9 @@
 
   var KB = null, KBID = null, PAGES = null, SPECIAL = null, loading = null;
   /* Personnalisation : Kiko lit le résumé du compte (kpKikoSnap dans index.html, gardé sous kp_kiko_snap) et remplit ses réponses.
-     En test : seulement avec ?kikoperso=1 (retenu sur l'appareil, ?kikoperso=0 le retire). Pour tous : PERSO_PUBLIC = true. */
-  var PERSO_PUBLIC = false;
+     Ouvert à tout le monde depuis le 2026-12-15 (PERSO_PUBLIC = true). ?kikoperso=0 le coupe sur un appareil ; repasser PERSO_PUBLIC à false
+     le remet en test (seulement avec ?kikoperso=1). */
+  var PERSO_PUBLIC = true;
   var TEACHER = "Ton compte est un compte <b>enseignant ou établissement</b> : cette question concerne les comptes élèves. Ton suivi de classe est dans ton tableau de bord.";
   var st = { asked: {}, busy: false, skip: false, cat: null, last: null, seeded: false, log: [] };
   var root, pk, panel, thread, chipsEl, input, seat;
