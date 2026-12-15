@@ -50,10 +50,10 @@
     document.head.appendChild(s);
   }
 
-  // Kiko, la mascotte-chatbot (kiko.js, kiko.css, kiko-kb.json). En test : il n'apparaît que pour qui l'active avec
-  // ?kiko=1 dans l'adresse (retenu sur cet appareil ; ?kiko=0 le retire). Pour l'ouvrir à tout le monde : KIKO_PUBLIC = true.
+  // Kiko, la mascotte-chatbot (kiko.js, kiko.css, kiko-kb.json). Ouvert à tout le monde depuis le 2026-12-15.
+  // Pour le remettre en test (visible seulement avec ?kiko=1 dans l'adresse, retenu sur cet appareil, ?kiko=0 le retire) : KIKO_PUBLIC = false.
   // Aucun cookie, aucun envoi : seul un réglage d'affichage est gardé dans le navigateur.
-  var KIKO_PUBLIC = false;
+  var KIKO_PUBLIC = true;
   function loadKiko() {
     if (window.__kikoReq) return;
     var on = KIKO_PUBLIC;
