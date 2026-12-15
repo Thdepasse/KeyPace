@@ -26,9 +26,59 @@
   var LOADFAIL = "Oups, je n'arrive pas à charger mes réponses. Écris-nous à <b>contact@keypace.be</b>, on te répond en 24 à 48 h.";
 
   var KB = null, KBID = null, PAGES = null, SPECIAL = null, loading = null;
+  /* Personnalisation : Kiko lit le résumé du compte (kpKikoSnap dans index.html, gardé sous kp_kiko_snap) et remplit ses réponses.
+     En test : seulement avec ?kikoperso=1 (retenu sur l'appareil, ?kikoperso=0 le retire). Pour tous : PERSO_PUBLIC = true. */
+  var PERSO_PUBLIC = false;
+  var TEACHER = "Ton compte est un compte <b>enseignant ou établissement</b> : cette question concerne les comptes élèves. Ton suivi de classe est dans ton tableau de bord.";
   var st = { asked: {}, busy: false, skip: false, cat: null, last: null, seeded: false, log: [] };
   var root, pk, panel, thread, chipsEl, input, seat;
 
+  function persoOn() {
+    var on = PERSO_PUBLIC;
+    try {
+      var m = /[?&]kikoperso=([01])(&|$)/.exec(location.search);
+      if (m) { if (m[1] === '1') localStorage.setItem('kikoperso', '1'); else localStorage.removeItem('kikoperso'); }
+      on = on || localStorage.getItem('kikoperso') === '1';
+    } catch (e) { /* stockage indisponible */ }
+    return on;
+  }
+  /* Le résumé du compte : en direct dans l'appli, sinon celui que l'appli a gardé (seulement s'il est celui de la session ouverte) */
+  function snap() {
+    try {
+      if (window.KP_KIKO_SNAP) return window.KP_KIKO_SNAP() || null;
+      var sess = JSON.parse(localStorage.getItem('klak_session') || 'null');
+      var s = JSON.parse(localStorage.getItem('kp_kiko_snap') || 'null');
+      return sess && sess.token && s && s.v === 1 && s.u === sess.username ? s : null;
+    } catch (e) { return null; }
+  }
+  function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
+  /* Les valeurs qu'un modèle de réponse peut utiliser, tirées du résumé du compte */
+  function values(s) {
+    var rest = Math.max(0, s.leconsTotal - s.lecons), expert = s.plan === 'expert';
+    return {
+      prenom: s.prenom, pseudo: s.u, ecole: s.ecole, rang: s.rang, niveau: s.niveau, xp: s.xp, xpReste: s.xpReste,
+      lecons: s.lecons, leconsTxt: plural(s.lecons, 'leçon', 'leçons'), leconsTotal: s.leconsTotal,
+      restantes: rest, restantesTxt: plural(rest, 'leçon', 'leçons'), gratuites: s.gratuites, gratuitesTotal: s.gratuitesTotal,
+      prochaine: s.prochaine, prochaineTitre: s.prochaineTitre, serie: s.serie, serieTxt: plural(s.serie, 'jour', 'jours'),
+      mpmMax: s.mpmMax, precMax: s.precMax, mpmDernier: s.mpmDernier, precDernier: s.precDernier,
+      expert: expert, prof: s.prof, classe: s.classe, testFait: s.testFait, termine: s.prochaine === 0,
+      bloquee: !expert && s.prochaine > 0 && !s.prochaineLibre, gratuitesFinies: s.gratuites >= s.gratuitesTotal
+    };
+  }
+  /* Remplit un modèle : {valeur}, {?x}…{/x} (si x existe), {!x}…{/x} (sinon). Les blocs imbriqués se résolvent du plus profond au plus large. */
+  function fill(tpl, v) {
+    var rx = /\{([?!])(\w+)\}((?:(?!\{[?!]).)*?)\{\/\2\}/, guard = 0;
+    while (rx.test(tpl) && guard++ < 50) tpl = tpl.replace(rx, function (_, kind, k, body) { var on = !!v[k]; return (kind === '?') === on ? body : ''; });
+    return tpl.replace(/\{(\w+)\}/g, function (_, k) { return v[k] === undefined || v[k] === null ? '' : esc(v[k]); });
+  }
+  /* La réponse à donner pour une entrée : personnalisée si on peut, sinon celle du visiteur */
+  function answerOf(e) {
+    if (e.ac && persoOn()) {
+      var s = snap();
+      if (s) return s.prof && e.pe ? { a: TEACHER, btn: null } : { a: fill(e.ac, values(s)), btn: e.btnc || null };
+    }
+    return { a: e.a, btn: e.btn || null };
+  }
   function $(s, r) { return (r || root).querySelector(s); }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
@@ -71,11 +121,15 @@
   function find(text) {
     var n = norm(text).trim(), i, e;
     for (i = 0; i < KB.length; i++) { e = KB[i]; if (norm(e.q) === n || (e.chip && norm(e.chip) === n)) return e; }
-    if (/^(mon|ma|mes) (abonnement|facture|compte|score|progression|statistiques|stats)$/.test(n)) return null;
+    var pm = /^(mon|ma|mes) (abonnement|facture|compte|score|progression|statistiques|stats)$/.exec(n);
+    if (pm) { /* « mon abonnement » tout court : avec un compte et la personnalisation, on répond ; sinon, réponse « je ne vois pas ton compte » */
+      var go = { abonnement: 'je-suis-en-expert-ou-en-gratuit', compte: 'tu-sais-qui-je-suis', score: 'quelle-est-ma-meilleure-vitesse', progression: 'ou-en-est-ma-progression', statistiques: 'ou-en-est-ma-progression', stats: 'ou-en-est-ma-progression' };
+      return persoOn() && snap() && go[pm[2]] ? KBID[go[pm[2]]] : null;
+    }
     if (OFF.test(n) && !/keypace|kiko|taper|dactylo|clavier|mpm|frappe/.test(n)) return null;
     if (/^(bonjour|salut|hello|coucou|hey|bonsoir)\b/.test(n) && n.split(/\s+/).length <= 3) return KBID.bonjour;
-    var best = null, top = 0;
-    KB.forEach(function (x) { var sc = 0; x.rx.forEach(function (p) { if (p[0].test(n)) sc += p[1]; }); if (sc > top) { top = sc; best = x; } });
+    var best = null, top = 0, perso = persoOn(), boost = perso && snap() ? 1.4 : 1; /* connecté : une question sur « mon compte » passe avant sa cousine générale */
+    KB.forEach(function (x) { if (x.ac && !perso) return; var sc = 0; x.rx.forEach(function (p) { if (p[0].test(n)) sc += p[1]; }); if (x.ac) sc *= boost; if (sc > top) { top = sc; best = x; } });
     return top >= 2 ? best : null;
   }
   function fallbackFor(text) {
@@ -101,7 +155,9 @@
     var todo = function (id) { return !st.asked[id]; };
     var follow = ((st.last && st.last.suite) || []).filter(todo).slice(0, 3);
     var same = KB.filter(function (e) { return !e.hide && e.cat === st.cat && todo(e.id); }).map(function (e) { return e.id; }).slice(0, follow.length ? 1 : 2);
-    var all = follow.concat(same, (PAGES[pageKey()] || []).filter(todo), PAGES.home.filter(todo));
+    var sn = persoOn() && snap();
+    var pers = sn && !sn.prof && !st.last ? (PAGES.connecte || []).filter(todo).slice(0, 2) : [];
+    var all = follow.concat(pers, same, (PAGES[pageKey()] || []).filter(todo), PAGES.home.filter(todo));
     return all.filter(function (id, i) { return all.indexOf(id) === i; }).slice(0, 4);
   }
   var label = function (e) { return e.chip || e.q; };
@@ -164,17 +220,22 @@
     var hit = id ? KBID[id] : find(text);
     st.last = hit || null;
     if (hit) { st.asked[hit.id] = 1; if (!hit.hide) st.cat = hit.cat; }
-    var r = hit || fallbackFor(text);
+    var r = hit ? answerOf(hit) : fallbackFor(text);
     st.log.push({ r: 'me', h: esc(text) }, { r: 'bot', h: r.a, b: r.btn || null });
     save();
     await botSay(r.a, r.btn);
     if (!hit && r.chips) { st.cat = null; chipsRender(r.chips); } else chipsRender(nextChips());
     st.busy = false;
   }
+  function greeting() {
+    var s = persoOn() && snap();
+    return s && s.prenom ? GREET.replace('Salut !', 'Salut ' + esc(s.prenom) + ' !') : GREET;
+  }
   async function greet() {
     st.busy = true;
-    await botSay(GREET);
-    st.log.push({ r: 'bot', h: GREET, b: null }); save();
+    var g = greeting();
+    await botSay(g);
+    st.log.push({ r: 'bot', h: g, b: null }); save();
     chipsRender(nextChips()); st.busy = false;
   }
 
@@ -272,6 +333,7 @@
 
   function start() {
     if (document.getElementById('kk')) return;
+    persoOn(); // enregistre ?kikoperso=1 / 0 dès l'arrivée sur la page
     var link = document.createElement('link');
     link.rel = 'stylesheet'; link.href = '/kiko.css';
     link.onload = function () { build(); root.hidden = false; watch(); setInterval(function () { if (!document.hidden) watch(); }, 700); };
@@ -279,5 +341,11 @@
   }
   if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
 
-  window.KPKiko = { open: function () { if (root) open(); }, close: function () { if (root) close(false); }, find: function (t) { return KB ? find(t) : null; } };
+  /* load / answer : pour scripts/kiko-test.js (le test des phrases libres), sans interface */
+  window.KPKiko = {
+    open: function () { if (root) open(); }, close: function () { if (root) close(false); },
+    find: function (t) { return KB ? find(t) : null; },
+    load: function (d) { if (d) { KB = d.kb; PAGES = d.pages; SPECIAL = d.special; index(); return Promise.resolve(true); } return loadKB(); },
+    answer: function (t) { var h = find(t); return h ? { q: h.q, id: h.id, r: answerOf(h) } : { q: null, r: fallbackFor(t) }; }
+  };
 })();

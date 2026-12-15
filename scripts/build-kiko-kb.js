@@ -13,6 +13,8 @@
      - **Suite :** Question 1 | Question 2 (questions proposées ensuite)
      - **Fait suite à :** Question | …     (lien inverse : cette entrée s'ajoute à la Suite de ces questions)
      - **Puce :** libellé court            (facultatif, sinon voir puces.json)
+     - **Réponse connecté :** modèle {valeurs} et {?bloc}…{/bloc} rempli avec le compte (voir questions-7.md) ; **Bouton connecté :** idem ;
+       **Perso :** élève = question réservée aux comptes élèves
      - ⚠️ …                               (note pour nous, ignorée)
    Usage : node scripts/build-kiko-kb.js           (écrit kiko-kb.json)
            node scripts/build-kiko-kb.js --check   (ne réécrit rien, échoue si kiko-kb.json n'est pas à jour) */
@@ -23,7 +25,7 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..');
 const DOCS = path.join(ROOT, 'docs', 'kiko');
 const OUT = path.join(ROOT, 'kiko-kb.json');
-const FILES = ['questions-1.md', 'questions-2.md', 'questions-3.md', 'questions-4.md', 'questions-5.md', 'questions-6.md'];
+const FILES = ['questions-1.md', 'questions-2.md', 'questions-3.md', 'questions-4.md', 'questions-5.md', 'questions-6.md', 'questions-7.md'];
 
 const strip = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 const slug = s => strip(s).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
@@ -67,6 +69,9 @@ function parse() {
       if ((m = ln.match(/^- \*\*Mots-clés :\*\* (.*)/))) cur.kw = m[1].split(',').map(k => k.trim()).filter(k => k.length >= 2);
       else if ((m = ln.match(/^- \*\*Réponse :\*\* (.*)/))) cur.a = html(m[1]);
       else if ((m = ln.match(/^- \*\*Bouton :\*\* (.*?) → (\S+)/))) cur.btn = { l: m[1], h: m[2] };
+      else if ((m = ln.match(/^- \*\*Réponse connecté :\*\* (.*)/))) cur.ac = html(m[1]);
+      else if ((m = ln.match(/^- \*\*Bouton connecté :\*\* (.*?) → (\S+)/))) cur.btnc = { l: m[1], h: m[2] };
+      else if ((m = ln.match(/^- \*\*Perso :\*\* (.*)/))) { if (/^élève/i.test(m[1].trim())) cur.pe = 1; }
       else if ((m = ln.match(/^- \*\*Suite :\*\* (.*)/))) cur.suite = list(m[1]);
       else if ((m = ln.match(/^- \*\*Fait suite à :\*\* (.*)/))) cur.after = list(m[1]);
       else if ((m = ln.match(/^- \*\*Puce :\*\* (.*)/))) cur.chip = m[1].trim();
