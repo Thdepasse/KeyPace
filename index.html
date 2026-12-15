@@ -19544,6 +19544,13 @@ if(currentUser){
   setTimeout(()=>app.checkReminders(),900);
 }
 app.init();
+// Kiko (kiko.js, la mascotte-chatbot) se cache et se ferme pendant une frappe (leçon, test, examen), un jeu ou un jeu plein écran : il ne doit jamais gêner la saisie.
+window.KP_KIKO_BUSY=()=>{
+  const s=app.sess;
+  if(s&&!s.finished&&(s.started||s.cert))return true;
+  if(app.view==='games'&&app.activeGame)return true;
+  return document.body.classList.contains('sgr-open')||document.body.classList.contains('sfs-open');
+};
 {
   // Arrivée depuis un lien externe pointant vers une vue précise (?view=test|lessons|games|stats|home)
   const _vp=VIEW_FROM_PATH[normPath(location.pathname)]||new URLSearchParams(location.search).get('view');

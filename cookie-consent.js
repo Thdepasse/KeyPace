@@ -50,6 +50,25 @@
     document.head.appendChild(s);
   }
 
+  // Kiko, la mascotte-chatbot (kiko.js, kiko.css, kiko-kb.json). En test : il n'apparaît que pour qui l'active avec
+  // ?kiko=1 dans l'adresse (retenu sur cet appareil ; ?kiko=0 le retire). Pour l'ouvrir à tout le monde : KIKO_PUBLIC = true.
+  // Aucun cookie, aucun envoi : seul un réglage d'affichage est gardé dans le navigateur.
+  var KIKO_PUBLIC = false;
+  function loadKiko() {
+    if (window.__kikoReq) return;
+    var on = KIKO_PUBLIC;
+    try {
+      var m = /[?&]kiko=([01])(&|$)/.exec(location.search);
+      if (m) { if (m[1] === '1') localStorage.setItem('kiko', '1'); else localStorage.removeItem('kiko'); }
+      on = on || localStorage.getItem('kiko') === '1';
+    } catch (e) {}
+    if (!on) return;
+    window.__kikoReq = true;
+    var s = document.createElement('script');
+    s.src = '/kiko.js';
+    document.head.appendChild(s);
+  }
+
   function setChoice(choice) {
     try { localStorage.setItem(STORAGE_KEY, choice); } catch (e) {}
     if (choice === 'accepted') loadAnalytics();
@@ -117,6 +136,7 @@
 
   function init() {
     loadVercelAnalytics();
+    loadKiko();
     var choice = getChoice();
     if (choice === 'accepted') { loadAnalytics(); renderReopenButton(); }
     else if (choice === 'rejected') { renderReopenButton(); }
