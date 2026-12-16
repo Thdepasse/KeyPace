@@ -561,8 +561,8 @@
 
   // Titre et description des pages françaises (même texte que api/_page-routes.js, vérifié par un test) : la page les remet en place quand on passe d'une vue à l'autre.
   const META_FR = {
-    home: ['KeyPace France : apprendre à taper au clavier, du CE2 à la terminale', 'Parcours de dactylographie AZERTY classe par classe, du CE2 à la terminale, en lien avec le CRCN et Pix. Test de vitesse, jeux de frappe, gratuit pour commencer.'],
-    lessons: ['Programme de dactylographie par classe, du CE2 à la terminale | KeyPace', 'Choisis ton établissement et ta classe (public, privé sous contrat, CAP) et découvre les leçons et modules KeyPace conseillés, avec les jalons officiels du CRCN et de Pix.'],
+    home: ['KeyPace France : apprendre à taper, du CE2 à la terminale', 'Parcours de dactylographie AZERTY classe par classe, du CE2 à la terminale, en lien avec le CRCN et Pix. Test de vitesse, jeux de frappe, gratuit pour commencer.'],
+    lessons: ['Dactylographie par classe, du CE2 à la terminale | KeyPace', 'Choisis ton établissement et ta classe (public, privé sous contrat, CAP) et découvre les leçons et modules conseillés, avec les jalons du CRCN et de Pix.'],
   };
   const api = { COUNTRY, COUNTRIES, META_FR, BE, FR, sourcesFor, modulesFor, priorYears, getCountry, setCountry };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.KPProg = api;
