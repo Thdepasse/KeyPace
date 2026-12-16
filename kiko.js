@@ -31,7 +31,8 @@
      le remet en test (seulement avec ?kikoperso=1). */
   var PERSO_PUBLIC = true;
   var TEACHER = "Ton compte est un compte <b>enseignant ou établissement</b> : cette question concerne les comptes élèves. Ton suivi de classe est dans ton tableau de bord.";
-  var st = { asked: {}, busy: false, skip: false, cat: null, last: null, seeded: false, log: [] };
+  var st = { asked: {}, busy: false, skip: false, cat: null, last: null, lastQ: null, seeded: false, log: [] };
+  var who = null; /* le compte avec lequel la conversation en cours a commencé ('' = visiteur, null = pas encore de conversation) */
   var root, pk, panel, thread, chipsEl, input, seat;
 
   function persoOn() {
@@ -219,7 +220,7 @@
     st.busy = true; chipsEl.innerHTML = ''; addMe(text);
     await wait(250); think(true); await wait(700 + Math.random() * 400); think(false);
     var hit = id ? KBID[id] : find(text);
-    st.last = hit || null;
+    st.last = hit || null; st.lastQ = text;
     if (hit) { st.asked[hit.id] = 1; if (!hit.hide) st.cat = hit.cat; }
     var r = hit ? answerOf(hit) : fallbackFor(text);
     st.log.push({ r: 'me', h: esc(text) }, { r: 'bot', h: r.a, b: r.btn || null });
@@ -232,8 +233,9 @@
     var s = persoOn() && snap();
     return s && s.prenom ? GREET.replace('Salut !', 'Salut ' + esc(s.prenom) + ' !') : GREET;
   }
+  function curWho() { var s = persoOn() && snap(); return s && s.u ? s.u : ''; }
   async function greet() {
-    st.busy = true;
+    st.busy = true; who = curWho();
     var g = greeting();
     await botSay(g);
     st.log.push({ r: 'bot', h: g, b: null }); save();
@@ -242,18 +244,50 @@
 
   /* La conversation survit au changement de page (sessionStorage : elle disparaît à la fermeture de l'onglet) */
   function save() {
-    try { sessionStorage.setItem(STORE, JSON.stringify({ log: st.log.slice(-30), asked: st.asked, last: st.last && st.last.id, cat: st.cat })); } catch (e) { /* stockage indisponible : tant pis */ }
+    try { sessionStorage.setItem(STORE, JSON.stringify({ log: st.log.slice(-30), asked: st.asked, last: st.last && st.last.id, cat: st.cat, q: st.lastQ, u: who || '' })); } catch (e) { /* stockage indisponible : tant pis */ }
   }
   function restore() {
     var d; try { d = JSON.parse(sessionStorage.getItem(STORE) || 'null'); } catch (e) { d = null; }
     if (!d || !d.log || !d.log.length) return false;
-    st.log = d.log; st.asked = d.asked || {}; st.cat = d.cat || null; st.last = d.last && KBID[d.last] || null;
+    st.log = d.log; st.asked = d.asked || {}; st.cat = d.cat || null; st.last = d.last && KBID[d.last] || null; st.lastQ = d.q || null; who = d.u || '';
     d.log.forEach(function (m) {
       if (m.r === 'me') { var me = document.createElement('div'); me.className = 'kk-msg kk-me'; me.innerHTML = m.h; thread.insertBefore(me, chipsEl); }
       else { var b = document.createElement('div'); b.className = 'kk-msg kk-bot'; b.innerHTML = m.h + (m.b ? btnHtml(m.b) : ''); thread.insertBefore(b, chipsEl); }
     });
     chipsRender(nextChips()); thread.style.scrollBehavior = 'auto'; scrollEnd(); thread.style.scrollBehavior = '';
     return true;
+  }
+
+  /* Connexion ou déconnexion pendant que la conversation est ouverte : Kiko s'en aperçoit. À la connexion il le dit, remet ses questions
+     perso à disposition et répond à la dernière question sur le compte ; à la déconnexion ou au changement de compte, il repart de zéro. */
+  async function welcomeBack() {
+    st.busy = true; chipsEl.innerHTML = '';
+    var s = snap(), shown = isOpen();
+    var h = 'Ah, je vois que tu es connecté' + (s && s.prenom ? ', ' + esc(s.prenom) : '') + ' ! ' + (s && s.prof ? 'Je peux maintenant te renseigner sur ton compte.' : 'Je peux maintenant te répondre sur ta progression, ta vitesse ou ta prochaine leçon.');
+    Object.keys(st.asked).forEach(function (id) { if (KBID[id] && KBID[id].ac) delete st.asked[id]; });
+    var again = st.lastQ && find(st.lastQ); if (again && !again.ac) again = null;
+    st.log.push({ r: 'bot', h: h, b: null });
+    await botSay(h, null, !shown);
+    if (again) {
+      var r = answerOf(again); st.last = again; st.asked[again.id] = 1;
+      st.log.push({ r: 'bot', h: r.a, b: r.btn || null });
+      await botSay(r.a, r.btn, !shown);
+    } else st.last = null;
+    save(); chipsRender(nextChips()); st.busy = false;
+  }
+  function resetConv() {
+    Array.prototype.slice.call(thread.querySelectorAll('.kk-msg')).forEach(function (n) { n.remove(); });
+    chipsEl.innerHTML = '';
+    st.log = []; st.asked = {}; st.last = null; st.cat = null; st.lastQ = null; st.seeded = false; who = null;
+    try { sessionStorage.removeItem(STORE); } catch (e) { /* tant pis */ }
+    if (isOpen()) { st.seeded = true; greet(); }
+  }
+  function checkWho() {
+    if (who === null || !st.seeded || st.busy || !KB) return;
+    var w = curWho();
+    if (w === who) return;
+    var prev = who; who = w;
+    if (w && !prev) welcomeBack(); else resetConv();
   }
 
   async function open() {
@@ -264,8 +298,8 @@
     if (!st.seeded) {
       st.seeded = true;
       if (!ok) { await wait(900); await botSay(LOADFAIL); st.seeded = false; return; }
-      if (!restore()) setTimeout(function () { if (isOpen()) greet(); }, 950);
-    } else if (ok && !st.busy) chipsRender(nextChips());
+      if (restore()) checkWho(); else setTimeout(function () { if (isOpen()) greet(); }, 950);
+    } else if (ok && !st.busy) { checkWho(); if (!st.busy) chipsRender(nextChips()); }
     setTimeout(function () { if (isOpen() && !matchMedia('(pointer:coarse)').matches) input.focus({ preventScroll: true }); }, 1100);
   }
   function close(giveFocus) {
@@ -329,7 +363,7 @@
       root.classList.toggle('kk-away', away);
       if (away && isOpen()) close(false);
     }
-    lift();
+    lift(); checkWho();
   }
 
   function start() {
