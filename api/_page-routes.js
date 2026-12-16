@@ -2,7 +2,7 @@
 module.exports = {
   "test": {
     "path": "/test-frappe-en-ligne",
-    "title": "Test de frappe : lance le test et vois tes mots par minute | KeyPace",
+    "title": "Test de frappe : ta vitesse en mots par minute | KeyPace",
     "description": "Tape la phrase, découvre ta vitesse en mots par minute, ta précision et ton badge. L'outil de test de frappe KeyPace, sur clavier AZERTY.",
     "ogTitle": "Test de frappe KeyPace : ta vitesse en mots par minute",
     "ogDescription": "Tape la phrase et découvre ta vitesse, ta précision et ton badge.",
@@ -59,7 +59,7 @@ module.exports = {
   },
   "testtime": {
     "path": "/test-dactylographie-chronometre",
-    "title": "Test de frappe chronométré en ligne : 30 s, 1, 3, 5 ou 10 min | KeyPace",
+    "title": "Test de frappe chronométré : 30 s à 10 min | KeyPace",
     "description": "Mesure ta vitesse de frappe et ta précision sur 30 secondes, 1, 3, 5 ou 10 minutes. Test chronométré gratuit sur clavier AZERTY, directement dans le navigateur.",
     "ogTitle": "Test de frappe chronométré gratuit (30 s à 10 min)",
     "ogDescription": "Mesure ta vitesse en mots par minute et ta précision sur 30 secondes, 1, 3, 5 ou 10 minutes.",
@@ -106,7 +106,7 @@ module.exports = {
   "en-test": {
     "path": "/en/typing-test",
     "lang": "en",
-    "title": "Typing test: type the sentence and see your words per minute | KeyPace",
+    "title": "Typing test: see your words per minute | KeyPace",
     "description": "Type the sentence and find out your speed in words per minute, your accuracy and your badge. Free typing test by KeyPace.",
     "index": true,
     "alternates": {"en-GB": "/en/typing-test", "nl-BE": "/nl/typtest", "fr-BE": "/test-frappe-en-ligne", "fr-FR": "/test-frappe-en-ligne", "x-default": "/test-frappe-en-ligne"},
@@ -240,7 +240,7 @@ module.exports = {
   },
   "fr-home": {
     "path": "/fr",
-    "title": "KeyPace France : apprendre à taper au clavier, du CE2 à la terminale",
+    "title": "KeyPace France : apprendre à taper, du CE2 à la terminale",
     "description": "Parcours de dactylographie AZERTY classe par classe, du CE2 à la terminale, en lien avec le CRCN et Pix. Test de vitesse, jeux de frappe, gratuit pour commencer.",
     "ogTitle": "KeyPace France : apprendre à taper, du CE2 à la terminale",
     "ogDescription": "Un parcours de dactylographie par classe, en lien avec le CRCN et Pix.",
@@ -253,8 +253,8 @@ module.exports = {
   },
   "fr-lessons": {
     "path": "/fr/cours-dactylo-en-ligne",
-    "title": "Programme de dactylographie par classe, du CE2 à la terminale | KeyPace",
-    "description": "Choisis ton établissement et ta classe (public, privé sous contrat, CAP) et découvre les leçons et modules KeyPace conseillés, avec les jalons officiels du CRCN et de Pix.",
+    "title": "Dactylographie par classe, du CE2 à la terminale | KeyPace",
+    "description": "Choisis ton établissement et ta classe (public, privé sous contrat, CAP) et découvre les leçons et modules conseillés, avec les jalons du CRCN et de Pix.",
     "ogTitle": "Le programme de dactylographie par classe | KeyPace France",
     "ogDescription": "Leçons et jalons officiels, du CE2 à la terminale.",
     "ogType": "website",
