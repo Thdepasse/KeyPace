@@ -1,0 +1,36 @@
+# Contrôle automatique des PR et de main (GitHub Actions).
+#
+# À créer dans GitHub (interface web) sous .github/workflows/ci.yml : le jeton d'accès utilisé
+# pour pousser n'a pas le droit « workflow », et .gitignore exclut ce dossier. Cette copie dans
+# docs/ sert de référence versionnée. Pour la mettre à jour : modifier ce fichier, puis coller
+# le même contenu dans GitHub.
+#
+# Il lance les mêmes contrôles que « npm run gates -- --no-browser » en local : tests de l'API
+# (G0), compilation de index.html (P1), fonctions Vercel (P2), rewrites (P3), poids (P4),
+# zones sensibles (P5), SQL (P6), secrets (P7), interface FR/EN/NL (I1), claviers, etc.
+# Le test navigateur (B1) n'est pas lancé ici : il demande un navigateur.
+# Pour bloquer la fusion d'une PR dont ce contrôle est rouge : réglages du dépôt, Branches,
+# règle sur main, « Require status checks to pass », puis choisir « gates ».
+
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  gates:
+    name: gates
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0        # les gates comparent à origin/main (P5, P7)
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Gates avant déploiement (sans navigateur)
+        run: npm run gates -- --no-browser
