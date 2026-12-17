@@ -1,20 +1,5 @@
 // Généré à partir des anciennes pages vitrine : métadonnées servies par api/page.js pour chaque adresse de l'appli.
 module.exports = {
-  "test": {
-    "path": "/test-frappe-en-ligne",
-    "title": "Test de frappe : ta vitesse en mots par minute | KeyPace",
-    "description": "Tape la phrase, découvre ta vitesse en mots par minute, ta précision et ton badge. L'outil de test de frappe KeyPace, sur clavier AZERTY.",
-    "ogTitle": "Test de frappe KeyPace : ta vitesse en mots par minute",
-    "ogDescription": "Tape la phrase et découvre ta vitesse, ta précision et ton badge.",
-    "twTitle": "Test de frappe KeyPace : ta vitesse en mots par minute",
-    "twDescription": "Tape la phrase et découvre ta vitesse, ta précision et ton badge.",
-    "ogType": "website",
-    "index": true,
-    "alternates": {"fr-BE": "/test-frappe-en-ligne", "fr-FR": "/test-frappe-en-ligne", "fr": "/test-frappe-en-ligne", "en-GB": "/en/typing-test", "nl-BE": "/nl/typtest", "x-default": "/test-frappe-en-ligne"},
-    "jsonld": [
-      "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"name\": \"Accueil\",\n      \"item\": \"https://keypace.be/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"name\": \"Test de frappe\",\n      \"item\": \"https://keypace.be/test-frappe-en-ligne\"\n    }\n  ]\n}"
-    ]
-  },
   "lessons": {
     "path": "/cours-dactylo-en-ligne",
     "alternates": {"fr-BE": "/cours-dactylo-en-ligne", "fr-FR": "/fr/cours-dactylo-en-ligne", "en-GB": "/en/typing-lessons", "nl-BE": "/nl/typlessen", "x-default": "/cours-dactylo-en-ligne"},
@@ -47,31 +32,19 @@ module.exports = {
   },
   "testchoix": {
     "path": "/test",
-    "title": "Choisis ton test de frappe : une phrase ou un chrono | KeyPace",
-    "description": "Une phrase à recopier ou un test chronométré de 30 secondes à 10 minutes : choisis le test de frappe qui te convient et découvre ta vitesse et ta précision.",
-    "ogTitle": "Choisis ton test de frappe KeyPace",
+    "title": "Test de frappe en ligne : une phrase ou un chrono | KeyPace",
+    "description": "Test de frappe gratuit : recopie une phrase ou lance un test chronométré de 30 s à 10 min. Vitesse en mots par minute et précision, sur clavier AZERTY.",
+    "ogTitle": "Test de frappe KeyPace : une phrase ou un chrono",
     "ogDescription": "Une phrase à recopier ou un test chronométré : découvre ta vitesse et ta précision.",
-    "twTitle": "Choisis ton test de frappe KeyPace",
+    "twTitle": "Test de frappe KeyPace : une phrase ou un chrono",
     "twDescription": "Une phrase à recopier ou un test chronométré : découvre ta vitesse et ta précision.",
     "ogType": "website",
-    "index": false,
-    "jsonld": []
-  },
-  "testtime": {
-    "path": "/test-dactylographie-chronometre",
-    "title": "Test de frappe chronométré : 30 s à 10 min | KeyPace",
-    "description": "Mesure ta vitesse de frappe et ta précision sur 30 secondes, 1, 3, 5 ou 10 minutes. Test chronométré gratuit sur clavier AZERTY, directement dans le navigateur.",
-    "ogTitle": "Test de frappe chronométré gratuit (30 s à 10 min)",
-    "ogDescription": "Mesure ta vitesse en mots par minute et ta précision sur 30 secondes, 1, 3, 5 ou 10 minutes.",
-    "twTitle": "Test de frappe chronométré gratuit (30 s à 10 min)",
-    "twDescription": "Vitesse et précision sur 30 secondes, 1, 3, 5 ou 10 minutes, sur clavier AZERTY.",
-    "ogType": "article",
     "index": true,
-    "alternates": {"fr-BE": "/test-dactylographie-chronometre", "fr-FR": "/test-dactylographie-chronometre", "fr": "/test-dactylographie-chronometre", "en-GB": "/en/timed-typing-test", "nl-BE": "/nl/typtest-tijd", "x-default": "/test-dactylographie-chronometre"},
     "jsonld": [
-      "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"name\": \"Accueil\",\n      \"item\": \"https://keypace.be/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"name\": \"Test de frappe chronométré\",\n      \"item\": \"https://keypace.be/test-dactylographie-chronometre\"\n    }\n  ]\n}",
+      "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"name\": \"Accueil\",\n      \"item\": \"https://keypace.be/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"name\": \"Test de frappe\",\n      \"item\": \"https://keypace.be/test\"\n    }\n  ]\n}",
       "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"FAQPage\",\n  \"mainEntity\": [\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Quelle durée choisir pour mon test de frappe ?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Pour une première mesure, 30 secondes ou 1 minute suffisent. Pour vérifier que ton rythme tient dans la durée, choisis 3, 5 ou 10 minutes : plus le test est long, plus le résultat reflète ta vitesse réelle et ta régularité.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Pourquoi ma vitesse baisse-t-elle sur un test long ?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Sur plusieurs minutes, la concentration et la fatigue des mains jouent un rôle. C'est pour cela que KeyPace affiche la vitesse tranche par tranche : tu vois où ton rythme se maintient et où il flanche.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Le test chronométré est-il gratuit ?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Oui. Sans compte, tu peux faire le test de 30 secondes une fois par jour. Un compte gratuit débloque les durées de 1, 3, 5 et 10 minutes, sans limite, et enregistre tes records.\"\n      }\n    }\n  ]\n}"
-    ]
+    ],
+    "alternates": {"fr-BE": "/test", "fr-FR": "/test", "fr": "/test", "en-GB": "/en/typing-tests", "nl-BE": "/nl/typtesten", "x-default": "/test"}
   },
   "home": {
     "path": "/accueil",
@@ -103,31 +76,13 @@ module.exports = {
     "alternates": {"en-GB": "/en", "nl-BE": "/nl", "fr-BE": "/", "fr-FR": "/fr", "x-default": "/"},
     "jsonld": []
   },
-  "en-test": {
-    "path": "/en/typing-test",
-    "lang": "en",
-    "title": "Typing test: see your words per minute | KeyPace",
-    "description": "Type the sentence and find out your speed in words per minute, your accuracy and your badge. Free typing test by KeyPace.",
-    "index": true,
-    "alternates": {"en-GB": "/en/typing-test", "nl-BE": "/nl/typtest", "fr-BE": "/test-frappe-en-ligne", "fr-FR": "/test-frappe-en-ligne", "x-default": "/test-frappe-en-ligne"},
-    "jsonld": []
-  },
-  "en-testtime": {
-    "path": "/en/timed-typing-test",
-    "lang": "en",
-    "title": "Timed typing test online: 30 s, 1, 3, 5 or 10 min | KeyPace",
-    "description": "Measure your typing speed and accuracy over 30 seconds, 1, 3, 5 or 10 minutes. Free timed typing test in your browser.",
-    "index": true,
-    "alternates": {"en-GB": "/en/timed-typing-test", "nl-BE": "/nl/typtest-tijd", "fr-BE": "/test-dactylographie-chronometre", "fr-FR": "/test-dactylographie-chronometre", "x-default": "/test-dactylographie-chronometre"},
-    "jsonld": []
-  },
   "en-testchoix": {
     "path": "/en/typing-tests",
     "lang": "en",
     "title": "Choose your typing test: one sentence or a timer | KeyPace",
     "description": "A sentence to copy or a timed test from 30 seconds to 10 minutes: choose the typing test that suits you.",
-    "index": false,
-    "alternates": {"en-GB": "/en/typing-tests"},
+    "index": true,
+    "alternates": {"en-GB": "/en/typing-tests", "nl-BE": "/nl/typtesten", "fr-BE": "/test", "fr-FR": "/test", "x-default": "/test"},
     "jsonld": []
   },
   "en-lessons": {
@@ -175,31 +130,13 @@ module.exports = {
     "alternates": {"en-GB": "/en", "nl-BE": "/nl", "fr-BE": "/", "fr-FR": "/fr", "x-default": "/"},
     "jsonld": []
   },
-  "nl-test": {
-    "path": "/nl/typtest",
-    "lang": "nl",
-    "title": "Typtest: tik de zin en zie je woorden per minuut | KeyPace",
-    "description": "Tik de zin en ontdek je snelheid in woorden per minuut, je nauwkeurigheid en je badge. Gratis typtest van KeyPace.",
-    "index": true,
-    "alternates": {"en-GB": "/en/typing-test", "nl-BE": "/nl/typtest", "fr-BE": "/test-frappe-en-ligne", "fr-FR": "/test-frappe-en-ligne", "x-default": "/test-frappe-en-ligne"},
-    "jsonld": []
-  },
-  "nl-testtime": {
-    "path": "/nl/typtest-tijd",
-    "lang": "nl",
-    "title": "Typtest op tijd: 30 s, 1, 3, 5 of 10 min | KeyPace",
-    "description": "Meet je typsnelheid en nauwkeurigheid in 30 seconden, 1, 3, 5 of 10 minuten. Gratis typtest op tijd in je browser.",
-    "index": true,
-    "alternates": {"en-GB": "/en/timed-typing-test", "nl-BE": "/nl/typtest-tijd", "fr-BE": "/test-dactylographie-chronometre", "fr-FR": "/test-dactylographie-chronometre", "x-default": "/test-dactylographie-chronometre"},
-    "jsonld": []
-  },
   "nl-testchoix": {
     "path": "/nl/typtesten",
     "lang": "nl",
     "title": "Kies je typtest: een zin of een timer | KeyPace",
     "description": "Een zin overtypen of een test op tijd van 30 seconden tot 10 minuten: kies de typtest die bij je past.",
-    "index": false,
-    "alternates": {"nl-BE": "/nl/typtesten"},
+    "index": true,
+    "alternates": {"en-GB": "/en/typing-tests", "nl-BE": "/nl/typtesten", "fr-BE": "/test", "fr-FR": "/test", "x-default": "/test"},
     "jsonld": []
   },
   "nl-lessons": {

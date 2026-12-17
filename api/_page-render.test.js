@@ -40,7 +40,7 @@ test('hreflang : la France et la Belgique se déclarent mutuellement (accueil et
 });
 
 test('Les pages belges sans équivalent français gardent leur hreflang d\'origine (leur propre adresse), plus leur page /en', () => {
-  for (const key of ['test', 'games', 'testtime']) {
+  for (const key of ['games']) {
     const h = hreflangs(render(html, key));
     for (const [l, v] of Object.entries(h)) assert.strictEqual(v, l === 'en-GB' ? BASE + ROUTES['en-' + key].path : l === 'nl-BE' ? BASE + ROUTES['nl-' + key].path : BASE + ROUTES[key].path, key + ' ' + l); // seul équivalent : la page /en
   }

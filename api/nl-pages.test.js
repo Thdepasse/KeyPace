@@ -9,16 +9,16 @@ const root = path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const BASE = 'https://keypace.be';
 const NL = Object.keys(ROUTES).filter((k) => k.startsWith('nl-'));
-const VIEW_OF = { 'nl-home': 'home', 'nl-test': 'test', 'nl-testtime': 'testtime', 'nl-testchoix': 'testchoix', 'nl-lessons': 'lessons', 'nl-games': 'games', 'nl-stats': 'stats', 'nl-classes': 'classes' };
+const VIEW_OF = { 'nl-home': 'home', 'nl-testchoix': 'testchoix', 'nl-lessons': 'lessons', 'nl-games': 'games', 'nl-stats': 'stats', 'nl-classes': 'classes' };
 
-test('huit pages /nl, toutes en néerlandais, titres et descriptions de longueur raisonnable et distincts', () => {
+test('six pages /nl, toutes en néerlandais, titres et descriptions de longueur raisonnable et distincts', () => {
   assert.deepStrictEqual(NL.sort(), Object.keys(VIEW_OF).sort());
   const titles = new Set(); const descs = new Set();
   for (const k of NL) { const r = ROUTES[k]; assert.match(r.path, /^\/nl(\/[a-z-]+)?$/); assert.strictEqual(r.lang, 'nl'); assert.ok(r.title.length <= 75, k + ' : titre trop long'); assert.ok(r.description.length <= 200, k + ' : description trop longue'); assert.ok(!/—/.test(JSON.stringify(r)), k); titles.add(r.title); descs.add(r.description); }
   assert.strictEqual(titles.size, NL.length); assert.strictEqual(descs.size, NL.length);
 });
-const INDEXED = { 'nl-home': ['/', '/fr', '/en'], 'nl-test': ['/test-frappe-en-ligne', '/test-frappe-en-ligne', '/en/typing-test'], 'nl-testtime': ['/test-dactylographie-chronometre', '/test-dactylographie-chronometre', '/en/timed-typing-test'], 'nl-lessons': ['/cours-dactylo-en-ligne', '/fr/cours-dactylo-en-ligne', '/en/typing-lessons'], 'nl-games': ['/jeux-dactylo-en-ligne', '/jeux-dactylo-en-ligne', '/en/typing-games'] };
-test('indexées (2026-11-12) : accueil, tests, cours et jeux ; choix du test, progrès et classe restent noindex comme leurs équivalents', () => {
+const INDEXED = { 'nl-home': ['/', '/fr', '/en'], 'nl-testchoix': ['/test', '/test', '/en/typing-tests'], 'nl-lessons': ['/cours-dactylo-en-ligne', '/fr/cours-dactylo-en-ligne', '/en/typing-lessons'], 'nl-games': ['/jeux-dactylo-en-ligne', '/jeux-dactylo-en-ligne', '/en/typing-games'] };
+test('indexées (2026-11-12) : accueil, test, cours et jeux ; progrès et classe restent noindex comme leurs équivalents', () => {
   for (const k of NL) {
     const out = render(html, k);
     if (INDEXED[k]) { assert.strictEqual(ROUTES[k].index, true, k); assert.match(out, /<meta name="robots" content="index, follow, max-image-preview:large">/, k); }
@@ -26,7 +26,7 @@ test('indexées (2026-11-12) : accueil, tests, cours et jeux ; choix du test, pr
   }
 });
 test('hreflang réciproque : chaque page /nl indexée cite le français, l\'anglais et elle-même ; chacune de ces pages la cite en retour', () => {
-  const FR_OF = { 'nl-home': 'fr-home', 'nl-test': 'test', 'nl-testtime': 'testtime', 'nl-lessons': 'lessons', 'nl-games': 'games' };
+  const FR_OF = { 'nl-home': 'fr-home', 'nl-testchoix': 'testchoix', 'nl-lessons': 'lessons', 'nl-games': 'games' };
   for (const [k, [be, frfr, en]] of Object.entries(INDEXED)) {
     const nl = ROUTES[k].path; const alt = ROUTES[k].alternates;
     assert.deepStrictEqual([alt['nl-BE'], alt['fr-BE'], alt['fr-FR'], alt['en-GB'], alt['x-default']], [nl, be, frfr, en, be], k);
@@ -62,5 +62,5 @@ test('plan du site : les pages /nl indexées y sont avec leurs hreflang, les aut
   for (const [k, [be]] of Object.entries(INDEXED)) { const blk = new RegExp(`<loc>${BASE}${be}</loc>[\\s\\S]*?</url>`).exec(sm)[0]; assert.ok(blk.includes(`hreflang="nl-BE" href="${BASE}${ROUTES[k].path}"`), be + ' ne cite pas ' + ROUTES[k].path); }
 });
 test('les pages /nl ont leur texte de référencement néerlandais (accueil, test, cours, jeux)', () => {
-  for (const k of ['nl-home', 'nl-test', 'nl-lessons', 'nl-games']) assert.ok(html.includes(`<div class="seo-sec" data-route="${k}" hidden>`), k);
+  for (const k of ['nl-home', 'nl-testchoix', 'nl-lessons', 'nl-games']) assert.ok(html.includes(`<div class="seo-sec" data-route="${k}" hidden>`), k);
 });
