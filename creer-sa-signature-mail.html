@@ -5,7 +5,7 @@
 <script src="/cookie-consent.js" defer></script>
 <script src="/field-focus-guard.js" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Créer sa signature de mail : cours interactif gratuit | KeyPace</title>
+<title>Créer sa signature de mail : cours interactif | KeyPace</title>
 <meta name="description" content="Apprends ce qu'on met dans une signature de mail, crée la tienne avec le logo de ton école et ta classe, puis installe-la dans Smartschool, Outlook ou Gmail.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://keypace.be/cours/creer-sa-signature-mail">
@@ -624,6 +624,7 @@ a.src:hover{filter:brightness(.95)}
 .pl-path li::before{content:counter(pp);display:inline-block;min-width:18px;height:18px;line-height:18px;text-align:center;border-radius:50%;background:var(--mod-d);color:#fff;font-size:11.5px;font-weight:800;margin-right:6px}
 .pl-path li:not(:last-child)::after{content:" ›";color:var(--muted);margin-left:6px}
 .pl-path li.cur{border-color:var(--mod-d);font-weight:700}
+.m-prog{max-width:760px;margin:0 auto;padding:0 24px 80px}.m-prog h2{font-size:24px;font-weight:800;margin-bottom:10px}.m-prog>p{color:var(--body);line-height:1.6;margin-bottom:18px}.m-prog ol{list-style:none;counter-reset:p;display:grid;gap:12px;margin:0;padding:0}.m-prog li{counter-increment:p;background:#fff;border:1px solid var(--border);border-radius:16px;padding:16px 18px 16px 58px;position:relative;color:var(--body);line-height:1.5;font-size:15px}.m-prog li::before{content:counter(p);position:absolute;left:16px;top:16px;width:28px;height:28px;border-radius:50%;background:var(--mod-soft);color:var(--mod-d);font-weight:800;display:grid;place-items:center;font-size:14px}.m-prog li strong{display:block;color:var(--txt);font-family:'Bricolage Grotesque',sans-serif;font-size:17px;margin-bottom:2px}.m-prog .note{margin-top:16px;font-size:14px;color:var(--muted)}
 </style>
 <link rel="stylesheet" href="/site-nav.css">
 </head>
@@ -671,11 +672,23 @@ a.src:hover{filter:brightness(.95)}
   var s = null; try { s = JSON.parse(localStorage.getItem('klak_session')); } catch (e) {}
   if (!s || !s.token){ block('Connecte-toi pour accéder à ce module', 'Les modules sont réservés aux comptes Expert. Connecte-toi ou crée un compte depuis la page Cours.', 'Se connecter', '/?view=lessons'); return; }
   fetch('/api/track?m=' + KEY, { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify({ token:s.token }) })
-    .then(function(r){ if (r.ok) return r.text().then(function(code){ box.remove(); var el = document.createElement('script'); el.text = code; document.body.appendChild(el); });
+    .then(function(r){ if (r.ok) return r.text().then(function(code){ box.remove(); var pg = document.getElementById('prog'); if (pg) pg.remove(); var el = document.createElement('script'); el.text = code; document.body.appendChild(el); });
       return r.json().catch(function(){ return {}; }).then(function(j){ if (r.status === 403) block('Ce module est réservé aux comptes Expert', 'Passe à Expert pour accéder à tous les modules : mail, CV et les suivants.', 'Voir les offres', '/?view=lessons'); else block('Reconnecte-toi', 'Ta session a expiré. Reconnecte-toi pour continuer.', 'Se connecter', '/?view=lessons'); }); })
     .catch(function(){ block('Chargement impossible', 'Vérifie ta connexion puis réessaie.', 'Réessayer', location.pathname); });
 })();
 </script>
+<section class="m-prog" id="prog">
+  <h2>Au programme du module « Créer sa signature de mail »</h2>
+  <p>Ce module interactif t'apprend à écrire une signature utile et lisible : à quoi elle sert, ce qu'on y met, comment la soigner, puis tu crées la tienne et tu la télécharges.</p>
+  <ol>
+    <li><strong>À quoi sert une signature</strong>Ne rien oublier, rester structuré, s'adapter. Pourquoi la signature est facultative, pourquoi le texte suffit, et pourquoi les images pèsent sur l'e-mail.</li>
+    <li><strong>Que mettre dans une signature</strong>Nom, classe, école, contact : les informations utiles, et celles à laisser de côté.</li>
+    <li><strong>Une signature qui se lit bien</strong>Longueur, police, couleur, poids des images : ce qui rend une signature agréable à lire sur tous les écrans.</li>
+    <li><strong>Crée ta signature</strong>Remplis tes informations, ajoute le logo de ton école et une photo si tu veux, et vois ta signature se construire. Puis télécharge-la en image ou en PDF.</li>
+  </ol>
+  <p class="note">Les modules sont réservés aux comptes Expert. Les 10 premières leçons de dactylographie et le test de vitesse restent gratuits : <a href="/cours-dactylographie">découvrir les cours</a>.</p>
+</section>
+
 <footer id="site-footer"></footer>
 </body>
 </html>

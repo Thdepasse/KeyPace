@@ -5,7 +5,7 @@
 <script src="/cookie-consent.js" defer></script>
 <script src="/field-focus-guard.js" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Créer une adresse mail, Cc et Cci : cours gratuit | KeyPace</title>
+<title>Créer une adresse mail, Cc et Cci : le cours | KeyPace</title>
 <meta name="description" content="Crée et choisis ton adresse mail, utilise À, Cc et Cci, réponds, réponds à tous ou transfère. Mises en situation, quiz et écrans Outlook, Gmail et Zimbra.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://keypace.be/cours/creer-une-adresse-mail">
@@ -592,6 +592,7 @@ a.src:hover{filter:brightness(.95)}
 .svc-card{display:flex;gap:12px;align-items:center;background:var(--mod-soft);border-radius:14px;padding:10px 14px}.svc-card b{display:block;font-family:'Bricolage Grotesque',sans-serif}.svc-card small{color:var(--body);font-size:13.5px}
 .svc-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.svc-row span{display:flex;align-items:center;gap:7px;border:1.5px solid var(--border);border-radius:10px;padding:4px 8px;background:#FCFBF9;min-width:0}.svc-row i{font-style:normal;font-size:11.5px;font-family:'JetBrains Mono',monospace;overflow-wrap:anywhere}.svc-cap{font-size:12px;color:var(--muted);margin-top:6px}
 .sim-tabs button{display:inline-flex;align-items:center;gap:8px}.pf-top b{display:inline-flex;align-items:center;gap:8px}.pf-top .svc{background:#fff}.sim-tabs button.on .svc{background:#fff;padding:1.5px;box-sizing:content-box}
+.m-prog{max-width:760px;margin:0 auto;padding:0 24px 80px}.m-prog h2{font-size:24px;font-weight:800;margin-bottom:10px}.m-prog>p{color:var(--body);line-height:1.6;margin-bottom:18px}.m-prog ol{list-style:none;counter-reset:p;display:grid;gap:12px;margin:0;padding:0}.m-prog li{counter-increment:p;background:#fff;border:1px solid var(--border);border-radius:16px;padding:16px 18px 16px 58px;position:relative;color:var(--body);line-height:1.5;font-size:15px}.m-prog li::before{content:counter(p);position:absolute;left:16px;top:16px;width:28px;height:28px;border-radius:50%;background:var(--mod-soft);color:var(--mod-d);font-weight:800;display:grid;place-items:center;font-size:14px}.m-prog li strong{display:block;color:var(--txt);font-family:'Bricolage Grotesque',sans-serif;font-size:17px;margin-bottom:2px}.m-prog .note{margin-top:16px;font-size:14px;color:var(--muted)}
 </style>
 <link rel="stylesheet" href="/site-nav.css">
 </head>
@@ -639,11 +640,22 @@ a.src:hover{filter:brightness(.95)}
   var s = null; try { s = JSON.parse(localStorage.getItem('klak_session')); } catch (e) {}
   if (!s || !s.token){ block('Connecte-toi pour accéder à ce module', 'Les modules sont réservés aux comptes Expert. Connecte-toi ou crée un compte depuis la page Cours.', 'Se connecter', '/?view=lessons'); return; }
   fetch('/api/track?m=' + KEY, { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify({ token:s.token }) })
-    .then(function(r){ if (r.ok) return r.text().then(function(code){ box.remove(); var el = document.createElement('script'); el.text = code; document.body.appendChild(el); });
+    .then(function(r){ if (r.ok) return r.text().then(function(code){ box.remove(); var pg = document.getElementById('prog'); if (pg) pg.remove(); var el = document.createElement('script'); el.text = code; document.body.appendChild(el); });
       return r.json().catch(function(){ return {}; }).then(function(j){ if (r.status === 403) block('Ce module est réservé aux comptes Expert', 'Passe à Expert pour accéder à tous les modules : mail, CV et les suivants.', 'Voir les offres', '/?view=lessons'); else block('Reconnecte-toi', 'Ta session a expiré. Reconnecte-toi pour continuer.', 'Se connecter', '/?view=lessons'); }); })
     .catch(function(){ block('Chargement impossible', 'Vérifie ta connexion puis réessaie.', 'Réessayer', location.pathname); });
 })();
 </script>
+<section class="m-prog" id="prog">
+  <h2>Au programme du module « Adresse mail, Cc et Cci »</h2>
+  <p>Ce module interactif t'apprend à choisir ton adresse mail et à t'en servir sans erreur : les morceaux d'une adresse, la différence entre À, Cc et Cci, et les trois boutons Répondre, Répondre à tous et Transférer, puis un quiz.</p>
+  <ol>
+    <li><strong>Comprendre et choisir son adresse</strong>Les morceaux d'une adresse mail, comment la choisir et la créer. Fais défiler : chaque étape allume la zone correspondante.</li>
+    <li><strong>À, Cc et Cci</strong>Qui reçoit quoi, qui voit quelles adresses. Puis place toi-même les destinataires dans trois situations.</li>
+    <li><strong>Répondre, répondre à tous, transférer</strong>Trois boutons, trois effets. Décide lequel utiliser dans cinq situations, et vois qui reçoit ton message.</li>
+  </ol>
+  <p class="note">Les modules sont réservés aux comptes Expert. Les 10 premières leçons de dactylographie et le test de vitesse restent gratuits : <a href="/cours-dactylographie">découvrir les cours</a>.</p>
+</section>
+
 <footer id="site-footer"></footer>
 </body>
 </html>

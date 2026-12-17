@@ -5,7 +5,7 @@
 <script src="/cookie-consent.js" defer></script>
 <script src="/field-focus-guard.js" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Les raccourcis clavier : cours interactif gratuit | KeyPace</title>
+<title>Les raccourcis clavier : cours interactif | KeyPace</title>
 <meta name="description" content="Copier, coller, annuler, enregistrer, onglets : apprends les raccourcis clavier de base pour Windows et Mac, avec des exercices où tu fais le geste pour de vrai.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://keypace.be/cours/les-raccourcis-clavier">
@@ -615,6 +615,7 @@ kbd{display:inline-block;min-width:30px;padding:3px 9px;text-align:center;font-f
 .fx{margin-top:8px;font-size:15px;color:var(--body)}
 .trn-hint{font-size:14px;color:var(--muted);margin:6px 0 10px}.trn-pad{padding:22px;border:2px dashed var(--mod);border-radius:14px;text-align:center;color:var(--mod-d);font-weight:700;background:var(--mod-soft)}.trn-pad:focus{outline:none;box-shadow:0 0 0 3px var(--mod-tint)}
 @media (max-width:640px){.scr-cmp{grid-template-columns:1fr}}
+.m-prog{max-width:760px;margin:0 auto;padding:0 24px 80px}.m-prog h2{font-size:24px;font-weight:800;margin-bottom:10px}.m-prog>p{color:var(--body);line-height:1.6;margin-bottom:18px}.m-prog ol{list-style:none;counter-reset:p;display:grid;gap:12px;margin:0;padding:0}.m-prog li{counter-increment:p;background:#fff;border:1px solid var(--border);border-radius:16px;padding:16px 18px 16px 58px;position:relative;color:var(--body);line-height:1.5;font-size:15px}.m-prog li::before{content:counter(p);position:absolute;left:16px;top:16px;width:28px;height:28px;border-radius:50%;background:var(--mod-soft);color:var(--mod-d);font-weight:800;display:grid;place-items:center;font-size:14px}.m-prog li strong{display:block;color:var(--txt);font-family:'Bricolage Grotesque',sans-serif;font-size:17px;margin-bottom:2px}.m-prog .note{margin-top:16px;font-size:14px;color:var(--muted)}
 </style>
 <link rel="stylesheet" href="/site-nav.css">
 </head>
@@ -662,11 +663,24 @@ kbd{display:inline-block;min-width:30px;padding:3px 9px;text-align:center;font-f
   var s = null; try { s = JSON.parse(localStorage.getItem('klak_session')); } catch (e) {}
   if (!s || !s.token){ block('Connecte-toi pour accéder à ce module', 'Les modules sont réservés aux comptes Expert. Connecte-toi ou crée un compte depuis la page Cours.', 'Se connecter', '/?view=lessons'); return; }
   fetch('/api/track?m=' + KEY, { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify({ token:s.token }) })
-    .then(function(r){ if (r.ok) return r.text().then(function(code){ box.remove(); var el = document.createElement('script'); el.text = code; document.body.appendChild(el); });
+    .then(function(r){ if (r.ok) return r.text().then(function(code){ box.remove(); var pg = document.getElementById('prog'); if (pg) pg.remove(); var el = document.createElement('script'); el.text = code; document.body.appendChild(el); });
       return r.json().catch(function(){ return {}; }).then(function(j){ if (r.status === 403) block('Ce module est réservé aux comptes Expert', 'Passe à Expert pour accéder à tous les modules : mail, CV et les suivants.', 'Voir les offres', '/?view=lessons'); else block('Reconnecte-toi', 'Ta session a expiré. Reconnecte-toi pour continuer.', 'Se connecter', '/?view=lessons'); }); })
     .catch(function(){ block('Chargement impossible', 'Vérifie ta connexion puis réessaie.', 'Réessayer', location.pathname); });
 })();
 </script>
+<section class="m-prog" id="prog">
+  <h2>Au programme du module « Les raccourcis clavier »</h2>
+  <p>Ce module interactif t'apprend les raccourcis clavier qui évitent de tout retaper et de lâcher le clavier, avec les touches Windows et Mac, puis dix missions pour t'entraîner.</p>
+  <ol>
+    <li><strong>Copier, couper, coller</strong>Les trois gestes de base qui évitent de tout retaper : copier, couper et coller. Puis essaie-les pour de vrai dans un petit texte.</li>
+    <li><strong>Sélectionner et annuler</strong>Tout sélectionner, ajuster la sélection au clavier, et surtout annuler une erreur d'un seul geste.</li>
+    <li><strong>Mettre en forme, enregistrer, chercher, imprimer</strong>Gras, italique, souligné, puis enregistrer, rechercher un mot et imprimer.</li>
+    <li><strong>Onglets et fenêtres</strong>Ouvrir, fermer, rouvrir un onglet, passer d'une page ou d'un programme à l'autre, actualiser et aller à la barre d'adresse.</li>
+    <li><strong>Entraîne-toi</strong>Dix missions au hasard : tape le raccourci pour de vrai, ou choisis-le quand le navigateur le garde pour lui. Un score à battre.</li>
+  </ol>
+  <p class="note">Les modules sont réservés aux comptes Expert. Les 10 premières leçons de dactylographie et le test de vitesse restent gratuits : <a href="/cours-dactylographie">découvrir les cours</a>.</p>
+</section>
+
 <footer id="site-footer"></footer>
 </body>
 </html>
