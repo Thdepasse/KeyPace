@@ -624,6 +624,7 @@ kbd{display:inline-block;min-width:30px;padding:3px 9px;text-align:center;font-f
 .sh-t td{border:1px solid var(--border);padding:6px 10px;min-width:84px;height:30px;cursor:cell;white-space:nowrap}.sh-t td.nm{text-align:right}
 .sh-t td.sel{background:var(--mod-soft)}.sh-t td.act{box-shadow:inset 0 0 0 2.5px var(--mod);background:#fff}
 @media (max-width:640px){.scr-cmp{grid-template-columns:1fr}}
+.m-prog{max-width:760px;margin:0 auto;padding:0 24px 80px}.m-prog h2{font-size:24px;font-weight:800;margin-bottom:10px}.m-prog>p{color:var(--body);line-height:1.6;margin-bottom:18px}.m-prog ol{list-style:none;counter-reset:p;display:grid;gap:12px;margin:0;padding:0}.m-prog li{counter-increment:p;background:#fff;border:1px solid var(--border);border-radius:16px;padding:16px 18px 16px 58px;position:relative;color:var(--body);line-height:1.5;font-size:15px}.m-prog li::before{content:counter(p);position:absolute;left:16px;top:16px;width:28px;height:28px;border-radius:50%;background:var(--mod-soft);color:var(--mod-d);font-weight:800;display:grid;place-items:center;font-size:14px}.m-prog li strong{display:block;color:var(--txt);font-family:'Bricolage Grotesque',sans-serif;font-size:17px;margin-bottom:2px}.m-prog .note{margin-top:16px;font-size:14px;color:var(--muted)}
 </style>
 <link rel="stylesheet" href="/site-nav.css">
 </head>
@@ -671,11 +672,23 @@ kbd{display:inline-block;min-width:30px;padding:3px 9px;text-align:center;font-f
   var s = null; try { s = JSON.parse(localStorage.getItem('klak_session')); } catch (e) {}
   if (!s || !s.token){ block('Connecte-toi pour accéder à ce module', 'Les modules sont réservés aux comptes Expert. Connecte-toi ou crée un compte depuis la page Cours.', 'Se connecter', '/?view=lessons'); return; }
   fetch('/api/track?m=' + KEY, { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify({ token:s.token }) })
-    .then(function(r){ if (r.ok) return r.text().then(function(code){ box.remove(); var el = document.createElement('script'); el.text = code; document.body.appendChild(el); });
+    .then(function(r){ if (r.ok) return r.text().then(function(code){ box.remove(); var pg = document.getElementById('prog'); if (pg) pg.remove(); var el = document.createElement('script'); el.text = code; document.body.appendChild(el); });
       return r.json().catch(function(){ return {}; }).then(function(j){ if (r.status === 403) block('Ce module est réservé aux comptes Expert', 'Passe à Expert pour accéder à tous les modules : mail, CV et les suivants.', 'Voir les offres', '/?view=lessons'); else block('Reconnecte-toi', 'Ta session a expiré. Reconnecte-toi pour continuer.', 'Se connecter', '/?view=lessons'); }); })
     .catch(function(){ block('Chargement impossible', 'Vérifie ta connexion puis réessaie.', 'Réessayer', location.pathname); });
 })();
 </script>
+<section class="m-prog" id="prog">
+  <h2>Au programme du module « Raccourcis avancés »</h2>
+  <p>Ce module interactif te fait passer au niveau supérieur : se déplacer et corriger un texte sans la souris, aller plus vite dans un tableur et piloter l'ordinateur, sous Windows comme sous Mac, puis un quiz.</p>
+  <ol>
+    <li><strong>Se déplacer vite dans un texte</strong>D'un mot à l'autre, début et fin de ligne ou de document, effacer un mot, sélectionner mot par mot. Pour corriger sans toucher à la souris.</li>
+    <li><strong>Tableur : se déplacer et sélectionner</strong>Aller au bout d'une liste, sélectionner toute une colonne de données, corriger le contenu d'une cellule.</li>
+    <li><strong>Tableur : calculer</strong>La somme en un geste, fixer une référence avec F4, recopier une formule vers le bas.</li>
+    <li><strong>Piloter son ordinateur</strong>Verrouiller, afficher le bureau, fermer un programme, capturer l'écran, chercher : les raccourcis de l'ordinateur, pour Windows et pour Mac.</li>
+  </ol>
+  <p class="note">Les modules sont réservés aux comptes Expert. Les 10 premières leçons de dactylographie et le test de vitesse restent gratuits : <a href="/cours-dactylographie">découvrir les cours</a>.</p>
+</section>
+
 <footer id="site-footer"></footer>
 </body>
 </html>
