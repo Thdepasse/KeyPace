@@ -1,0 +1,31 @@
+# Contrôle automatique des PR et de main (GitHub Actions).
+# Copie de référence versionnée : docs/ci.yml. Pour modifier ce workflow, changer docs/ci.yml
+# puis coller le même contenu ici (le jeton de push n'a pas le droit « workflow »).
+#
+# Lance les mêmes contrôles que « npm run gates -- --no-browser » en local : tests de l'API (G0),
+# compilation de index.html (P1), fonctions Vercel (P2), rewrites (P3), poids (P4), zones sensibles
+# (P5), SQL (P6), secrets (P7), interface FR/EN/NL (I1), claviers, etc.
+# Le test navigateur (B1) n'est pas lancé ici : il demande un navigateur.
+
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  gates:
+    name: gates
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0        # les gates comparent à origin/main (P5, P7)
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Gates avant déploiement (sans navigateur)
+        run: npm run gates -- --no-browser
