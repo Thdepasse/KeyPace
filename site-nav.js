@@ -64,7 +64,7 @@
   };
   var regionTitle = 'Pays et langue : ' + REGION_NAME[region] + ', Français';
   var regionHtml = '<div class="nav-region" id="nav-region"><button type="button" class="nav-region-btn" id="nav-region-btn" aria-haspopup="true" aria-expanded="false" aria-controls="nav-region-menu" aria-label="' + regionTitle + '" title="' + regionTitle + '">'
-    + '<span class="nav-region-flag" aria-hidden="true">' + FLAG[region] + '</span><span aria-hidden="true">▾</span></button>'
+    + '<span class="nav-region-flag" aria-hidden="true">' + FLAG[region] + '</span><span class="nav-region-caret" aria-hidden="true"><svg viewBox="0 0 10 6" width="10" height="6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l4 4 4-4"/></svg></span></button>'
     + '<div class="nav-region-menu" id="nav-region-menu" role="dialog" aria-label="Pays et langue" hidden>'
     + '<div class="nav-region-title">Pays</div>'
     + ['be', 'fr'].map(function (id) { return item(id === region, '<span class="nav-region-flag" aria-hidden="true">' + FLAG[id] + '</span><span>' + REGION_NAME[id] + '</span>', 'data-region="' + id + '"'); }).join('')
@@ -79,7 +79,7 @@
   var kbFull = qwerty ? 'QWERTY' : 'AZERTY, ' + KB[kb];
   var kbHtml = '<div class="nav-region nav-kb" id="nav-kb"><button type="button" class="nav-region-btn nav-kb-btn" id="nav-kb-btn" aria-haspopup="true" aria-expanded="false" aria-controls="nav-kb-menu" aria-label="Mon clavier : ' + kbFull + '" title="Mon clavier : ' + kbFull + ' (cliquer pour changer)">'
     + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true" style="flex-shrink:0"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M9 10h.01M12 10h.01M15 10h.01M18 10h.01M7 14h10"/></svg>'
-    + '<span id="nav-kb-text"><b>' + (qwerty ? 'QWERTY' : 'AZERTY') + '</b>' + (qwerty ? '' : '<span class="kbc-var"> · ' + KB_SHORT[kb] + '</span>') + '</span><span aria-hidden="true">▾</span></button>'
+    + '<span id="nav-kb-text"><b>' + (qwerty ? 'QWERTY' : 'AZERTY') + '</b>' + (qwerty ? '' : '<span class="kbc-var"> · ' + KB_SHORT[kb] + '</span>') + '</span><span class="nav-region-caret" aria-hidden="true"><svg viewBox="0 0 10 6" width="10" height="6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l4 4 4-4"/></svg></span></button>'
     + '<div class="nav-region-menu nav-kb-menu" id="nav-kb-menu" role="dialog" aria-label="Mon clavier" hidden>'
     + (qwerty ? '<div class="nav-region-note">Ton clavier QWERTY se règle dans l\'appli.</div>'
       : '<div class="nav-region-title">Disposition AZERTY</div><div class="kbc-variants">' + Object.keys(KB).map(function (id) { return '<button type="button" class="settings-btn' + (id === kb ? ' active' : '') + '" data-kb="' + id + '">' + KB[id] + '</button>'; }).join('') + '</div>')
