@@ -10,15 +10,15 @@ const root = path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const BASE = 'https://keypace.be';
 const EN = Object.keys(ROUTES).filter((k) => k.startsWith('en-'));
-const VIEW_OF = { 'en-home': 'home', 'en-test': 'test', 'en-testtime': 'testtime', 'en-testchoix': 'testchoix', 'en-lessons': 'lessons', 'en-games': 'games', 'en-stats': 'stats', 'en-classes': 'classes' };
+const VIEW_OF = { 'en-home': 'home', 'en-testchoix': 'testchoix', 'en-lessons': 'lessons', 'en-games': 'games', 'en-stats': 'stats', 'en-classes': 'classes' };
 
-test('huit pages /en, toutes en anglais', () => {
+test('six pages /en, toutes en anglais', () => {
   assert.deepStrictEqual(EN.sort(), Object.keys(VIEW_OF).sort());
   for (const k of EN) { const r = ROUTES[k]; assert.match(r.path, /^\/en(\/[a-z-]+)?$/); assert.strictEqual(r.lang, 'en'); assert.ok(r.title.length <= 75, k + ' : titre trop long'); assert.ok(r.description.length <= 200, k + ' : description trop longue'); assert.ok(!/[—–éèêàùç]/.test(r.title + r.description), k + ' : tiret long ou accent'); }
 });
-const INDEXED = { 'en-home': ['/', '/fr'], 'en-test': ['/test-frappe-en-ligne', '/test-frappe-en-ligne'], 'en-testtime': ['/test-dactylographie-chronometre', '/test-dactylographie-chronometre'], 'en-lessons': ['/cours-dactylo-en-ligne', '/fr/cours-dactylo-en-ligne'], 'en-games': ['/jeux-dactylo-en-ligne', '/jeux-dactylo-en-ligne'] };
-const FR_OF = { 'en-test': 'test', 'en-testtime': 'testtime', 'en-lessons': 'lessons', 'en-games': 'games', 'en-home': 'fr-home' };
-test('indexées : accueil, tests, cours et jeux (équivalents français indexés) ; progrès, classe et choix du test restent noindex comme leurs équivalents français', () => {
+const INDEXED = { 'en-home': ['/', '/fr'], 'en-testchoix': ['/test', '/test'], 'en-lessons': ['/cours-dactylo-en-ligne', '/fr/cours-dactylo-en-ligne'], 'en-games': ['/jeux-dactylo-en-ligne', '/jeux-dactylo-en-ligne'] };
+const FR_OF = { 'en-testchoix': 'testchoix', 'en-lessons': 'lessons', 'en-games': 'games', 'en-home': 'fr-home' };
+test('indexées : accueil, test, cours et jeux (équivalents français indexés) ; progrès et classe restent noindex comme leurs équivalents français', () => {
   for (const k of EN) {
     const out = render(html, k);
     if (INDEXED[k]) { assert.strictEqual(ROUTES[k].index, true, k); assert.match(out, /<meta name="robots" content="index, follow, max-image-preview:large">/, k); }
@@ -76,7 +76,7 @@ test('langue et pays : og:locale et contenu sans JavaScript suivent la page (en,
   assert.strictEqual(loc('en-home'), 'en_GB');
   assert.strictEqual(loc('nl-lessons'), 'nl_BE');
   assert.strictEqual(loc('fr-home'), 'fr_FR');
-  assert.strictEqual(loc('test'), 'fr_BE');
+  assert.strictEqual(loc('testchoix'), 'fr_BE');
   const h1 = (k) => (render(html, k).match(/<noscript>[\s\S]*?<h1>([^<]*)/) || [])[1];
   assert.ok(!/AZERTY/.test(h1('en-home')) || /touch type/.test(h1('en-home')));
   assert.ok(/touch type/i.test(h1('en-home')));

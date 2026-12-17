@@ -642,7 +642,7 @@ a.nav-link{text-decoration:none;display:inline-block}
 .seo-sec .tt .eq .op{display:none}
 }
 
-.seo-zone:has(.seo-sec[data-route="testtime"]:not([hidden])) .seo-inner{max-width:none;padding:0}
+.seo-zone:has(.seo-sec[data-route="testchoix"]:not([hidden])) .seo-inner{max-width:none;padding:0}
 
 /* ── Test sur base de temps ── */
 .tt-wrap{padding:28px 29px 56px}
@@ -3461,7 +3461,7 @@ footer{border-top:1px solid var(--border);margin-top:10px}
 
 <!-- Contenu de référencement par adresse : la fonction api/page.js retire l'attribut hidden de la section de la page demandée ; le JS (app._seoSync) affiche celle de la vue courante. -->
 <div id="seo-zone" class="seo-zone"><div class="seo-inner">
-<div class="seo-sec" data-route="testtime" hidden><div class="tt">
+<div class="seo-sec" data-route="testchoix" hidden><div class="tt">
 
 <!-- 1. héros -->
 <section class="tt-hero">
@@ -3603,7 +3603,7 @@ footer{border-top:1px solid var(--border);margin-top:10px}
 <p>Typing games such as Word Strike, The Sprint and Typing Race train speed, accuracy and memory. The games follow the letters you have already learned.</p>
 <p><a href="/en/typing-games">Play typing games →</a></p></section>
 </div>
-<div class="seo-sec" data-route="en-test" hidden>
+<div class="seo-sec" data-route="en-testchoix" hidden>
 <section class="seo-hero"><h2 class="seo-h1">Typing test</h2>
 <p class="lead">Type the sentence as fast and as accurately as you can. The timer starts by itself when you press the first key.</p></section>
 <section><h2>What the test measures</h2>
@@ -3635,7 +3635,7 @@ footer{border-top:1px solid var(--border);margin-top:10px}
 <p>Typspellen zoals Woordenslag, de Sprint en Typrace trainen snelheid, nauwkeurigheid en geheugen. De spellen volgen de letters die je al kent.</p>
 <p><a href="/nl/typspellen">Speel typspellen →</a></p></section>
 </div>
-<div class="seo-sec" data-route="nl-test" hidden>
+<div class="seo-sec" data-route="nl-testchoix" hidden>
 <section class="seo-hero"><h2 class="seo-h1">Typtest</h2>
 <p class="lead">Tik de zin zo snel en nauwkeurig mogelijk. De timer start vanzelf bij de eerste toets.</p></section>
 <section><h2>Wat de test meet</h2>
@@ -3668,7 +3668,7 @@ footer{border-top:1px solid var(--border);margin-top:10px}
 <section><h2>Pour les enseignants et les établissements</h2>
 <p>Crée une classe, suis la progression de tes élèves et assigne des leçons. KeyPace est un service édité en Belgique.</p>
 <p><a href="/fr/ecoles">Les établissements</a> · <a href="/fr/dactylographie-college">Collège</a> · <a href="/fr/dactylographie-lycee">Lycée</a></p>
-<p><a href="/test-frappe-en-ligne">Faire le test de frappe →</a></p></section>
+<p><a href="/test">Faire le test de frappe →</a></p></section>
 </div>
 <div class="seo-sec" data-route="fr-lessons" hidden>
 <section class="seo-hero"><p class="eyebrow">Programme par classe</p>
@@ -4751,13 +4751,13 @@ function isMobileLayout(){
       && !window.matchMedia('(any-pointer:fine)').matches
       && !_kbDetected;
 }
-const VIEW_PATHS={home:'/accueil',test:'/test-frappe-en-ligne',testtime:'/test-dactylographie-chronometre',testchoix:'/test',lessons:'/cours-dactylo-en-ligne',games:'/jeux-dactylo-en-ligne',stats:'/progres',classes:'/classe'};
+const VIEW_PATHS={home:'/accueil',test:'/test',testtime:'/test',testchoix:'/test',lessons:'/cours-dactylo-en-ligne',games:'/jeux-dactylo-en-ligne',stats:'/progres',classes:'/classe'};
 /* France : adresses propres au pays (même contenu de cours, référentiel et texte d'accueil français). Les autres pages restent communes. */
 const FR_VIEW_PATHS={home:'/fr',lessons:'/fr/cours-dactylo-en-ligne'};
 /* Interface en anglais : adresses /en (même appli, textes anglais ; pages non indexées tant que le cours d'anglais est en bêta, voir api/_page-routes.js). */
-const EN_VIEW_PATHS={home:'/en',test:'/en/typing-test',testtime:'/en/timed-typing-test',testchoix:'/en/typing-tests',lessons:'/en/typing-lessons',games:'/en/typing-games',stats:'/en/progress',classes:'/en/class'};
+const EN_VIEW_PATHS={home:'/en',test:'/en/typing-tests',testtime:'/en/typing-tests',testchoix:'/en/typing-tests',lessons:'/en/typing-lessons',games:'/en/typing-games',stats:'/en/progress',classes:'/en/class'};
 /* Interface en néerlandais : adresses /nl (même appli, textes néerlandais ; pages indexées depuis le 2026-11-12). */
-const NL_VIEW_PATHS={home:'/nl',test:'/nl/typtest',testtime:'/nl/typtest-tijd',testchoix:'/nl/typtesten',lessons:'/nl/typlessen',games:'/nl/typspellen',stats:'/nl/voortgang',classes:'/nl/klas'};
+const NL_VIEW_PATHS={home:'/nl',test:'/nl/typtesten',testtime:'/nl/typtesten',testchoix:'/nl/typtesten',lessons:'/nl/typlessen',games:'/nl/typspellen',stats:'/nl/voortgang',classes:'/nl/klas'};
 const LANG_VIEW_PATHS={en:EN_VIEW_PATHS,nl:NL_VIEW_PATHS};
 const kpPathLang=()=>/^\/en(\/|$)/.test(location.pathname)?'en':/^\/nl(\/|$)/.test(location.pathname)?'nl':null;
 const kpInEnPath=()=>kpPathLang()==='en';
@@ -9778,7 +9778,7 @@ const app={
     const _meta={
       home:['KeyPace – Apprenez à taper vite sur clavier AZERTY','KeyPace : 66 leçons progressives pour apprendre la dactylographie AZERTY. Test de vitesse, jeux de frappe et suivi de progression. Gratuit, en français, sans installation.'],
       lessons:["Les 66 leçons de dactylographie KeyPace : commence ton parcours","Accède aux 66 leçons progressives KeyPace sur clavier AZERTY : touches de repos, accents, chiffres et symboles. 10 leçons gratuites."],
-      testchoix:['Choisis ton test de frappe : une phrase ou un chrono | KeyPace','Une phrase à recopier ou un test chronométré de 30 secondes à 10 minutes : choisis le test de frappe qui te convient et découvre ta vitesse et ta précision.'],
+      testchoix:['Test de frappe en ligne : une phrase ou un chrono | KeyPace','Test de frappe gratuit : recopie une phrase ou lance un test chronométré de 30 s à 10 min. Vitesse en mots par minute et précision, sur clavier AZERTY.'],
       testtime:['Test de frappe chronométré : 30 s à 10 min | KeyPace','Mesure ta vitesse de frappe et ta précision sur 30 secondes, 1, 3, 5 ou 10 minutes. Test chronométré gratuit sur clavier AZERTY, directement dans le navigateur.'],
       test:["Test de frappe : ta vitesse en mots par minute | KeyPace","Tape la phrase, découvre ta vitesse en mots par minute, ta précision et ton badge. L'outil de test de frappe KeyPace, sur clavier AZERTY."],
       games:["Jeux de frappe KeyPace : Frappe-mots, Sprint, Course et plus","Joue aux jeux de frappe KeyPace pour t'entraîner à taper vite en t'amusant : Frappe-mots, Sprint, Course, Simon, Boss de la semaine."],
