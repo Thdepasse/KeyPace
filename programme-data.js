@@ -561,7 +561,7 @@
 
   // Titre et description des pages françaises (même texte que api/_page-routes.js, vérifié par un test) : la page les remet en place quand on passe d'une vue à l'autre.
   const META_FR = {
-    home: ['KeyPace France : apprendre à taper, du CE2 à la terminale', 'Parcours de dactylographie AZERTY classe par classe, du CE2 à la terminale, en lien avec le CRCN et Pix. Test de vitesse, jeux de frappe, gratuit pour commencer.'],
+    home: ['KeyPace France : apprendre à taper, du CE2 à la terminale', 'Parcours de dactylographie AZERTY classe par classe, du CE2 à la terminale, en lien avec le CRCN et Pix. Test de vitesse, jeux, gratuit pour commencer.'],
     lessons: ['Dactylographie par classe, du CE2 à la terminale | KeyPace', 'Choisis ton établissement et ta classe (public, privé sous contrat, CAP) et découvre les leçons et modules conseillés, avec les jalons du CRCN et de Pix.'],
   };
   const api = { COUNTRY, COUNTRIES, META_FR, BE, FR, sourcesFor, modulesFor, priorYears, getCountry, setCountry };
