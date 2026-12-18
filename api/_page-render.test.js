@@ -144,3 +144,34 @@ test('Accueil France : liens vers les trois pages d\'établissement', () => {
   const a = html.indexOf('data-route="fr-home"'), seg = html.slice(a, html.indexOf('<footer>', a));
   for (const p of ['/fr/ecoles', '/fr/dactylographie-college', '/fr/dactylographie-lycee']) assert.ok(seg.includes(`href="${p}"`), p);
 });
+
+// ── Contenu de repli sans JavaScript : un sujet par adresse, des liens qui mènent à une vraie page ──
+const noscriptOf = (k) => (render(html, k).match(/<div id="page-home"><noscript>[\s\S]*?<\/noscript>/) || [''])[0];
+test('Sans JavaScript, chaque adresse indexable annonce son propre sujet (pas le texte de l\'accueil)', () => {
+  const keys = Object.keys(ROUTES).filter((k) => ROUTES[k].index);
+  const h1s = keys.map((k) => (noscriptOf(k).match(/<h1>([^<]*)/) || [])[1]);
+  keys.forEach((k, i) => assert.ok(h1s[i], k + ' : pas de H1 de repli'));
+  assert.strictEqual(new Set(h1s).size, keys.length, 'deux adresses partagent le même H1 de repli : ' + h1s.join(' | '));
+  for (const k of keys) assert.ok(!/Apprends à taper vite sur clavier AZERTY/.test(noscriptOf(k)), k + ' reprend le H1 de l\'accueil');
+});
+test('Sans JavaScript, les adresses françaises du cours et des jeux ont un vrai texte (au moins 80 mots)', () => {
+  for (const k of ['lessons', 'games', 'testchoix']) {
+    const words = noscriptOf(k).replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
+    assert.ok(words >= 50, k + ' : seulement ' + words + ' mots');
+  }
+  for (const k of ['lessons', 'games']) assert.ok(noscriptOf(k).replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length >= 80, k);
+});
+test('Sans JavaScript, les liens de repli pointent des pages du sitemap, pas des redirections', () => {
+  const sm = require('fs').readFileSync(require('path').join(__dirname, '..', 'sitemap.xml'), 'utf8');
+  const locs = new Set([...sm.matchAll(/<loc>https:\/\/keypace\.be([^<]*)<\/loc>/g)].map((m) => m[1]));
+  for (const k of Object.keys(ROUTES).filter((x) => ROUTES[x].index)) {
+    for (const [, href] of noscriptOf(k).matchAll(/<a href="([^"]+)"/g)) assert.ok(locs.has(href), k + ' : ' + href + ' n\'est pas dans le sitemap');
+  }
+});
+test('/en/typing-lessons et /nl/typlessen : la section de référencement porte le H1 de la page', () => {
+  for (const k of ['en-lessons', 'nl-lessons']) {
+    const out = render(html, k);
+    const sec = out.match(new RegExp(`<div class="seo-sec" data-route="${k}">[\\s\\S]*?</div>`))[0];
+    assert.ok(/<h1 class="seo-h1">[^<]+<\/h1>/.test(sec), k);
+  }
+});
