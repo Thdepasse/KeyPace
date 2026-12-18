@@ -17,11 +17,20 @@ const LOCALES = {
   nl: { loc: 'nl_BE', alt: ['en_GB', 'fr_BE'], imgAlt: 'KeyPace: leer blind typen op je toetsenbord' },
   fr: { loc: 'fr_FR', alt: ['fr_BE'], imgAlt: 'KeyPace France : apprendre à taper au clavier, du CE2 à la terminale' },
 };
+// Liens du contenu de repli des adresses sans texte de repli propre (test, cours, jeux) : de quoi suivre sans JavaScript.
+const FALLBACK_LINKS = {
+  '': [['/test-vitesse-frappe', 'Test de vitesse de frappe'], ['/cours-dactylographie', 'Cours de dactylographie'], ['/jeux-dactylo', 'Jeux de frappe'], ['/guide', 'Guides'], ['/ecoles', 'KeyPace pour les écoles']],
+};
 const NOSCRIPT = {
-  'en-home': { h1: 'Learn to touch type fast, on AZERTY or QWERTY', p: 'KeyPace is a free web app for learning to type without looking at the keyboard. Follow 66 step-by-step lessons, test your speed in words per minute, play typing games and track your progress.', links: [['/en/typing-test', 'Typing test'], ['/en/typing-lessons', 'Typing lessons'], ['/en/typing-games', 'Typing games']] },
-  'nl-home': { h1: 'Leer snel blind typen, op AZERTY of QWERTY', p: 'KeyPace is een gratis webapp om te leren typen zonder naar het toetsenbord te kijken. Volg 66 lessen stap voor stap, test je snelheid in woorden per minuut, speel typspellen en volg je voortgang.', links: [['/nl/typtest', 'Typtest'], ['/nl/typlessen', 'Typlessen'], ['/nl/typspellen', 'Typspellen']] },
+  // Adresses françaises de la Belgique : leur propre texte de repli (l'accueil garde le sien dans index.html).
+  lessons: { h1: 'Les 66 leçons de dactylographie KeyPace', p: "Apprends à taper sans regarder ton clavier avec 66 leçons progressives sur AZERTY belge ou français : d'abord la rangée de repos (Q, S, D, F et J, K, L, M), puis les rangées du haut et du bas, des mots et des phrases réels, enfin les chiffres, les accents et la ponctuation. Chaque leçon mesure ta vitesse et ta précision. Les 10 premières leçons et le test de vitesse sont gratuits ; l'offre Expert à 4,99 € par mois débloque les 66 leçons, les jeux et le suivi complet. Les modules pour écrire un mail, un CV ou une lettre de motivation sont réservés aux comptes Expert.", links: FALLBACK_LINKS[''] },
+  games: { h1: 'Jeux de frappe KeyPace', p: "Entraîne-toi à taper vite en jouant, sur clavier AZERTY, directement dans le navigateur : Frappe-mots, Sprint, Course, Simon et Boss de la semaine. Les jeux travaillent la vitesse, la précision et les réflexes. Une partie des jeux est gratuite ; l'ensemble des jeux et des 66 leçons fait partie de l'offre Expert à 4,99 € par mois. Pour mesurer tes progrès, fais le test de vitesse de frappe avant et après tes parties.", links: FALLBACK_LINKS[''] },
+
+  'en-home': { h1: 'Learn to touch type fast, on AZERTY or QWERTY', p: 'KeyPace is a free web app for learning to type without looking at the keyboard. Follow 66 step-by-step lessons, test your speed in words per minute, play typing games and track your progress.', links: [['/en/typing-tests', 'Typing tests'], ['/en/typing-lessons', 'Typing lessons'], ['/en/typing-games', 'Typing games']] },
+  'nl-home': { h1: 'Leer snel blind typen, op AZERTY of QWERTY', p: 'KeyPace is een gratis webapp om te leren typen zonder naar het toetsenbord te kijken. Volg 66 lessen stap voor stap, test je snelheid in woorden per minuut, speel typspellen en volg je voortgang.', links: [['/nl/typtesten', 'Typtests'], ['/nl/typlessen', 'Typlessen'], ['/nl/typspellen', 'Typspellen']] },
   'fr-home': { h1: 'La frappe au clavier, du CE2 à la terminale', p: 'KeyPace propose un parcours de dactylographie AZERTY classe par classe, en lien avec le CRCN et Pix : 66 leçons progressives, test de vitesse et jeux de frappe. Gratuit pour commencer.', links: [['/fr/cours-dactylo-en-ligne', 'Les leçons'], ['/fr/ecoles', 'Établissements'], ['/fr/dactylographie-college', 'Collège'], ['/fr/dactylographie-lycee', 'Lycée']] },
 };
+const fallbackLinks = (lk) => (lk ? NOSCRIPT[lk + '-home'].links : FALLBACK_LINKS['']);
 const esc2 = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
 function render(html, key) {
@@ -55,7 +64,9 @@ function render(html, key) {
     out = setMeta(out, /<meta property="og:image:alt"[^>]*>/, `<meta property="og:image:alt" content="${esc2(L.imgAlt)}">`);
     out = setMeta(out, /<meta name="twitter:image:alt"[^>]*>/, `<meta name="twitter:image:alt" content="${esc2(L.imgAlt)}">`);
   }
-  const ns = NOSCRIPT[key] || (lk && r.index ? { h1: String(r.title).replace(/ \| KeyPace$/, ''), p: r.description, links: [] } : null);
+  // Sans JavaScript (robots d'IA, aperçus), chaque adresse indexable annonce son propre sujet : le texte de
+  // repli de l'accueil (2 000 mots sur l'accueil) ne doit pas se retrouver tel quel sous le titre du test ou des jeux.
+  const ns = NOSCRIPT[key] || (r.index ? { h1: String(r.title).replace(/ \| KeyPace$/, ''), p: r.description, links: fallbackLinks(lk) } : null);
   if (ns) {
     const links = ns.links.map(([h, t]) => `<li><a href="${h}">${esc2(t)}</a></li>`).join('');
     out = out.replace(/(<div id="page-home"><noscript>)[\s\S]*?(<\/noscript>)/, (m, a, b) =>
