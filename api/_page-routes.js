@@ -3,7 +3,7 @@ module.exports = {
   "lessons": {
     "path": "/cours-dactylo-en-ligne",
     "alternates": {"fr-BE": "/cours-dactylo-en-ligne", "fr-FR": "/fr/cours-dactylo-en-ligne", "en-GB": "/en/typing-lessons", "nl-BE": "/nl/typlessen", "x-default": "/cours-dactylo-en-ligne"},
-    "title": "Les 66 leçons de dactylographie KeyPace : commence ton parcours",
+    "title": "Cours de dactylographie : 66 leçons AZERTY | KeyPace",
     "description": "Accède aux 66 leçons progressives KeyPace sur clavier AZERTY : touches de repos, accents, chiffres et symboles. 10 leçons gratuites.",
     "ogTitle": "Les 66 leçons de dactylographie KeyPace",
     "ogDescription": "Un parcours progressif pour apprendre à taper sur clavier AZERTY.",
@@ -70,7 +70,7 @@ module.exports = {
   "en-home": {
     "path": "/en",
     "lang": "en",
-    "title": "KeyPace: learn to touch type, test your speed, play typing games",
+    "title": "KeyPace: learn to touch type, test your speed, play games",
     "description": "Free touch typing trainer: speed test, step-by-step lessons for AZERTY and QWERTY keyboards, typing games and progress tracking.",
     "index": true,
     "alternates": {"en-GB": "/en", "nl-BE": "/nl", "fr-BE": "/", "fr-FR": "/fr", "x-default": "/"},
@@ -88,7 +88,7 @@ module.exports = {
   "en-lessons": {
     "path": "/en/typing-lessons",
     "lang": "en",
-    "title": "Touch typing lessons: learn to type without looking | KeyPace",
+    "title": "Touch typing lessons: type without looking | KeyPace",
     "description": "Step-by-step touch typing lessons for AZERTY and QWERTY keyboards: home row, top row, bottom row, capitals, punctuation, numbers and symbols.",
     "index": true,
     "alternates": {"en-GB": "/en/typing-lessons", "nl-BE": "/nl/typlessen", "fr-BE": "/cours-dactylo-en-ligne", "fr-FR": "/fr/cours-dactylo-en-ligne", "x-default": "/cours-dactylo-en-ligne"},
@@ -97,7 +97,7 @@ module.exports = {
   "en-games": {
     "path": "/en/typing-games",
     "lang": "en",
-    "title": "Typing games: Word Strike, Sprint, Typing Race and more | KeyPace",
+    "title": "Typing games: Word Strike, Sprint, Typing Race | KeyPace",
     "description": "Practise typing fast by playing: Word Strike, The Sprint, Typing Race, Word Simon and the Boss of the week.",
     "index": true,
     "alternates": {"en-GB": "/en/typing-games", "nl-BE": "/nl/typspellen", "fr-BE": "/jeux-dactylo-en-ligne", "fr-FR": "/jeux-dactylo-en-ligne", "x-default": "/jeux-dactylo-en-ligne"},
@@ -124,7 +124,7 @@ module.exports = {
   "nl-home": {
     "path": "/nl",
     "lang": "nl",
-    "title": "KeyPace: leer blind typen, test je snelheid, speel typspellen",
+    "title": "KeyPace: leer blind typen, test je tempo, speel typspellen",
     "description": "Gratis blind-typtrainer: snelheidstest, lessen stap voor stap voor AZERTY- en QWERTY-toetsenborden, typspellen en voortgang.",
     "index": true,
     "alternates": {"en-GB": "/en", "nl-BE": "/nl", "fr-BE": "/", "fr-FR": "/fr", "x-default": "/"},
@@ -178,7 +178,7 @@ module.exports = {
   "fr-home": {
     "path": "/fr",
     "title": "KeyPace France : apprendre à taper, du CE2 à la terminale",
-    "description": "Parcours de dactylographie AZERTY classe par classe, du CE2 à la terminale, en lien avec le CRCN et Pix. Test de vitesse, jeux de frappe, gratuit pour commencer.",
+    "description": "Parcours de dactylographie AZERTY classe par classe, du CE2 à la terminale, en lien avec le CRCN et Pix. Test de vitesse, jeux, gratuit pour commencer.",
     "ogTitle": "KeyPace France : apprendre à taper, du CE2 à la terminale",
     "ogDescription": "Un parcours de dactylographie par classe, en lien avec le CRCN et Pix.",
     "ogType": "website",

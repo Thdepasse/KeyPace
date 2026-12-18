@@ -46,7 +46,7 @@ const contact = (what) => `<section>
 const PAGES = [
   {
     file: 'ecoles-france.html', path: '/fr/ecoles', crumb: 'Établissements', eyebrow: 'Pour les établissements français',
-    title: 'KeyPace pour les établissements en France : du CE2 à la terminale',
+    title: 'KeyPace pour les établissements français : CE2 à terminale',
     description: "Un parcours de dactylographie par classe, du CE2 à la terminale, pour le public et le privé sous contrat, avec le CRCN et Pix. Suivi de classe pour les profs.",
     ogTitle: 'KeyPace pour les établissements français', ogDescription: 'Un parcours par classe, du CE2 à la terminale, en lien avec le CRCN et Pix.',
     h1: 'La frappe au clavier, du CE2 à la terminale',
@@ -111,7 +111,7 @@ const PAGES = [
   {
     file: 'dactylographie-college.html', path: '/fr/dactylographie-college', crumb: 'Collège', eyebrow: 'Pour le collège',
     title: 'Taper au clavier au collège, de la 6e à la 3e | KeyPace',
-    description: "Leçons de dactylographie du collège, de la 6e à la 3e : attestation Pix en 6e, parcours Pix IA en 4e, certification Pix en 3e. Suivi de classe pour les enseignants.",
+    description: "Leçons de dactylographie du collège, de la 6e à la 3e : attestation Pix en 6e, parcours Pix IA en 4e, certification Pix en 3e. Suivi de classe pour enseignants.",
     ogTitle: 'KeyPace pour le collège : de la 6e à la 3e', ogDescription: 'Un parcours par classe, avec les jalons Pix de chaque année.',
     h1: 'Vos élèves de collège, prêts pour Pix',
     lead: "De la 6e à la 3e, un parcours de dactylographie avec le jalon officiel de chaque année : attestation Pix en 6e, parcours IA en 4e, certification en 3e.",
@@ -146,7 +146,7 @@ const PAGES = [
   },
   {
     file: 'dactylographie-lycee.html', path: '/fr/dactylographie-lycee', crumb: 'Lycée', eyebrow: 'Pour le lycée',
-    title: 'Dactylographie au lycée, de la seconde à la terminale | KeyPace',
+    title: 'Dactylographie au lycée : seconde à terminale | KeyPace',
     description: "Dactylographie au lycée général, technologique et pro : CV, lettre et mails pour le stage de seconde, endurance de frappe jusqu'à la certification Pix.",
     ogTitle: 'KeyPace pour le lycée : de la 2de à la terminale', ogDescription: 'CV, lettre, mails pour le stage, et endurance de frappe jusqu à Pix.',
     h1: 'Du stage de seconde à la certification Pix',
