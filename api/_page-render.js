@@ -86,6 +86,12 @@ function render(html, key) {
     out = out.replace('</head>', () => blocks + '\n</head>');
   }
   out = out.replace(new RegExp(`(<div class="seo-sec" data-route="${key}")\\s+hidden>`), '$1>');
+  // Les écrans des cours en anglais et en néerlandais n'ont aucun titre principal à l'écran : le titre de leur
+  // section de référencement devient le H1, sur leur seule adresse (partout ailleurs il reste un h2 caché,
+  // pour ne pas multiplier les H1 dans le code des autres pages).
+  if (key === 'en-lessons' || key === 'nl-lessons') {
+    out = out.replace(new RegExp(`(<div class="seo-sec" data-route="${key}">\\s*<section class="seo-hero">)<h2 class="seo-h1">([^<]*)</h2>`), '$1<h1 class="seo-h1">$2</h1>');
+  }
   return out;
 }
 
