@@ -80,7 +80,7 @@ module.exports = {
     "path": "/en/typing-tests",
     "lang": "en",
     "title": "Choose your typing test: one sentence or a timer | KeyPace",
-    "description": "A sentence to copy or a timed test from 30 seconds to 10 minutes: choose the typing test that suits you.",
+    "description": "A sentence to copy or a timed test from 30 seconds to 10 minutes: choose the typing test that suits you and get your speed in WPM and your accuracy.",
     "index": true,
     "alternates": {"en-GB": "/en/typing-tests", "nl-BE": "/nl/typtesten", "fr-BE": "/test", "fr-FR": "/test", "x-default": "/test"},
     "jsonld": []
@@ -98,7 +98,7 @@ module.exports = {
     "path": "/en/typing-games",
     "lang": "en",
     "title": "Typing games: Word Strike, Sprint, Typing Race | KeyPace",
-    "description": "Practise typing fast by playing: Word Strike, The Sprint, Typing Race, Word Simon and the Boss of the week.",
+    "description": "Practise typing fast by playing: Word Strike, The Sprint, Typing Race, Word Simon and the Boss of the week. Free to start, on your AZERTY or QWERTY keyboard.",
     "index": true,
     "alternates": {"en-GB": "/en/typing-games", "nl-BE": "/nl/typspellen", "fr-BE": "/jeux-dactylo-en-ligne", "fr-FR": "/jeux-dactylo-en-ligne", "x-default": "/jeux-dactylo-en-ligne"},
     "jsonld": []
@@ -134,7 +134,7 @@ module.exports = {
     "path": "/nl/typtesten",
     "lang": "nl",
     "title": "Kies je typtest: een zin of een timer | KeyPace",
-    "description": "Een zin overtypen of een test op tijd van 30 seconden tot 10 minuten: kies de typtest die bij je past.",
+    "description": "Een zin overtypen of een test op tijd van 30 seconden tot 10 minuten: kies je typtest en ontdek je snelheid in woorden per minuut en je nauwkeurigheid.",
     "index": true,
     "alternates": {"en-GB": "/en/typing-tests", "nl-BE": "/nl/typtesten", "fr-BE": "/test", "fr-FR": "/test", "x-default": "/test"},
     "jsonld": []
@@ -152,7 +152,7 @@ module.exports = {
     "path": "/nl/typspellen",
     "lang": "nl",
     "title": "Typspellen: Woordenslag, Sprint, Typrace en meer | KeyPace",
-    "description": "Oefen snel typen al spelend: Woordenslag, de Sprint, Typrace, Woordensimon en de Baas van de week.",
+    "description": "Oefen snel typen al spelend: Woordenslag, de Sprint, Typrace, Woordensimon en de Baas van de week. Gratis om te beginnen, op je AZERTY- of QWERTY-toetsenbord.",
     "index": true,
     "alternates": {"en-GB": "/en/typing-games", "nl-BE": "/nl/typspellen", "fr-BE": "/jeux-dactylo-en-ligne", "fr-FR": "/jeux-dactylo-en-ligne", "x-default": "/jeux-dactylo-en-ligne"},
     "jsonld": []
