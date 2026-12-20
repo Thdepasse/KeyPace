@@ -207,12 +207,14 @@ ${p.path === '/fr/ecoles' ? `<link rel="alternate" hreflang="fr-BE" href="${BASE
 <meta property="og:title" content="${esc(p.ogTitle)}">
 <meta property="og:description" content="${esc(p.ogDescription)}">
 <meta property="og:image" content="${BASE}/og-image.png">
+<meta property="og:image:alt" content="KeyPace France : apprendre à taper au clavier, du CE2 à la terminale">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="KeyPace">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(p.ogTitle)}">
 <meta name="twitter:description" content="${esc(p.ogDescription)}">
 <meta name="twitter:image" content="${BASE}/og-image.png">
+<meta name="twitter:image:alt" content="KeyPace France : apprendre à taper au clavier, du CE2 à la terminale">
 <meta name="theme-color" content="#FF4D2E">
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png?v=2" sizes="32x32">
